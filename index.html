@@ -547,6 +547,8 @@ html,body{height:100%;overflow:hidden}
 #app.cp h1{order:1;font-size:16px;margin-right:-2px;white-space:nowrap}
 #app.cp .total{order:2;font-size:15px;font-weight:400;margin:0;white-space:nowrap}
 #app.cp .tr .swr{gap:0}#app.cp .tr .swr::before{content:'';width:15px;height:15px;margin-right:1px;background:var(--t3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}#app.cp .swr{order:3}#app.cp #rfBtn{order:4;width:26px;height:26px;margin-left:auto}#app.cp #rfBtn svg{width:15px;height:15px}
+.mxrg{margin:10px 0 0;font-size:12px;color:var(--t3);text-align:center}.mxrg b{color:var(--t2);font-weight:700;white-space:nowrap}
+.rbx{display:none}#rbW.rbd .rbx{display:inline}#rbW.rbd .rbt{display:none}#rbW.rbd .ssg,#rbW.rbd .ssr{display:none}
 </style>
 </head>
 <body>
@@ -1487,16 +1489,23 @@ const sxGet=()=>{const v=parseInt(LS.get("sx","1"),10);return v>=0&&v<SX.length?
 // 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
 const ssGet=()=>{const v=parseInt(LS.get("ss","0"),10);return v>=0&&v<=2?v:0};
 const snGet=()=>{const v=parseInt(LS.get("sn","5"),10);return v>=1&&v<=40?v:5};
+const rbGet=()=>LS.get("rb","0")==="1"?1:0;
+const rnGet=()=>{const v=parseInt(LS.get("rn","10"),10);return v>=1&&v<=20?v:10};
+const sxRb=i=>SX[i].y>0&&Math.pow(1+SX[i].a,SX[i].y)<1; // 누적배수 1 미만(가격 하락)일 때만 반등 적용
+const rbT=()=>rbGet()?`반등 ${rnGet()}년`:"반등 없음";
 const ssT=(m,n)=>m===0?"파이어 직후":m===1?`${n}년째`:"후반기 시작";
-const fSumX=()=>sxGet()===0?SX[0].n:`${SX[sxGet()].n} · ${ssT(ssGet(),snGet())}`;
+const fSumX=()=>sxGet()===0?SX[0].n:`${SX[sxGet()].n} · ${ssT(ssGet(),snGet())}${rbGet()&&sxRb(sxGet())?" · "+rbT():""}`;
+const sxNote=()=>`실질 수익률 · QQQ 하락 가중 ${SX_QB} · ${rbGet()&&sxRb(sxGet())?"반등 후 원래대로":"이후 원래대로"}`;
 const sxQ=a=>a<0?a*SX_QB:a;
-const fireSx=()=>{const c=sxGet(),ss=ssGet();return `<div class="fsub" id="fsx">${fHead("fx","스트레스 모드","fsX",fSumX())}<div class="fbd"${fOpen("fx")?"":" hidden"}><div class="sxg">${[1,2,3,0].map(i=>{const m=SX[i];return `<button type="button" class="sxo${i===c?" on":""}" data-sx="${i}" aria-pressed="${i===c}"><b>${m.n}</b><span>${m.d}</span></button>`}).join("")}</div><div id="ssW"${c===0?" hidden":""}><div class="ssh">충격 시작 시점</div><div class="ssg">${[0,1,2].map(m=>`<button type="button" class="sso${m===ss?" on":""}" data-ss="${m}" aria-pressed="${m===ss}">${m===1?"N년째":ssT(m)}</button>`).join("")}</div><div class="ssr" id="ssN"${ss===1?"":" hidden"}><span>파이어 후</span><div class="wrs"><button type="button" id="snDn" aria-label="줄이기">−</button><b id="snV">${snGet()}년째</b><button type="button" id="snUp" aria-label="늘리기">+</button></div></div></div><p class="sxn">실질 수익률 · QQQ 하락 가중 ${SX_QB} · 이후 원래대로</p></div></div>`};
+const fireSx=()=>{const c=sxGet(),ss=ssGet();return `<div class="fsub" id="fsx">${fHead("fx","스트레스 모드","fsX",fSumX())}<div class="fbd"${fOpen("fx")?"":" hidden"}><div class="sxg">${[1,2,3,0].map(i=>{const m=SX[i];return `<button type="button" class="sxo${i===c?" on":""}" data-sx="${i}" aria-pressed="${i===c}"><b>${m.n}</b><span>${m.d}</span></button>`}).join("")}</div><div id="ssW"${c===0?" hidden":""}><div class="ssh">충격 시작 시점</div><div class="ssg">${[0,1,2].map(m=>`<button type="button" class="sso${m===ss?" on":""}" data-ss="${m}" aria-pressed="${m===ss}">${m===1?"N년째":ssT(m)}</button>`).join("")}</div><div class="ssr" id="ssN"${ss===1?"":" hidden"}><span>파이어 후</span><div class="wrs"><button type="button" id="snDn" aria-label="줄이기">−</button><b id="snV">${snGet()}년째</b><button type="button" id="snUp" aria-label="늘리기">+</button></div></div><div id="rbW"${sxRb(c)?"":' class="rbd"'}><div class="ssh"><span class="rbt">반등</span><span class="rbx">횡보는 반등 없음</span></div><div class="ssg">${[0,1].map(v=>`<button type="button" class="sso${v===rbGet()?" on":""}" data-rb="${v}" aria-pressed="${v===rbGet()}"${sxRb(c)?"":" disabled"}>${v?"반등 N년":"반등 없음"}</button>`).join("")}</div><div class="ssr" id="rnN"${rbGet()?"":" hidden"}><span>스트레스 끝난 뒤</span><div class="wrs"><button type="button" id="rnDn" aria-label="줄이기"${sxRb(c)?"":" disabled"}>−</button><b id="rnV">${rnGet()}년간</b><button type="button" id="rnUp" aria-label="늘리기"${sxRb(c)?"":" disabled"}>+</button></div></div></div></div><p class="sxn" id="sxN">${sxNote()}</p></div></div>`};
 // o.sx: 스트레스 모드 지정 (없으면 현재 선택), o.rate: fireCore와 같음
 function fireSim(o={}){
  const k=fireCore(o),{sp,W,cd,rv,rq}=k;const sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=ssM===0?Math.min(sm.y*12,k.nv):sm.y*12,mr=a=>Math.pow(1+a,1/12)-1,sv0=mr(sm.a),sq0=mr(sxQ(sm.a));
+ // 반등: 스트레스가 끝난 다음 달부터 rn개월 동안, 스트레스가 없었을 때의 추세선까지 돌아오는 월 수익률 (VOO·QQQ 각각)
+ const rbOn=(o.rb==null?rbGet():o.rb)&&sn>0&&Math.pow(1+sv0,sn)<1,rn=rbOn?rnGet()*12:0,se=s0+sn,rbV=rbOn?Math.pow(Math.pow(1+rv,sn+rn)/Math.pow(1+sv0,sn),1/rn)-1:0,rbQ=rbOn?Math.pow(Math.pow(1+rq,sn+rn)/Math.pow(1+sq0,sn),1/rn)-1:0;
  // 초기 현금: 명목 수익 0% (실질로는 매달 물가만큼 가치 감소). 생활비는 현금 → VOO → QQQ 순서로 인출
  let cash=k.c0,voo=k.voo,qqq=k.qqq,bal=FIRE_BASE,ex=0,qs0=qqq;if(k.ci===0){voo+=qqq;qqq=0}const ser=[FIRE_BASE],sv=[voo],sq=[qqq],sc=[cash];
- for(let i=1;i<=sp.n;i++){const st=i>s0&&i<=s0+sn;voo*=1+(st?sv0:rv);qqq*=1+(st?sq0:rq);cash*=cd;const fc=Math.min(cash,W);cash-=fc;let r=W-fc;const t=Math.min(Math.max(voo,0),r);voo-=t;r-=t;qqq-=r;if(i===k.nv)qs0=qqq;if(i===k.ci&&qqq>0){voo+=qqq;qqq=0}bal=voo+qqq+cash;if(bal<0){ex=i;ser.push(0);sv.push(0);sq.push(0);sc.push(0);break}ser.push(bal);sv.push(voo);sq.push(qqq);sc.push(cash)}
+ for(let i=1;i<=sp.n;i++){const st=i>s0&&i<=se,rb=!st&&i>se&&i<=se+rn;voo*=1+(st?sv0:rb?rbV:rv);qqq*=1+(st?sq0:rb?rbQ:rq);cash*=cd;const fc=Math.min(cash,W);cash-=fc;let r=W-fc;const t=Math.min(Math.max(voo,0),r);voo-=t;r-=t;qqq-=r;if(i===k.nv)qs0=qqq;if(i===k.ci&&qqq>0){voo+=qqq;qqq=0}bal=voo+qqq+cash;if(bal<0){ex=i;ser.push(0);sv.push(0);sq.push(0);sc.push(0);break}ser.push(bal);sv.push(voo);sq.push(qqq);sc.push(cash)}
  const h=`<b>만 ${FIRE_END-1992}세 시점</b><br>물가 ${FIRE_INFL*100}% 가정`;
  if(!ex){
   const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12); // 오늘부터 80세 되는 해 말까지
@@ -1572,20 +1581,22 @@ const fireSimUpd=()=>{if(!$("srT"))return;const x=fireSim();$("srL").textContent
 // ── 최대 인출률 역산: 다른 설정은 고정, 80세 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 80세 목표 잔액 = 시작 자산 × f
 const mtGet=()=>{const v=parseInt(LS.get("mt","2"),10);return v>=0&&v<MX_T.length?v:0};
-let mxRes=null,mxSigV="",mxTi=0,mxNi=5;
+let mxRes=null,mxSigV="",mxTi=0,mxNi=5,mxNr=10;
 // 결과에 영향을 주는 설정만 비교 (현재 인출률·스트레스 선택은 결과와 무관)
-const mxSig=()=>[FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),LS.get("vm",""),LS.get("xc",""),mtGet(),snGet()].join("|");
-const mxPass=(h,sx,tg,ss)=>{const x=fireSim({rate:h/100,sx,ss});return x.ok&&x.b>=tg};
-function mxFind(sx,tg,ss){
- if(!mxPass(0,sx,tg,ss))return -1;if(mxPass(1000,sx,tg,ss))return 1000;
- let lo=0,hi=1000;while(hi-lo>1){const m=(lo+hi)>>1;mxPass(m,sx,tg,ss)?lo=m:hi=m}
+const mxSig=()=>[rnGet(),FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),LS.get("vm",""),LS.get("xc",""),mtGet(),snGet()].join("|");
+const mxPass=(h,sx,tg,ss,rb)=>{const x=fireSim({rate:h/100,sx,ss,rb});return x.ok&&x.b>=tg};
+function mxFind(sx,tg,ss,rb){
+ if(!mxPass(0,sx,tg,ss,rb))return -1;if(mxPass(1000,sx,tg,ss,rb))return 1000;
+ let lo=0,hi=1000;while(hi-lo>1){const m=(lo+hi)>>1;mxPass(m,sx,tg,ss,rb)?lo=m:hi=m}
  // 단조성 점검: 0.25%p 간격으로 잔액이 인출률에 따라 줄어드는지 확인, 깨지면 0.01%p 순차 탐색
- let pv=Infinity,mono=true;for(let h=0;h<=1000;h+=25){const x=fireSim({rate:h/100,sx,ss}),b=x.ok?x.b:-1;if(b>pv+1){mono=false;break}pv=b}
- if(mono)return lo;let best=-1;for(let h=0;h<=1000;h++)if(mxPass(h,sx,tg,ss))best=h;return best}
+ let pv=Infinity,mono=true;for(let h=0;h<=1000;h+=25){const x=fireSim({rate:h/100,sx,ss,rb}),b=x.ok?x.b:-1;if(b>pv+1){mono=false;break}pv=b}
+ if(mono)return lo;let best=-1;for(let h=0;h<=1000;h++)if(mxPass(h,sx,tg,ss,rb))best=h;return best}
 // 스트레스 4종 × 충격 시작 시점 3종 (없음은 시점과 무관해서 한 번만 계산)
-function mxCalc(){const tg=FIRE_BASE*MX_T[mtGet()].f;const one=(i,ss)=>{const h=mxFind(i,tg,ss),x=h<0?null:fireSim({rate:h/100,sx:i,ss});return {h,t:x&&x.ok?x.t:"",p:x&&x.ok?x.p:""}};
- return SX.map((m,i)=>{if(i===0){const z=one(0,0);return {i,c:[z,z,z]}}return {i,c:[0,1,2].map(ss=>one(i,ss))}})}
-const mxCell=()=>{const r=mxRes&&mxRes.find(r=>r.i===sxGet());return r?r.c[ssGet()]:null};
+// c: 반등 없음, d: 반등 N년 (없음 스트레스는 반등과 무관)
+function mxCalc(){const tg=FIRE_BASE*MX_T[mtGet()].f;const one=(i,ss,rb)=>{const h=mxFind(i,tg,ss,rb),x=h<0?null:fireSim({rate:h/100,sx:i,ss,rb});return {h,t:x&&x.ok?x.t:"",p:x&&x.ok?x.p:""}};
+ return SX.map((m,i)=>{if(i===0){const z=one(0,0,0);return {i,c:[z,z,z],d:[z,z,z]}}const c=[0,1,2].map(ss=>one(i,ss,0));return {i,c,d:sxRb(i)?[0,1,2].map(ss=>one(i,ss,1)):c}})}
+const mxRow=r=>rbGet()?r.d:r.c;
+const mxCell=()=>{const r=mxRes&&mxRes.find(r=>r.i===sxGet());return r?mxRow(r)[ssGet()]:null};
 const mxM=h=>Math.round(FIRE_BASE*h/10000/12); // 월 인출액(원)
 const mxMan=v=>Math.round(v/10000).toLocaleString("ko-KR")+"만원";
 const mxPct=h=>h<0?"불가":h>=1000?"10% 이상":(h/100).toFixed(2)+"%";
@@ -1596,12 +1607,12 @@ const mxBody=()=>{
  const c=sxGet(),sc=ssGet(),r=mxCell(),m=r.h<0?0:mxM(r.h);
  const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),tg=FIRE_BASE*MX_T[mtGet()].f;
  const main=`<div class="ftw"><div class="ftl"><div class="wrl">목표 자산 잔액</div><div class="ftv">${fWon(tg)}</div><div class="srp">명목 ${fWon(tg*Math.pow(1+FIRE_INFL,yrs))}</div></div><div class="ftl mxr2"><div class="wrl">최대 인출률</div><div class="ftv">${mxPct(r.h)}${mxApN()?`<button type="button" class="mxap" id="mxAp"${mxSig()!==mxSigV?" disabled":""}>적용</button>`:""}</div><div class="srp">월 ${mxMan(m)}</div></div></div>`;
- const rows=[...mxRes.slice(1),mxRes[0]].map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${r.c.map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${mxPct(x.h)}</td>`).join("")}</tr>`).join("");
- return main+`<table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table><p class="mxe" id="mxSt"${mxSig()!==mxSigV?"":" hidden"}>설정이 바뀌었어요 · 다시 계산해 주세요</p>`};
-const fireMx=()=>{const t=mtGet();if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet()} // 처음 열 때 자동 계산
+ const rows=[...mxRes.slice(1),mxRes[0]].map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${mxPct(x.h)}</td>`).join("")}</tr>`).join("");
+ return main+`<table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table>${c===0?"":!sxRb(c)?`<p class="mxrg">${SX[c].n}는 반등 없음</p>`:(()=>{const q=mxRes.find(r=>r.i===c);return `<p class="mxrg">${SX[c].n} · ${ssT(sc,mxNi)} 기준 <b>반등 없음 ${mxPct(q.c[sc].h)} ~ 반등 ${mxNr}년 ${mxPct(q.d[sc].h)}</b></p>`})()}<p class="mxe" id="mxSt"${mxSig()!==mxSigV?"":" hidden"}>설정이 바뀌었어요 · 다시 계산해 주세요</p>`};
+const fireMx=()=>{const t=mtGet();if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();mxNr=rnGet()} // 처음 열 때 자동 계산
  return `<div class="fsub" id="fmx">${fHead("fm","최대 인출률","fsM",fSumM())}<div class="fbd"${fOpen("fm")?"":" hidden"}><div class="mxr"><span>목표 잔액 (시작 자산 대비)</span><div class="wrs mxs"><button type="button" id="mtDn" aria-label="이전 옵션">−</button><b id="mtV">${MX_T[t].n}</b><button type="button" id="mtUp" aria-label="다음 옵션">+</button></div></div><button type="button" class="mxb" id="mxGo">${mxRes?"다시 계산하기":"계산하기"}</button><div id="mxOut">${mxBody()}</div></div></div>`};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iOS에서 :active(눌림 표시)가 동작하도록
-let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","mt","fo","ft","fw","fs","fx","fm"]; // 초기화 대상 (설정 + 접힘 상태)
+let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt","fo","ft","fw","fs","fx","fm"]; // 초기화 대상 (설정 + 접힘 상태)
 const mxStale=()=>{const e=$("mxSt");if(e)e.hidden=mxSig()===mxSigV;const a=$("mxAp");if(a)a.disabled=mxSig()!==mxSigV};
 const fireSm=()=>{
  const x=fireSim();
@@ -1652,11 +1663,13 @@ document.addEventListener("visibilitychange",stStop);
 $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.test(sb.id)){if(e.detail===0)stepAct(sb.id);return} // 포인터로 이미 처리됨(키보드 클릭만 여기서)
  if(e.target.closest("#mxAp")){const n=mxApN(),a=$("mxAp");if(!n||a.disabled)return;LS.set("wr",String(n));const c=wrCalc(wrGet());$("wrV").textContent=c.t;$("wrM").textContent=c.m.toLocaleString("ko-KR")+"원";$("wrY").innerHTML=wrSub(c);cyUpd();fireSimUpd();
   a.textContent="적용됨 ✓";a.classList.add("on");setTimeout(()=>{const b=$("mxAp");if(b){b.textContent="적용";b.classList.remove("on")}},1200);return}
- if(e.target.closest("#mxGo")){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();{const g=$("mxGo");g.textContent="다시 계산하기";g.classList.add("pr");setTimeout(()=>g.classList.remove("pr"),260)}$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM();return}
+ if(e.target.closest("#mxGo")){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();mxNr=rnGet();{const g=$("mxGo");g.textContent="다시 계산하기";g.classList.add("pr");setTimeout(()=>g.classList.remove("pr"),260)}$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM();return}
  const mo=e.target.closest("#mtDn,#mtUp");if(mo){const n=MX_T.length;LS.set("mt",String(Math.max(0,Math.min(n-1,mtGet()+(mo.id==="mtUp"?1:-1)))));$("mtV").textContent=MX_T[mtGet()].n;mxStale();return}
  const ssb=e.target.closest("[data-ss]");if(ssb){LS.set("ss",ssb.dataset.ss);document.querySelectorAll("#fsx .sso").forEach(b=>{const on=b===ssb;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("ssN").hidden=ssGet()!==1;$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
+ const rbb=e.target.closest("[data-rb]");if(rbb){LS.set("rb",rbb.dataset.rb);document.querySelectorAll("#fsx [data-rb]").forEach(b=>{const on=b===rbb;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("rnN").hidden=!rbGet();$("sxN").textContent=sxNote();$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
+ const rnb=e.target.closest("#rnDn,#rnUp");if(rnb){LS.set("rn",String(Math.max(1,Math.min(20,rnGet()+(rnb.id==="rnUp"?1:-1)))));$("rnV").textContent=rnGet()+"년간";$("fsX").textContent=fSumX();fireSimUpd();return}
  const snb=e.target.closest("#snDn,#snUp");if(snb){LS.set("sn",String(Math.max(1,Math.min(40,snGet()+(snb.id==="snUp"?1:-1)))));$("snV").textContent=snGet()+"년째";$("fsX").textContent=fSumX();fireSimUpd();return}
- const so=e.target.closest("[data-sx]");if(so){LS.set("sx",so.dataset.sx);$("ssW").hidden=so.dataset.sx==="0";document.querySelectorAll("#fsx .sxo").forEach(b=>{const on=b===so;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
+ const so=e.target.closest("[data-sx]");if(so){LS.set("sx",so.dataset.sx);$("ssW").hidden=so.dataset.sx==="0";{const ok=sxRb(sxGet());$("rbW").classList.toggle("rbd",!ok);$("rbW").querySelectorAll("button").forEach(b=>b.disabled=!ok);$("sxN").textContent=sxNote()}document.querySelectorAll("#fsx .sxo").forEach(b=>{const on=b===so;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
  const fb=e.target.closest(".fsb");if(fb){const o=fb.getAttribute("aria-expanded")!=="true";fb.setAttribute("aria-expanded",o);fb.nextElementSibling.hidden=!o;LS.set(fb.dataset.k,o?"1":"0");return}
  const hd=e.target.closest("#fpHd");if(hd){const o=hd.getAttribute("aria-expanded")!=="true";hd.setAttribute("aria-expanded",o);hd.nextElementSibling.hidden=!o;LS.set("fo",o?"1":"0");return}
  if(e.target.closest("#fpReset")){const b=$("fpReset");
