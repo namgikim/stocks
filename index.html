@@ -1458,7 +1458,7 @@ const FP_US=[["QLD","QLD",38999109],["379810","KODEX 미국나스닥100",5950720
 let FIRE_BASE=FP_ETC+178097108+83183564-FP_HOME; // 파이어 자산 합산 금액 (종목은 시트 평가금액으로 갱신, 못 찾으면 기본값)
 const fpV=a=>{const x=items.find(r=>r.ticker===a[0]);return x&&x.v&&x.v.KRW>0?Math.round(x.v.KRW):a[2]};
 function fpData(){const us=FP_US.map(a=>[a[1],fpV(a)]),vl=FP_VL.map(a=>[a[1],fpV(a)]),su=us.reduce((q,a)=>q+a[1],0),sv=vl.reduce((q,a)=>q+a[1],0);FIRE_BASE=FP_ETC+su+sv-FP_HOME;return{us,vl,su,sv}}
-const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","35"))*10)/10;return n>=5&&n<=100?n:35}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
+const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","31.7"))*10)/10;return n>=5&&n<=100?n:31.7}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
 const wrCalc=n=>{const y=Math.round(FIRE_BASE*n/1000),m=Math.round(y/12);return {y,m,t:(n/10).toFixed(Number.isInteger(n)?1:2)+"%"}};
 const wrSub=c=>`연 ${c.y.toLocaleString("ko-KR")}원<br>합산 금액 기준`;
 const cyGet=()=>{const n=parseInt(LS.get("cy","3"),10);return n>=0&&n<=10?n:2};
@@ -1473,12 +1473,12 @@ const fireWr=()=>{
 // - 파이어 후: 실질 월 수익률 = (1+연 기대 수익률/12)/(1+물가)^(1/12)-1 로 불리고, 월 사용액은 오늘 돈 기준 고정(=명목으로는 매달 물가만큼 증가)
 // - 기준 나이(FIRE_AGE) 시점 잔액: 실질 잔액 = 현재 가치, 명목 잔액 = 현재 가치 × (1+물가)^(오늘~기준 나이 말까지 연수)
 const FIRE_INFL=0.02; // 물가상승률 가정
-const srGet=()=>{const n=parseInt(LS.get("sr","55"),10);return n>=0&&n<=150?n:70};
+const srGet=()=>{const n=parseInt(LS.get("sr","78"),10);return n>=0&&n<=150?n:70};
 const fWon=n=>{const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(1)+"억원":Math.round(n/1e4).toLocaleString("ko-KR")+"만원"};
 // 종목 설정(투트랙): 전반기 VOO, 후반기 QQQ
 // - VOO 배분액 = 전반기 동안 (초기 현금으로 못 채우는) 인출액을 VOO 실질 수익률로 할인한 합계
 // - 나머지는 QQQ에 두고 전반기 내내 굴리다가, 후반기부터 인출 (VOO가 일찍 바닥나면 QQQ에서 인출)
-const qrGet=()=>{const n=parseInt(LS.get("qr","65"),10);return n>=0&&n<=150?n:80};
+const qrGet=()=>{const n=parseInt(LS.get("qr","88"),10);return n>=0&&n<=150?n:80};
 const vyGet=n=>{const k=parseInt(LS.get("vm","229"),10);return Math.max(0,Math.min(n,isNaN(k)?229:k))}; // 전반기(VOO) 기간: 개월 단위
 const cmGet=qm=>{if(qm<=0)return -1;const k=parseInt(LS.get("xc","0"),10);return isNaN(k)?0:Math.max(-1,Math.min(qm-1,k))}; // 후반기 시작 후 QQQ→VOO 전환까지 개월 (-1=안 함, 0=곧바로)
 const ymAt=(fy,k)=>{const [y,m]=fy.split("-").map(Number),t=y*12+m-1+k-1;return `${Math.floor(t/12)}년 ${t%12+1}월`};
@@ -1499,9 +1499,9 @@ function fireCore(o={}){
 const SX_QB=1.3;
 const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
 const SX_ORD=[1,2,4,3,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
-const sxGet=()=>{const v=parseInt(LS.get("sx","2"),10);return v>=0&&v<SX.length?v:0};
+const sxGet=()=>{const v=parseInt(LS.get("sx","4"),10);return v>=0&&v<SX.length?v:0};
 // 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
-const ssGet=()=>{const v=parseInt(LS.get("ss","1"),10);return v>=0&&v<=2?v:0};
+const ssGet=()=>{const v=parseInt(LS.get("ss","0"),10);return v>=0&&v<=2?v:0};
 const snGet=()=>{const v=parseInt(LS.get("sn","3"),10);return v>=1&&v<=40?v:5};
 const rbGet=()=>LS.get("rb","1")==="1"?1:0;
 const sxRb=i=>SX[i].r>0&&Math.pow(1+SX[i].a,SX[i].y)<1; // 역사적 반등이 정의된 하락 시나리오만
@@ -1593,7 +1593,7 @@ const stGraph=x=>{
 const fireSimUpd=()=>{if(!$("srT"))return;const x=fireSim();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;$("srG").innerHTML=stGraph(x);stUpd();fsUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 기준 나이 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 기준 나이 목표 잔액 = 시작 자산 × f
-const mtGet=()=>{const v=parseInt(LS.get("mt","4"),10);return v>=0&&v<MX_T.length?v:0};
+const mtGet=()=>{const v=parseInt(LS.get("mt","1"),10);return v>=0&&v<MX_T.length?v:0};
 let mxRes=null,mxSigV="",mxTi=0,mxNi=3;
 // 결과에 영향을 주는 설정만 비교 (현재 인출률·스트레스 선택은 결과와 무관)
 const mxSig=()=>[FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),LS.get("vm",""),LS.get("xc",""),mtGet(),snGet()].join("|");
