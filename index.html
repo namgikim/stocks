@@ -558,6 +558,7 @@ html,body{height:100%;overflow:hidden}
 #fpPm{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}#fpPm[hidden]{display:none}#fpPm .mb{max-width:360px}
 #fpPm p.fpph{margin:0 0 10px;font-size:13px;color:var(--t3)}#fpPt{display:block;width:100%;box-sizing:border-box;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);outline:none;resize:vertical;min-height:150px}#fpPt:focus{border-color:var(--blue)}
 .fppe{margin:8px 0 0;font-size:12.5px;color:var(--up);word-break:break-all}.fppb{display:flex;gap:8px;margin-top:14px}.fppb button{flex:1;padding:13px 0;border-radius:12px;font-weight:700;font-size:15px}#fpPc{background:var(--seg);color:var(--t2)}.fppb .ok{margin:0}
+.mxtb .mxmn{font:inherit;font-weight:700;color:var(--blue);background:var(--blue-bg,rgba(49,130,246,.12));border-radius:8px;padding:3px 7px;margin:-3px -7px;-webkit-tap-highlight-color:transparent}.mxtb .mxmn:active{background:rgba(49,130,246,.25)}
 </style>
 </head>
 <body>
@@ -1495,7 +1496,8 @@ function fireCore(o={}){
 }
 // 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.3배)
 const SX_QB=1.3;
-const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30},{n:"장기 약세",d:"5년간 연 −5%",y:5,a:-0.05},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005}];
+const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30},{n:"장기 약세 5년",d:"5년간 연 −5%",y:5,a:-0.05},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005},{n:"장기 약세 10년",d:"10년간 연 −3%",y:10,a:-0.03}];
+const SX_ORD=[1,2,4,3,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
 const sxGet=()=>{const v=parseInt(LS.get("sx","2"),10);return v>=0&&v<SX.length?v:0};
 // 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
 const ssGet=()=>{const v=parseInt(LS.get("ss","1"),10);return v>=0&&v<=2?v:0};
@@ -1508,7 +1510,7 @@ const ssT=(m,n)=>m===0?"파이어 직후":m===1?`${n}년째`:"후반기 시작";
 const fSumX=()=>sxGet()===0?SX[0].n:`${SX[sxGet()].n} · ${ssT(ssGet(),snGet())}${rbGet()&&sxRb(sxGet())?" · "+rbT():""}`;
 const sxNote=()=>`실질 수익률 · QQQ 하락 가중 ${SX_QB} · ${rbGet()&&sxRb(sxGet())?"고점 회복 후 원래대로":"이후 원래대로"}`;
 const sxQ=a=>a<0?a*SX_QB:a;
-const fireSx=()=>{const c=sxGet(),ss=ssGet();return `<div class="fsub" id="fsx">${fHead("fx","스트레스 모드","fsX",fSumX())}<div class="fbd"${fOpen("fx")?"":" hidden"}><div class="sxg">${[1,2,3,0].map(i=>{const m=SX[i];return `<button type="button" class="sxo${i===c?" on":""}" data-sx="${i}" aria-pressed="${i===c}"><b>${m.n}</b><span>${m.d}</span></button>`}).join("")}</div><div id="ssW"${c===0?" hidden":""}><div class="ssh">충격 시작 시점</div><div class="ssg">${[0,1,2].map(m=>`<button type="button" class="sso${m===ss?" on":""}" data-ss="${m}" aria-pressed="${m===ss}">${m===1?"N년째":ssT(m)}</button>`).join("")}</div><div class="ssr" id="ssN"${ss===1?"":" hidden"}><span>파이어 후</span><div class="wrs"><button type="button" id="snDn" aria-label="줄이기">−</button><b id="snV">${snGet()}년째</b><button type="button" id="snUp" aria-label="늘리기">+</button></div></div><div id="rbW"${sxRb(c)?"":' class="rbd"'}><div class="ssh"><span class="rbt">반등</span><span class="rbx">횡보는 반등 없음</span></div><div class="ssg">${[0,1].map(v=>`<button type="button" class="sso${v===rbGet()?" on":""}" data-rb="${v}" aria-pressed="${v===rbGet()}"${sxRb(c)?"":" disabled"}>${v?"반등 N년":"반등 없음"}</button>`).join("")}</div><div class="ssr" id="rnN"${rbGet()?"":" hidden"}><span>스트레스 끝난 뒤</span><div class="wrs"><button type="button" id="rnDn" aria-label="줄이기"${sxRb(c)?"":" disabled"}>−</button><b id="rnV">${rnGet()}년간</b><button type="button" id="rnUp" aria-label="늘리기"${sxRb(c)?"":" disabled"}>+</button></div></div></div></div><p class="sxn" id="sxN">${sxNote()}</p></div></div>`};
+const fireSx=()=>{const c=sxGet(),ss=ssGet();return `<div class="fsub" id="fsx">${fHead("fx","스트레스 모드","fsX",fSumX())}<div class="fbd"${fOpen("fx")?"":" hidden"}><div class="sxg">${SX_ORD.filter(i=>i>0).map(i=>{const m=SX[i];return `<button type="button" class="sxo${i===c?" on":""}" data-sx="${i}" aria-pressed="${i===c}"><b>${m.n}</b><span>${m.d}</span></button>`}).join("")}</div><div id="ssW"${c===0?" hidden":""}><div class="ssh">충격 시작 시점</div><div class="ssg">${[0,1,2].map(m=>`<button type="button" class="sso${m===ss?" on":""}" data-ss="${m}" aria-pressed="${m===ss}">${m===1?"N년째":ssT(m)}</button>`).join("")}</div><div class="ssr" id="ssN"${ss===1?"":" hidden"}><span>파이어 후</span><div class="wrs"><button type="button" id="snDn" aria-label="줄이기">−</button><b id="snV">${snGet()}년째</b><button type="button" id="snUp" aria-label="늘리기">+</button></div></div><div id="rbW"${sxRb(c)?"":' class="rbd"'}><div class="ssh"><span class="rbt">반등</span><span class="rbx">횡보는 반등 없음</span></div><div class="ssg">${[0,1].map(v=>`<button type="button" class="sso${v===rbGet()?" on":""}" data-rb="${v}" aria-pressed="${v===rbGet()}"${sxRb(c)?"":" disabled"}>${v?"반등 N년":"반등 없음"}</button>`).join("")}</div><div class="ssr" id="rnN"${rbGet()?"":" hidden"}><span>스트레스 끝난 뒤</span><div class="wrs"><button type="button" id="rnDn" aria-label="줄이기"${sxRb(c)?"":" disabled"}>−</button><b id="rnV">${rnGet()}년간</b><button type="button" id="rnUp" aria-label="늘리기"${sxRb(c)?"":" disabled"}>+</button></div></div></div></div><p class="sxn" id="sxN">${sxNote()}</p></div></div>`};
 // o.sx: 스트레스 모드 지정 (없으면 현재 선택), o.rate: fireCore와 같음
 function fireSim(o={}){
  const k=fireCore(o),{sp,W,cd,rv,rq}=k;const sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=ssM===0?Math.min(sm.y*12,k.nv):sm.y*12,mr=a=>Math.pow(1+a,1/12)-1,sv0=mr(sm.a),sq0=mr(sxQ(sm.a));
@@ -1620,7 +1622,8 @@ const mxBody=()=>{
  const c=sxGet(),sc=ssGet(),r=mxCell(),m=r.h<0?0:mxM(r.h);
  const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),tg=FIRE_BASE*MX_T[mtGet()].f;
  const main=`<div class="ftw"><div class="ftl"><div class="wrl">목표 자산 잔액</div><div class="ftv">${fWon(tg)}</div><div class="srp">명목 ${fWon(tg*Math.pow(1+FIRE_INFL,yrs))}</div></div><div class="ftl mxr2"><div class="wrl">최대 인출률</div><div class="ftv">${mxPct(r.h)}${mxApN()?`<button type="button" class="mxap${mxDone()?" on":""}" id="mxAp"${mxSig()!==mxSigV?" disabled":""}>${mxDone()?"적용됨":"적용"}</button>`:""}</div><div class="srp">월 ${mxMan(m)}</div></div></div>`;
- const rows=[...mxRes.slice(1),mxRes[0]].map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${mxPct(x.h)}</td>`).join("")}</tr>`).join("");
+ let mi=-1,mj=-1,mh=1e9;mxRes.forEach(r=>{if(r.i>0)mxRow(r).forEach((x,j)=>{if(x.h>=50&&x.h<mh){mh=x.h;mi=r.i;mj=j}})}); // 표에서 가장 낮은 칸(스트레스 행만)
+ const rows=SX_ORD.map(i=>mxRes.find(r=>r.i===i)).map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${r.i===mi&&j===mj?`<button type="button" class="mxmn" data-mi="${mi}" data-mj="${mj}">${mxPct(x.h)}</button>`:mxPct(x.h)}</td>`).join("")}</tr>`).join("");
  return main+`<table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table>`};
 const fireMx=()=>{const t=mtGet();if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();mxNr=rnGet()} // 처음 열 때 자동 계산
  return `<div class="fsub" id="fmx">${fHead("fm","최대 인출률","fsM",fSumM())}<div class="fbd"${fOpen("fm")?"":" hidden"}><div class="mxr"><span>목표 잔액 (시작 자산 대비)</span><div class="wrs mxs"><button type="button" id="mtDn" aria-label="이전 옵션">−</button><b id="mtV">${MX_T[t].n}</b><button type="button" id="mtUp" aria-label="다음 옵션">+</button></div></div><p class="mxe" id="mxSt"${mxSig()!==mxSigV?"":" hidden"}>설정이 바뀌었어요 · 다시 계산해 주세요</p><button type="button" class="mxb" id="mxGo">${mxRes&&mxSig()!==mxSigV?"다시 계산하기":"계산하기"}</button><div id="mxOut">${mxBody()}</div></div></div>`};
@@ -1635,19 +1638,19 @@ function fpExport(){
  `qr=${qrGet()} # QQQ 명목 기대수익률 0.1% 단위`,
  `vm=${k.nv} # 전반기(VOO에서 인출) 개월 수, 나머지가 후반기(QQQ). 현재 ${ymT(k.nv)} / 후반기 ${ymT(k.qm)}`,
  `xc=${k.on?k.cm:-1} # 전환: 후반기 시작 후 N개월에 QQQ 전액→VOO (-1 안 함, 0 곧바로)`,
- `sx=${sx} # 스트레스 0 없음, 1 급락(첫해 −30%), 2 장기 약세(5년간 연 −5%), 3 10년 횡보(연 +0.5%) · 실질, QQQ 하락 ×${SX_QB}`,
+ `sx=${sx} # 스트레스 0 없음, 1 급락(첫해 −30%), 2 장기 약세 5년(5년간 연 −5%), 3 10년 횡보(연 +0.5%), 4 장기 약세 10년(10년간 연 −3%) · 실질, QQQ 하락 ×${SX_QB}`,
  `ss=${ssGet()} # 충격 시작 0 파이어 직후, 1 N년째(sn), 2 후반기 시작`,
  `sn=${snGet()} # ss=1일 때 N (1~40)`,
- `rb=${rbGet()} # 반등 0 없음, 1 있음 (급락·장기 약세만, rn년 안에 이전 고점까지 회복, 평소 수익률 이상)`,
+ `rb=${rbGet()} # 반등 0 없음, 1 있음 (누적 하락 시나리오만(횡보 제외), rn년 안에 이전 고점까지 회복, 평소 수익률 이상)`,
  `rn=${rnGet()} # 반등 년수 (1~20)`,
  `mt=${mtGet()} # 최대 인출률 목표 잔액 0~6 = ${MX_T.map(q=>q.n).join("/")} → 현재 ${MX_T[mtGet()].n}`,
  `# [참고] 시작 자산 ${Math.round(FIRE_BASE).toLocaleString("ko-KR")}원 (기타 ${FP_ETC.toLocaleString("ko-KR")} + 종목 ${Math.round(FIRE_BASE-FP_ETC+FP_HOME).toLocaleString("ko-KR")} − 주거 ${FP_HOME.toLocaleString("ko-KR")}), ${FIRE_END}년(만 ${FIRE_END-FIRE_BIRTH}세)까지 ${k.sp.t}`,
  `# [참고] 월 인출 ${wrCalc(wrGet()).m.toLocaleString("ko-KR")}원, 초기 현금 ${Math.round(k.c0).toLocaleString("ko-KR")}원, 시작 배분 VOO ${Math.round(k.voo).toLocaleString("ko-KR")} / QQQ ${Math.round(k.qqq).toLocaleString("ko-KR")}`,
  `# [결과] ${x.l} ${x.t}${x.p?" ("+x.p+")":""}, 후반기 시작 QQQ ${Math.round(x.qs0).toLocaleString("ko-KR")}원`];
  if(mxRes){L.push(`# [최대 인출률] 목표 ${MX_T[mxTi].n}, 열: 파이어 직후 / ${mxNi}년째 / 후반기 시작${rbGet()?", 반등 "+mxNr+"년":", 반등 없음"}${mxSig()!==mxSigV?" (설정 바뀜, 재계산 전 값)":""}`);
-  [...mxRes.slice(1),mxRes[0]].forEach(r=>L.push(`#  ${SX[r.i].n}: ${mxRow(r).map(q=>mxPct(q.h)).join(" / ")}`))}
+  SX_ORD.map(i=>mxRes.find(r=>r.i===i)).forEach(r=>L.push(`#  ${SX[r.i].n}: ${mxRow(r).map(q=>mxPct(q.h)).join(" / ")}`))}
  return L.join("\n")}
-const FP_SX={"없음":0,"급락":1,"장기약세":2,"10년횡보":3,"횡보":3},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
+const FP_SX={"없음":0,"급락":1,"장기약세":2,"장기약세5년":2,"10년횡보":3,"횡보":3,"장기약세10년":4},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
 const fpYm=v=>{const m=v.match(/(\d+)\s*년(?:\s*(\d+)\s*개월)?|(\d+)\s*개월/);return m?(m[3]!=null?+m[3]:(+m[1])*12+(+(m[2]||0))):null};
 const fpI=(v,a,b)=>{const n=parseInt(v,10);return /^-?\d+/.test(v.trim())&&n>=a&&n<=b?String(n):null};
 const fpP=(v,a,b,d)=>{const n=parseFloat(v);if(isNaN(n))return null;const t=/%/.test(v)?n*10:n,r=Math.round(t*d)/d;return r>=a&&r<=b?String(r):null}; // "3.5%"는 35로
@@ -1656,7 +1659,7 @@ const FP_V={
  wr:v=>fpP(v,5,100,10),cy:v=>fpI(v,0,10),sr:v=>fpP(v,0,150,1),qr:v=>fpP(v,0,150,1),
  vm:v=>{const y=fpYm(v);return y!=null&&/년|개월/.test(v)?(y<=600?String(y):null):fpI(v,0,600)},
  xc:v=>{const c=v.replace(/\s/g,"");if(/곧바로|즉시/.test(c))return "0";if(/안함|없음/.test(c))return "-1";const y=fpYm(v);return y!=null&&/년|개월/.test(v)?String(y):fpI(v,-1,600)},
- sx:v=>{const c=v.replace(/\s/g,"");return c in FP_SX?String(FP_SX[c]):fpI(v,0,3)},
+ sx:v=>{const c=v.replace(/\s/g,"");return c in FP_SX?String(FP_SX[c]):fpI(v,0,SX.length-1)},
  ss:v=>{const c=v.replace(/\s/g,"").toLowerCase();return c in FP_SS?String(FP_SS[c]):fpI(v,0,2)},
  sn:v=>fpI(v,1,40),
  rb:v=>{const c=v.trim().toLowerCase();return /^(1|있음|on|true|예)$/.test(c)?"1":/^(0|없음|off|false|아니오)$/.test(c)?"0":null},
@@ -1715,6 +1718,9 @@ $("firep").addEventListener("pointerdown",e=>{
 ["pointerup","pointercancel","pointerleave","contextmenu"].forEach(t=>$("firep").addEventListener(t,stStop,true));
 document.addEventListener("visibilitychange",stStop);
 $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.test(sb.id)){if(e.detail===0)stepAct(sb.id);return} // 포인터로 이미 처리됨(키보드 클릭만 여기서)
+ const mm=e.target.closest(".mxmn");if(mm){if(mxSig()!==mxSigV){toast("설정이 바뀌었어요 · 다시 계산해 주세요");return}
+  const i=+mm.dataset.mi,j=+mm.dataset.mj,q=mxRes.find(r=>r.i===i),h=q?mxRow(q)[j].h:-1;if(!(h>=50&&h<=1000))return;
+  LS.set("sx",String(i));LS.set("ss",String(j));LS.set("wr",String(h/10));const sc=$("sc"),st=sc.scrollTop;fireRender();sc.scrollTop=st;toast(`${SX[i].n} · ${ssT(j,mxNi)} 기준 ${mxPct(h)} 적용했어요`);return}
  if(e.target.closest("#mxAp")){const n=mxApN(),a=$("mxAp");if(!n||a.disabled)return;LS.set("wr",String(n));const c=wrCalc(wrGet());$("wrV").textContent=c.t;$("wrM").textContent=c.m.toLocaleString("ko-KR")+"원";$("wrY").innerHTML=wrSub(c);cyUpd();fireSimUpd();
   mxApUpd();return}
  if(e.target.closest("#mxGo")){const g=$("mxGo");if(g.classList.contains("pr"))return;g.classList.add("pr"); // 눌림 색을 먼저 그린 뒤 계산
@@ -1724,7 +1730,8 @@ $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.
  const rbb=e.target.closest("[data-rb]");if(rbb){LS.set("rb",rbb.dataset.rb);document.querySelectorAll("#fsx [data-rb]").forEach(b=>{const on=b===rbb;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("rnN").hidden=!rbGet();$("sxN").textContent=sxNote();$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
  const rnb=e.target.closest("#rnDn,#rnUp");if(rnb){LS.set("rn",String(Math.max(1,Math.min(20,rnGet()+(rnb.id==="rnUp"?1:-1)))));$("rnV").textContent=rnGet()+"년간";$("fsX").textContent=fSumX();fireSimUpd();return}
  const snb=e.target.closest("#snDn,#snUp");if(snb){LS.set("sn",String(Math.max(1,Math.min(40,snGet()+(snb.id==="snUp"?1:-1)))));$("snV").textContent=snGet()+"년째";$("fsX").textContent=fSumX();fireSimUpd();return}
- const so=e.target.closest("[data-sx]");if(so){LS.set("sx",so.dataset.sx);$("ssW").hidden=so.dataset.sx==="0";{const ok=sxRb(sxGet());$("rbW").classList.toggle("rbd",!ok);$("rbW").querySelectorAll("button").forEach(b=>b.disabled=!ok);$("sxN").textContent=sxNote()}document.querySelectorAll("#fsx .sxo").forEach(b=>{const on=b===so;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
+ const so=e.target.closest("[data-sx]");if(so){const nv=String(sxGet())===so.dataset.sx?"0":so.dataset.sx; // 선택된 모드를 다시 누르면 해제 = 없음
+  LS.set("sx",nv);$("ssW").hidden=nv==="0";{const ok=sxRb(sxGet());$("rbW").classList.toggle("rbd",!ok);$("rbW").querySelectorAll("button").forEach(b=>b.disabled=!ok);$("sxN").textContent=sxNote()}document.querySelectorAll("#fsx .sxo").forEach(b=>{const on=b.dataset.sx===nv;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
  const fb=e.target.closest(".fsb");if(fb){const o=fb.getAttribute("aria-expanded")!=="true";fb.setAttribute("aria-expanded",o);fb.nextElementSibling.hidden=!o;LS.set(fb.dataset.k,o?"1":"0");return}
  const hd=e.target.closest("#fpHd");if(hd){const o=hd.getAttribute("aria-expanded")!=="true";hd.setAttribute("aria-expanded",o);hd.nextElementSibling.hidden=!o;LS.set("fo",o?"1":"0");return}
  if(e.target.closest("#fpCopy")){const b=$("fpCopy");fpCopyTxt(fpExport()).then(ok=>{toast(ok?"인출 계획 설정을 복사했어요":"복사하지 못했어요");if(ok){b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)}});return}
@@ -1799,7 +1806,7 @@ function endDrag(e){
 pager.addEventListener("touchend",endDrag,{passive:true});
 pager.addEventListener("touchcancel",endDrag,{passive:true});
 $("infoBtn").onclick=()=>{$("modalAmt").textContent=NET?swV(NET):"-";$("modal").hidden=false};
-const pm=()=>$("pnlModal");$("pnlOk").onclick=()=>{pm().hidden=true};pm().onclick=e=>{if(e.target===pm())pm().hidden=true};const PT={"인출 계획":"스트레스 모드를 '급락'으로 설정하고, 매년 현재 총 평가금액을 기준으로 인출률을 다시 계산하는 것을 추천해요.","고점 뱃지":"52주 고점 대비 낙폭이 4% 이내인 종목에 '고점' 뱃지가 붙어요. 고점 가까이 회복했다는 뜻이에요.","주가손익":"매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요. 환노출 ETF를 제외한 모든 종목이 포함돼요.","환차손익":"매입할 때와 지금의 환율 차이로 생긴 손익 금액이에요. 해외상장종목만 포함돼요.","환노출 ETF":"국내상장 해외 ETF의 손익 금액이에요. 주가와 환율이 모두 영향을 줘요.","고점, 저점 기준":"52주 최고가를 고점, 최저가를 저점으로 해요. 종목마다 고(고점), 중(고점과 저점의 중간값), 저(저점) 중 하나를 고르면, 고른 종목들의 예상 손익이 합산돼요. 선택한 버튼을 다시 누르면 해제돼요.","영향 종목 기준":"나스닥100(A), S&P500(B) 섹터로 지정된 종목을 가져와요. 레버리지 종목은 평가금액에 레버리지 배수를 곱해서 지수 종목에 합산해요.","손익 시뮬레이션":"현재 총 손익에 예상 주가·예상 환율 변동액을 더한 값이에요.\n투자수익 토글을 켜면 순입금액 기준으로 계산해요.","예상 환율":"해외상장종목과 환노출 ETF의 평가금액에만 환율 변동을 반영해 계산한 값이에요. 원화 자산은 포함되지 않아요. 예상 주가에서 고른 변동분도 환율 계산에 반영돼요.","현금성 자산":"변동성이 적어서 주가 변동으로는 금액이 변하지 않는다고 가정해요. 환율 효과만 반영돼요."};document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pnl]");if(b){const k=b.dataset.pnl;$("pnlT").textContent=k;$("pnlP").textContent=PT[k]||(window.PTX&&PTX[k])||"";pm().hidden=false}});
+const pm=()=>$("pnlModal");$("pnlOk").onclick=()=>{pm().hidden=true};pm().onclick=e=>{if(e.target===pm())pm().hidden=true};const PT={"인출 계획":"최대 인출률 표의 최소값을 기준으로 인출률을 정하고, 매년 현재 총 평가금액으로 다시 계산하는 것을 추천해요.","고점 뱃지":"52주 고점 대비 낙폭이 4% 이내인 종목에 '고점' 뱃지가 붙어요. 고점 가까이 회복했다는 뜻이에요.","주가손익":"매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요. 환노출 ETF를 제외한 모든 종목이 포함돼요.","환차손익":"매입할 때와 지금의 환율 차이로 생긴 손익 금액이에요. 해외상장종목만 포함돼요.","환노출 ETF":"국내상장 해외 ETF의 손익 금액이에요. 주가와 환율이 모두 영향을 줘요.","고점, 저점 기준":"52주 최고가를 고점, 최저가를 저점으로 해요. 종목마다 고(고점), 중(고점과 저점의 중간값), 저(저점) 중 하나를 고르면, 고른 종목들의 예상 손익이 합산돼요. 선택한 버튼을 다시 누르면 해제돼요.","영향 종목 기준":"나스닥100(A), S&P500(B) 섹터로 지정된 종목을 가져와요. 레버리지 종목은 평가금액에 레버리지 배수를 곱해서 지수 종목에 합산해요.","손익 시뮬레이션":"현재 총 손익에 예상 주가·예상 환율 변동액을 더한 값이에요.\n투자수익 토글을 켜면 순입금액 기준으로 계산해요.","예상 환율":"해외상장종목과 환노출 ETF의 평가금액에만 환율 변동을 반영해 계산한 값이에요. 원화 자산은 포함되지 않아요. 예상 주가에서 고른 변동분도 환율 계산에 반영돼요.","현금성 자산":"변동성이 적어서 주가 변동으로는 금액이 변하지 않는다고 가정해요. 환율 효과만 반영돼요."};document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pnl]");if(b){const k=b.dataset.pnl;$("pnlT").textContent=k;$("pnlP").textContent=PT[k]||(window.PTX&&PTX[k])||"";pm().hidden=false}});
 $("modalOk").onclick=()=>{$("modal").hidden=true};
 $("modal").onclick=e=>{if(e.target===$("modal"))$("modal").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("modal").hidden=true;pm().hidden=true;closePw()}});
