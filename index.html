@@ -1506,14 +1506,14 @@ const sxRb=i=>SX[i].y>0&&Math.pow(1+SX[i].a,SX[i].y)<1; // 누적배수 1 미만
 const rbT=()=>rbGet()?`반등 ${rnGet()}년`:"반등 없음";
 const ssT=(m,n)=>m===0?"파이어 직후":m===1?`${n}년째`:"후반기 시작";
 const fSumX=()=>sxGet()===0?SX[0].n:`${SX[sxGet()].n} · ${ssT(ssGet(),snGet())}${rbGet()&&sxRb(sxGet())?" · "+rbT():""}`;
-const sxNote=()=>`실질 수익률 · QQQ 하락 가중 ${SX_QB} · ${rbGet()&&sxRb(sxGet())?"반등 후 원래대로":"이후 원래대로"}`;
+const sxNote=()=>`실질 수익률 · QQQ 하락 가중 ${SX_QB} · ${rbGet()&&sxRb(sxGet())?"고점 회복 후 원래대로":"이후 원래대로"}`;
 const sxQ=a=>a<0?a*SX_QB:a;
 const fireSx=()=>{const c=sxGet(),ss=ssGet();return `<div class="fsub" id="fsx">${fHead("fx","스트레스 모드","fsX",fSumX())}<div class="fbd"${fOpen("fx")?"":" hidden"}><div class="sxg">${[1,2,3,0].map(i=>{const m=SX[i];return `<button type="button" class="sxo${i===c?" on":""}" data-sx="${i}" aria-pressed="${i===c}"><b>${m.n}</b><span>${m.d}</span></button>`}).join("")}</div><div id="ssW"${c===0?" hidden":""}><div class="ssh">충격 시작 시점</div><div class="ssg">${[0,1,2].map(m=>`<button type="button" class="sso${m===ss?" on":""}" data-ss="${m}" aria-pressed="${m===ss}">${m===1?"N년째":ssT(m)}</button>`).join("")}</div><div class="ssr" id="ssN"${ss===1?"":" hidden"}><span>파이어 후</span><div class="wrs"><button type="button" id="snDn" aria-label="줄이기">−</button><b id="snV">${snGet()}년째</b><button type="button" id="snUp" aria-label="늘리기">+</button></div></div><div id="rbW"${sxRb(c)?"":' class="rbd"'}><div class="ssh"><span class="rbt">반등</span><span class="rbx">횡보는 반등 없음</span></div><div class="ssg">${[0,1].map(v=>`<button type="button" class="sso${v===rbGet()?" on":""}" data-rb="${v}" aria-pressed="${v===rbGet()}"${sxRb(c)?"":" disabled"}>${v?"반등 N년":"반등 없음"}</button>`).join("")}</div><div class="ssr" id="rnN"${rbGet()?"":" hidden"}><span>스트레스 끝난 뒤</span><div class="wrs"><button type="button" id="rnDn" aria-label="줄이기"${sxRb(c)?"":" disabled"}>−</button><b id="rnV">${rnGet()}년간</b><button type="button" id="rnUp" aria-label="늘리기"${sxRb(c)?"":" disabled"}>+</button></div></div></div></div><p class="sxn" id="sxN">${sxNote()}</p></div></div>`};
 // o.sx: 스트레스 모드 지정 (없으면 현재 선택), o.rate: fireCore와 같음
 function fireSim(o={}){
  const k=fireCore(o),{sp,W,cd,rv,rq}=k;const sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=ssM===0?Math.min(sm.y*12,k.nv):sm.y*12,mr=a=>Math.pow(1+a,1/12)-1,sv0=mr(sm.a),sq0=mr(sxQ(sm.a));
- // 반등: 스트레스가 끝난 다음 달부터 rn개월 동안, 스트레스가 없었을 때의 추세선까지 돌아오는 월 수익률 (VOO·QQQ 각각)
- const rbOn=(o.rb==null?rbGet():o.rb)&&sn>0&&Math.pow(1+sv0,sn)<1,rn=rbOn?rnGet()*12:0,se=s0+sn,rbV=rbOn?Math.pow(Math.pow(1+rv,sn+rn)/Math.pow(1+sv0,sn),1/rn)-1:0,rbQ=rbOn?Math.pow(Math.pow(1+rq,sn+rn)/Math.pow(1+sq0,sn),1/rn)-1:0;
+ // 반등: 스트레스가 끝난 다음 달부터 rn개월 동안, 스트레스 직전 고점까지 돌아오는 월 수익률 (VOO·QQQ 각각, 모두 개월 단위)
+ const rbOn=(o.rb==null?rbGet():o.rb)&&sn>0&&Math.pow(1+sv0,sn)<1,rn=rbOn?rnGet()*12:0,se=s0+sn,rbV=rbOn?Math.max(Math.pow(1/Math.pow(1+sv0,sn),1/rn)-1,rv):0,rbQ=rbOn?Math.max(Math.pow(1/Math.pow(1+sq0,sn),1/rn)-1,rq):0; // 이전 고점까지 회복(평소 수익률보다 느려지지 않게)
  // 초기 현금: 명목 수익 0% (실질로는 매달 물가만큼 가치 감소). 생활비는 현금 → VOO → QQQ 순서로 인출
  let cash=k.c0,voo=k.voo,qqq=k.qqq,bal=FIRE_BASE,ex=0,qs0=qqq;if(k.ci===0){voo+=qqq;qqq=0}const ser=[FIRE_BASE],sv=[voo],sq=[qqq],sc=[cash];
  for(let i=1;i<=sp.n;i++){const st=i>s0&&i<=se,rb=!st&&i>se&&i<=se+rn;voo*=1+(st?sv0:rb?rbV:rv);qqq*=1+(st?sq0:rb?rbQ:rq);cash*=cd;const fc=Math.min(cash,W);cash-=fc;let r=W-fc;const t=Math.min(Math.max(voo,0),r);voo-=t;r-=t;qqq-=r;if(i===k.nv)qs0=qqq;if(i===k.ci&&qqq>0){voo+=qqq;qqq=0}bal=voo+qqq+cash;if(bal<0){ex=i;ser.push(0);sv.push(0);sq.push(0);sc.push(0);break}ser.push(bal);sv.push(voo);sq.push(qqq);sc.push(cash)}
@@ -1638,7 +1638,7 @@ function fpExport(){
  `sx=${sx} # 스트레스 0 없음, 1 급락(첫해 −30%), 2 장기 약세(5년간 연 −5%), 3 10년 횡보(연 +0.5%) · 실질, QQQ 하락 ×${SX_QB}`,
  `ss=${ssGet()} # 충격 시작 0 파이어 직후, 1 N년째(sn), 2 후반기 시작`,
  `sn=${snGet()} # ss=1일 때 N (1~40)`,
- `rb=${rbGet()} # 반등 0 없음, 1 있음 (급락·장기 약세만, 추세선까지 회복)`,
+ `rb=${rbGet()} # 반등 0 없음, 1 있음 (급락·장기 약세만, rn년 안에 이전 고점까지 회복, 평소 수익률 이상)`,
  `rn=${rnGet()} # 반등 년수 (1~20)`,
  `mt=${mtGet()} # 최대 인출률 목표 잔액 0~6 = ${MX_T.map(q=>q.n).join("/")} → 현재 ${MX_T[mtGet()].n}`,
  `# [참고] 시작 자산 ${Math.round(FIRE_BASE).toLocaleString("ko-KR")}원 (기타 ${FP_ETC.toLocaleString("ko-KR")} + 종목 ${Math.round(FIRE_BASE-FP_ETC+FP_HOME).toLocaleString("ko-KR")} − 주거 ${FP_HOME.toLocaleString("ko-KR")}), ${FIRE_END}년(만 ${FIRE_END-FIRE_BIRTH}세)까지 ${k.sp.t}`,
