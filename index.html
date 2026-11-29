@@ -1458,7 +1458,7 @@ const FP_US=[["QLD","QLD",38999109],["379810","KODEX 미국나스닥100",5950720
 let FIRE_BASE=FP_ETC+178097108+83183564-FP_HOME; // 파이어 자산 합산 금액 (종목은 시트 평가금액으로 갱신, 못 찾으면 기본값)
 const fpV=a=>{const x=items.find(r=>r.ticker===a[0]);return x&&x.v&&x.v.KRW>0?Math.round(x.v.KRW):a[2]};
 function fpData(){const us=FP_US.map(a=>[a[1],fpV(a)]),vl=FP_VL.map(a=>[a[1],fpV(a)]),su=us.reduce((q,a)=>q+a[1],0),sv=vl.reduce((q,a)=>q+a[1],0);FIRE_BASE=FP_ETC+su+sv-FP_HOME;return{us,vl,su,sv}}
-const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","31.7"))*10)/10;return n>=5&&n<=100?n:31.7}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
+const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","31"))*10)/10;return n>=5&&n<=100?n:31}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
 const wrCalc=n=>{const y=Math.round(FIRE_BASE*n/1000),m=Math.round(y/12);return {y,m,t:(n/10).toFixed(Number.isInteger(n)?1:2)+"%"}};
 const wrSub=c=>`연 ${c.y.toLocaleString("ko-KR")}원<br>합산 금액 기준`;
 const cyGet=()=>{const n=parseInt(LS.get("cy","3"),10);return n>=0&&n<=10?n:2};
