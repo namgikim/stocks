@@ -1498,7 +1498,7 @@ function fireCore(o={}){
 // 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.3배)
 const SX_QB=1.3;
 const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
-const SX_ORD=[1,2,4,3,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
+const SX_ORD=[1,3,2,4,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
 const sxGet=()=>{const v=parseInt(LS.get("sx","4"),10);return v>=0&&v<SX.length?v:0};
 // 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
 const ssGet=()=>{const v=parseInt(LS.get("ss","0"),10);return v>=0&&v<=2?v:0};
@@ -1623,7 +1623,7 @@ const mxBody=()=>{
  const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),tg=FIRE_BASE*MX_T[mtGet()].f;
  const main=`<div class="ftw"><div class="ftl"><div class="wrl">목표 자산 잔액</div><div class="ftv">${fWon(tg)}</div><div class="srp">명목 ${fWon(tg*Math.pow(1+FIRE_INFL,yrs))}</div></div><div class="ftl mxr2"><div class="wrl">최대 인출률</div><div class="ftv">${mxPct(r.h)}${mxApN()?`<button type="button" class="mxap${mxDone()?" on":""}" id="mxAp"${mxSig()!==mxSigV?" disabled":""}>${mxDone()?"적용됨":"적용"}</button>`:""}</div><div class="srp">월 ${mxMan(m)}</div></div></div>`;
  let mi=-1,mj=-1,mh=1e9;mxRes.forEach(r=>{if(r.i>0)mxRow(r).forEach((x,j)=>{if(x.h>=50&&x.h<mh){mh=x.h;mi=r.i;mj=j}})}); // 표에서 가장 낮은 칸(스트레스 행만)
- const rows=SX_ORD.map(i=>mxRes.find(r=>r.i===i)).map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${r.i===mi&&j===mj?`<button type="button" class="mxmn" data-mi="${mi}" data-mj="${mj}">${mxPct(x.h)}</button>`:`<span class="mxv">${mxPct(x.h)}</span>`}${x.h>=0&&x.h<1000?`<small>월 ${mxMan(mxM(x.h)).replace("원","")}</small>`:""}</td>`).join("")}</tr>`).join("");
+ const rows=[0,...SX_ORD.filter(i=>i)].map(i=>mxRes.find(r=>r.i===i)).map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${r.i===mi&&j===mj?`<button type="button" class="mxmn" data-mi="${mi}" data-mj="${mj}">${mxPct(x.h)}</button>`:`<span class="mxv">${mxPct(x.h)}</span>`}${x.h>=0&&x.h<1000?`<small>월 ${mxMan(mxM(x.h)).replace("원","")}</small>`:""}</td>`).join("")}</tr>`).join("");
  return main+`<table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table>`};
 const fireMx=()=>{const t=mtGet();if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet()} // 처음 열 때 자동 계산
  return `<div class="fsub" id="fmx">${fHead("fm","최대 인출률","fsM",fSumM())}<div class="fbd"${fOpen("fm")?"":" hidden"}><div class="mxr"><span>목표 잔액 (시작 자산 대비)</span><div class="wrs mxs"><button type="button" id="mtDn" aria-label="이전 옵션">−</button><b id="mtV">${MX_T[t].n}</b><button type="button" id="mtUp" aria-label="다음 옵션">+</button></div></div><p class="mxe" id="mxSt"${mxSig()!==mxSigV?"":" hidden"}>설정이 바뀌었어요 · 다시 계산해 주세요</p><button type="button" class="mxb" id="mxGo">${mxRes&&mxSig()!==mxSigV?"다시 계산하기":"계산하기"}</button><div id="mxOut">${mxBody()}</div></div></div>`};
