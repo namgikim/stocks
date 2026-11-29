@@ -1495,8 +1495,8 @@ function fireCore(o={}){
  const qm=sp.n-nv,cm=cmGet(qm),on=cm>=0,ci=on?nv+cm:-1; // ci: 전환하는 달 (그 달 말에 QQQ 전액 → VOO, 0이면 시작 즉시)
  return {fy,sp,W,cd,rv,rq,nv,c0,voo,qqq:inv-voo,qm,cm,on,ci};
 }
-// 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.3배)
-const SX_QB=1.3;
+// 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.5배)
+const SX_QB=1.5;
 const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
 const SX_ORD=[1,3,2,4,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
 const sxGet=()=>{const v=parseInt(LS.get("sx","4"),10);return v>=0&&v<SX.length?v:0};
