@@ -1497,7 +1497,7 @@ function fireCore(o={}){
 }
 // 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.3배)
 const SX_QB=1.3;
-const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"장기 약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"장기 약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
+const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
 const SX_ORD=[1,2,4,3,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
 const sxGet=()=>{const v=parseInt(LS.get("sx","2"),10);return v>=0&&v<SX.length?v:0};
 // 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
@@ -1628,28 +1628,9 @@ const mxBody=()=>{
 const fireMx=()=>{const t=mtGet();if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet()} // 처음 열 때 자동 계산
  return `<div class="fsub" id="fmx">${fHead("fm","최대 인출률","fsM",fSumM())}<div class="fbd"${fOpen("fm")?"":" hidden"}><div class="mxr"><span>목표 잔액 (시작 자산 대비)</span><div class="wrs mxs"><button type="button" id="mtDn" aria-label="이전 옵션">−</button><b id="mtV">${MX_T[t].n}</b><button type="button" id="mtUp" aria-label="다음 옵션">+</button></div></div><p class="mxe" id="mxSt"${mxSig()!==mxSigV?"":" hidden"}>설정이 바뀌었어요 · 다시 계산해 주세요</p><button type="button" class="mxb" id="mxGo">${mxRes&&mxSig()!==mxSigV?"다시 계산하기":"계산하기"}</button><div id="mxOut">${mxBody()}</div></div></div>`};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iOS에서 :active(눌림 표시)가 동작하도록
-// 인출 계획 설정 내보내기/붙여넣기: key=value 한 줄씩, # 뒤는 설명(붙여넣을 때 무시). 일부 키만 넣어도 그 키만 바뀜
-function fpExport(){
- const k=fireCore(),x=fireSim(),sx=sxGet(),L=["#FIREPLAN v1 (key=value, # 뒤는 설명)",
- `fy=${fyGet()} # 파이어 시작 YYYY-MM (2026~2050)`,
- `wr=${wrGet()} # 인출률 0.1% 단위 (35=3.5%, 28.4=2.84%) 5~100, 시작 자산 대비 매년 같은 실질 금액`,
- `cy=${cyGet()} # 초기 현금 = 연 인출액 × 년수 (0~10), 명목 수익 0%`,
- `sr=${srGet()} # VOO 명목 기대수익률 0.1% 단위 (55=5.5%) 0~150, 물가 ${FIRE_INFL*100}% 빼서 실질로 계산`,
- `qr=${qrGet()} # QQQ 명목 기대수익률 0.1% 단위`,
- `vm=${k.nv} # 전반기(VOO에서 인출) 개월 수, 나머지가 후반기(QQQ). 현재 ${ymT(k.nv)} / 후반기 ${ymT(k.qm)}`,
- `xc=${k.on?k.cm:-1} # 전환: 후반기 시작 후 N개월에 QQQ 전액→VOO (-1 안 함, 0 곧바로)`,
- `sx=${sx} # 스트레스 0 없음, 1 급락(첫해 −30%), 2 장기 약세 5년(5년간 연 −5%), 3 10년 횡보(연 +0.5%), 4 장기 약세 10년(10년간 연 −3%) · 실질, QQQ 하락 ×${SX_QB}`,
- `ss=${ssGet()} # 충격 시작 0 파이어 직후, 1 N년째(sn), 2 후반기 시작`,
- `sn=${snGet()} # ss=1일 때 N (1~40)`,
- `rb=${rbGet()} # 반등 0 없음, 1 있음 (역사적 반등: 급락·장기 약세 10년은 4년 안에 이전 고점까지 회복(평소 수익률 이상), 장기 약세 5년·10년 횡보는 반등 없음)`,
- `mt=${mtGet()} # 최대 인출률 목표 잔액 0~6 = ${MX_T.map(q=>q.n).join("/")} → 현재 ${MX_T[mtGet()].n}`,
- `# [참고] 시작 자산 ${Math.round(FIRE_BASE).toLocaleString("ko-KR")}원 (기타 ${FP_ETC.toLocaleString("ko-KR")} + 종목 ${Math.round(FIRE_BASE-FP_ETC+FP_HOME).toLocaleString("ko-KR")} − 주거 ${FP_HOME.toLocaleString("ko-KR")}), ${FIRE_END}년(만 ${FIRE_END-FIRE_BIRTH}세)까지 ${k.sp.t}`,
- `# [참고] 월 인출 ${wrCalc(wrGet()).m.toLocaleString("ko-KR")}원, 초기 현금 ${Math.round(k.c0).toLocaleString("ko-KR")}원, 시작 배분 VOO ${Math.round(k.voo).toLocaleString("ko-KR")} / QQQ ${Math.round(k.qqq).toLocaleString("ko-KR")}`,
- `# [결과] ${x.l} ${x.t}${x.p?" ("+x.p+")":""}, 후반기 시작 QQQ ${Math.round(x.qs0).toLocaleString("ko-KR")}원`];
- if(mxRes){L.push(`# [최대 인출률] 목표 ${MX_T[mxTi].n}, 열: 파이어 직후 / ${mxNi}년째 / 후반기 시작${rbGet()?", 역사적 반등":", 반등 없음"}${mxSig()!==mxSigV?" (설정 바뀜, 재계산 전 값)":""}`);
-  SX_ORD.map(i=>mxRes.find(r=>r.i===i)).forEach(r=>L.push(`#  ${SX[r.i].n}: ${mxRow(r).map(q=>mxPct(q.h)).join(" / ")}`))}
- return L.join("\n")}
-const FP_SX={"없음":0,"급락":1,"장기약세":2,"장기약세5년":2,"10년횡보":3,"횡보":3,"장기약세10년":4},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
+// 인출 계획 설정 내보내기/붙여넣기: key=value를 쉼표로 이은 한 줄. 일부 키만 넣어도 그 키만 바뀜 (키: fy 파이어 시작, wr 인출률 0.1%, cy 현금 년, sr/qr VOO/QQQ 명목 0.1%, vm 전반기 개월, xc 전환(-1 안 함·0 곧바로·N개월), sx 스트레스 0없음 1급락 2약세5년 3횡보 4약세10년, ss 시점 0직후 1N년째 2후반기, sn N, rb 역사적 반등, mt 목표잔액 0~6)
+function fpExport(){const k=fireCore();return `fy=${fyGet()},wr=${wrGet()},cy=${cyGet()},sr=${srGet()},qr=${qrGet()},vm=${k.nv},xc=${k.on?k.cm:-1},sx=${sxGet()},ss=${ssGet()},sn=${snGet()},rb=${rbGet()},mt=${mtGet()}`}
+const FP_SX={"없음":0,"급락":1,"장기약세":2,"장기약세5년":2,"약세5년":2,"10년횡보":3,"횡보":3,"장기약세10년":4,"약세10년":4},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
 const fpYm=v=>{const m=v.match(/(\d+)\s*년(?:\s*(\d+)\s*개월)?|(\d+)\s*개월/);return m?(m[3]!=null?+m[3]:(+m[1])*12+(+(m[2]||0))):null};
 const fpI=(v,a,b)=>{const n=parseInt(v,10);return /^-?\d+/.test(v.trim())&&n>=a&&n<=b?String(n):null};
 const fpP=(v,a,b,d)=>{const n=parseFloat(v);if(isNaN(n))return null;const t=/%/.test(v)?n*10:n,r=Math.round(t*d)/d;return r>=a&&r<=b?String(r):null}; // "3.5%"는 35로
