@@ -551,6 +551,13 @@ html,body{height:100%;overflow:hidden}
 .rbx{display:none}#rbW.rbd .rbx{display:inline}#rbW.rbd .rbt{display:none}#rbW.rbd .ssg,#rbW.rbd .ssr{display:none}
 .ssr{justify-content:flex-end}
 #ssN .wrs,#rnN .wrs{width:116px}#ssN .wrs b,#rnN .wrs b{flex:1;text-align:center;white-space:nowrap}
+.fprs{display:flex;align-items:center;justify-content:space-between;padding:0 30px 6px 30px;margin-top:8px}.fprs button{padding:8px 6px;font-size:12px;font-weight:600;color:var(--t3);background:none;-webkit-tap-highlight-color:transparent}.fprs button.arm{color:var(--up);font-weight:700}
+.fprs button.done{color:var(--blue);font-weight:700}
+#fpCopy{display:inline-flex;align-items:center;vertical-align:middle;margin-right:2px}#fpCopy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#fpCopy svg .f{fill:var(--card)}#fpCopy.ok{color:var(--blue)}
+.fpic{display:inline-flex;align-items:center;gap:2px}#fpEdit{display:inline-flex;align-items:center}#fpEdit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#fpPm{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}#fpPm[hidden]{display:none}#fpPm .mb{max-width:360px}
+#fpPm p.fpph{margin:0 0 10px;font-size:13px;color:var(--t3)}#fpPt{display:block;width:100%;box-sizing:border-box;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);outline:none;resize:vertical;min-height:150px}#fpPt:focus{border-color:var(--blue)}
+.fppe{margin:8px 0 0;font-size:12.5px;color:var(--up);word-break:break-all}.fppb{display:flex;gap:8px;margin-top:14px}.fppb button{flex:1;padding:13px 0;border-radius:12px;font-weight:700;font-size:15px}#fpPc{background:var(--seg);color:var(--t2)}.fppb .ok{margin:0}
 </style>
 </head>
 <body>
@@ -581,6 +588,7 @@ html,body{height:100%;overflow:hidden}
 </div>
 <div id="toast"></div>
 <div id="modal" hidden><div class="mb" role="dialog" aria-modal="true"><h3>투자수익</h3><p class="lead">투자수익은 순입금액을 기준으로 상승한 금액을 의미해요. 종목을 사고팔아도 오차 없이 보이는 내 전체 성과예요.</p><div class="sub2">순입금액</div><div class="amt" id="modalAmt">-</div><p>이 금액은 삼성증권(해외, ISA), 신한증권(국내, ISA, 연금), KB증권(국내, 연금, 금현물) 계좌의 순입금액을 모두 합한 금액이에요.</p><button class="ok" id="modalOk">확인</button></div></div>
+<div id="fpPm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="fpPmT"><h3 id="fpPmT">설정 붙여넣기</h3><p class="fpph">복사한 설정이나 Claude가 준 설정을 붙여넣으세요. 넣은 항목만 바뀌어요.</p><textarea id="fpPt" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="fy=2028-01&#10;wr=35&#10;cy=3 ..."></textarea><div class="fppe" id="fpPe" hidden></div><div class="fppb"><button type="button" id="fpPc">취소</button><button type="button" class="ok" id="fpPa">적용</button></div></div></div>
 <div id="pnlModal" hidden><div class="mb" role="dialog" aria-modal="true"><h3 id="pnlT">주가손익</h3><p class="lead" id="pnlP">매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요.</p><button class="ok" id="pnlOk">확인</button></div></div>
 <div id="shModal" hidden><div class="shs0" role="dialog" aria-label="미리보기"><div class="shg"></div><div class="sht"><b>미리보기</b><button id="shClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shv" id="shw"><img id="shImg" alt="미리보기 이미지"></div><div class="shp"><div class="shl">포함할 카드</div><div class="shc" id="shc"><button type="button" data-shk="t"><i></i>총 평가금액</button><button type="button" data-shk="p"><i></i>종목 비중</button><button type="button" data-shk="c"><i></i>우리집 주식 vs 미국지수</button><button type="button" data-shk="a"><i></i>자산 추이</button></div><div class="shr"><button class="shs" id="shCopy" type="button">클립보드 복사</button><button class="shs2" id="shSave" type="button" aria-label="공유"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div></div></div></div>
 <div id="pwModal" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="pwTitle"><h3 id="pwTitle">비밀번호 확인</h3><p>금액 숨김을 해제하려면 비밀번호를 입력해 주세요.</p><input class="pwin" id="pwIn" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="비밀번호 4자리"><div class="pwerr" id="pwErr" role="alert"></div><div class="pwb"><button class="no" id="pwNo">취소</button></div></div></div>
@@ -1436,7 +1444,7 @@ const fHead=(k,t,id,sum)=>`<button type="button" class="fst fsb" data-k="${k}" a
 const fSumT=()=>{const v=fyGet(),[y,m]=v.split("-").map(Number);return `${y}년 ${m}월 · ${fireSpan(v).t}`};
 const fSumW=()=>{const c=wrCalc(wrGet());return `${c.t} · 월 ${Math.round(c.m/1e4).toLocaleString("ko-KR")}만원 · 현금 ${cyGet()}년`};
 const fSumS=()=>`실질 VOO ${rrTxt(srGet())} · QQQ ${rrTxt(qrGet())}`;
-const fsUpd=()=>{if($("fsT"))$("fsT").textContent=fSumT();if($("fsW"))$("fsW").textContent=fSumW();if($("fsS"))$("fsS").innerHTML=fSumS()};
+const fsUpd=()=>{if($("fsT"))$("fsT").textContent=fSumT();if($("fsW"))$("fsW").textContent=fSumW();if($("fsS"))$("fsS").innerHTML=fSumS();mxApUpd()};
 const fireTerm=()=>{
  let v=LS.get("fy","2028-01");if(!/^\d{4}-\d{2}$/.test(v))v="2028-01";
  const [y,m]=v.split("-").map(Number),sp=fireSpan(v);
@@ -1447,10 +1455,10 @@ const FP_US=[["QLD","QLD",38999109],["379810","KODEX 미국나스닥100",5950720
 let FIRE_BASE=FP_ETC+178097108+83183564-FP_HOME; // 파이어 자산 합산 금액 (종목은 시트 평가금액으로 갱신, 못 찾으면 기본값)
 const fpV=a=>{const x=items.find(r=>r.ticker===a[0]);return x&&x.v&&x.v.KRW>0?Math.round(x.v.KRW):a[2]};
 function fpData(){const us=FP_US.map(a=>[a[1],fpV(a)]),vl=FP_VL.map(a=>[a[1],fpV(a)]),su=us.reduce((q,a)=>q+a[1],0),sv=vl.reduce((q,a)=>q+a[1],0);FIRE_BASE=FP_ETC+su+sv-FP_HOME;return{us,vl,su,sv}}
-const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","28"))*10)/10;return n>=5&&n<=100?n:35}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
+const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","35"))*10)/10;return n>=5&&n<=100?n:35}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
 const wrCalc=n=>{const y=Math.round(FIRE_BASE*n/1000),m=Math.round(y/12);return {y,m,t:(n/10).toFixed(Number.isInteger(n)?1:2)+"%"}};
 const wrSub=c=>`연 ${c.y.toLocaleString("ko-KR")}원<br>합산 금액 기준`;
-const cyGet=()=>{const n=parseInt(LS.get("cy","5"),10);return n>=0&&n<=10?n:2};
+const cyGet=()=>{const n=parseInt(LS.get("cy","3"),10);return n>=0&&n<=10?n:2};
 const cyCalc=()=>{const c=wrCalc(wrGet()).y*cyGet();return {c,i:FIRE_BASE-c}};
 const cySum=()=>{const x=cyCalc();return cyGet()?`현금 ${fWon(x.c)}`:"현금 없음"};
 const cyUpd=()=>{if(!$("cyV"))return;$("cyV").textContent=cyGet()+"년";$("cyS").innerHTML=cySum()};
@@ -1469,7 +1477,7 @@ const fWon=n=>{const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(1)+"억원":Mat
 // - 나머지는 QQQ에 두고 전반기 내내 굴리다가, 후반기부터 인출 (VOO가 일찍 바닥나면 QQQ에서 인출)
 const qrGet=()=>{const n=parseInt(LS.get("qr","65"),10);return n>=0&&n<=150?n:80};
 const vyGet=n=>{const k=parseInt(LS.get("vm","229"),10);return Math.max(0,Math.min(n,isNaN(k)?229:k))}; // 전반기(VOO) 기간: 개월 단위
-const cmGet=qm=>{if(qm<=0)return -1;const k=parseInt(LS.get("xc","120"),10);return isNaN(k)?120:Math.max(-1,Math.min(qm-1,k))}; // 후반기 시작 후 QQQ→VOO 전환까지 개월 (-1=안 함, 0=곧바로)
+const cmGet=qm=>{if(qm<=0)return -1;const k=parseInt(LS.get("xc","0"),10);return isNaN(k)?0:Math.max(-1,Math.min(qm-1,k))}; // 후반기 시작 후 QQQ→VOO 전환까지 개월 (-1=안 함, 0=곧바로)
 const ymAt=(fy,k)=>{const [y,m]=fy.split("-").map(Number),t=y*12+m-1+k-1;return `${Math.floor(t/12)}년 ${t%12+1}월`};
 const fyGet=()=>{const v=LS.get("fy","2028-01");return /^\d{4}-\d{2}$/.test(v)?v:"2028-01"};
 const rReal=r=>(1+r/1000/12)/Math.pow(1+FIRE_INFL,1/12)-1;
@@ -1487,11 +1495,11 @@ function fireCore(o={}){
 // 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.3배)
 const SX_QB=1.3;
 const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30},{n:"장기 약세",d:"5년간 연 −5%",y:5,a:-0.05},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005}];
-const sxGet=()=>{const v=parseInt(LS.get("sx","1"),10);return v>=0&&v<SX.length?v:0};
+const sxGet=()=>{const v=parseInt(LS.get("sx","2"),10);return v>=0&&v<SX.length?v:0};
 // 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
-const ssGet=()=>{const v=parseInt(LS.get("ss","0"),10);return v>=0&&v<=2?v:0};
-const snGet=()=>{const v=parseInt(LS.get("sn","5"),10);return v>=1&&v<=40?v:5};
-const rbGet=()=>LS.get("rb","0")==="1"?1:0;
+const ssGet=()=>{const v=parseInt(LS.get("ss","1"),10);return v>=0&&v<=2?v:0};
+const snGet=()=>{const v=parseInt(LS.get("sn","3"),10);return v>=1&&v<=40?v:5};
+const rbGet=()=>LS.get("rb","1")==="1"?1:0;
 const rnGet=()=>{const v=parseInt(LS.get("rn","10"),10);return v>=1&&v<=20?v:10};
 const sxRb=i=>SX[i].y>0&&Math.pow(1+SX[i].a,SX[i].y)<1; // 누적배수 1 미만(가격 하락)일 때만 반등 적용
 const rbT=()=>rbGet()?`반등 ${rnGet()}년`:"반등 없음";
@@ -1582,8 +1590,8 @@ const stGraph=x=>{
 const fireSimUpd=()=>{if(!$("srT"))return;const x=fireSim();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;$("srG").innerHTML=stGraph(x);stUpd();fsUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 80세 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 80세 목표 잔액 = 시작 자산 × f
-const mtGet=()=>{const v=parseInt(LS.get("mt","2"),10);return v>=0&&v<MX_T.length?v:0};
-let mxRes=null,mxSigV="",mxTi=0,mxNi=5,mxNr=10;
+const mtGet=()=>{const v=parseInt(LS.get("mt","4"),10);return v>=0&&v<MX_T.length?v:0};
+let mxRes=null,mxSigV="",mxTi=0,mxNi=3,mxNr=10;
 // 결과에 영향을 주는 설정만 비교 (현재 인출률·스트레스 선택은 결과와 무관)
 const mxSig=()=>[rnGet(),FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),LS.get("vm",""),LS.get("xc",""),mtGet(),snGet()].join("|");
 const mxPass=(h,sx,tg,ss,rb)=>{const x=fireSim({rate:h/100,sx,ss,rb});return x.ok&&x.b>=tg};
@@ -1603,24 +1611,67 @@ const mxM=h=>Math.round(FIRE_BASE*h/10000/12); // 월 인출액(원)
 const mxMan=v=>Math.round(v/10000).toLocaleString("ko-KR")+"만원";
 const mxPct=h=>h<0?"불가":h>=1000?"10% 이상":(h/100).toFixed(2)+"%";
 const fSumM=()=>{if(!mxRes)return "계산 전";const r=mxCell();return `<span style="white-space:nowrap">${mxPct(r.h)} · ${sxGet()===0?SX[0].n:SX[sxGet()].n+" · "+ssT(ssGet(),mxNi)}</span> <span style="white-space:nowrap">· 목표 ${MX_T[mxTi].n}</span>`};
+const mxDone=()=>{const n=mxApN();return n>0&&Math.abs(wrGet()-n)<1e-9}; // 지금 인출률이 이 결과값과 같으면 적용된 상태
+const mxApUpd=()=>{const b=$("mxAp");if(!b)return;const d=mxDone();b.textContent=d?"적용됨":"적용";b.classList.toggle("on",d)};
 const mxApN=()=>{const r=mxCell();return r&&r.h>=50&&r.h<=1000?r.h/10:0}; // 인출률 설정 단위(0.1%)의 10분의 1 눈금까지 그대로
 const mxBody=()=>{
  if(!mxRes)return `<p class="mxe">버튼을 누르면 현재 설정으로 계산해요</p>`;
  const c=sxGet(),sc=ssGet(),r=mxCell(),m=r.h<0?0:mxM(r.h);
  const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),tg=FIRE_BASE*MX_T[mtGet()].f;
- const main=`<div class="ftw"><div class="ftl"><div class="wrl">목표 자산 잔액</div><div class="ftv">${fWon(tg)}</div><div class="srp">명목 ${fWon(tg*Math.pow(1+FIRE_INFL,yrs))}</div></div><div class="ftl mxr2"><div class="wrl">최대 인출률</div><div class="ftv">${mxPct(r.h)}${mxApN()?`<button type="button" class="mxap" id="mxAp"${mxSig()!==mxSigV?" disabled":""}>적용</button>`:""}</div><div class="srp">월 ${mxMan(m)}</div></div></div>`;
+ const main=`<div class="ftw"><div class="ftl"><div class="wrl">목표 자산 잔액</div><div class="ftv">${fWon(tg)}</div><div class="srp">명목 ${fWon(tg*Math.pow(1+FIRE_INFL,yrs))}</div></div><div class="ftl mxr2"><div class="wrl">최대 인출률</div><div class="ftv">${mxPct(r.h)}${mxApN()?`<button type="button" class="mxap${mxDone()?" on":""}" id="mxAp"${mxSig()!==mxSigV?" disabled":""}>${mxDone()?"적용됨":"적용"}</button>`:""}</div><div class="srp">월 ${mxMan(m)}</div></div></div>`;
  const rows=[...mxRes.slice(1),mxRes[0]].map(r=>`<tr${r.i===c?' class="on"':""}><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td${r.i===c&&(j===sc||r.i===0)?' class="mxb1"':""}>${mxPct(x.h)}</td>`).join("")}</tr>`).join("");
  return main+`<table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table>`};
 const fireMx=()=>{const t=mtGet();if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();mxNr=rnGet()} // 처음 열 때 자동 계산
  return `<div class="fsub" id="fmx">${fHead("fm","최대 인출률","fsM",fSumM())}<div class="fbd"${fOpen("fm")?"":" hidden"}><div class="mxr"><span>목표 잔액 (시작 자산 대비)</span><div class="wrs mxs"><button type="button" id="mtDn" aria-label="이전 옵션">−</button><b id="mtV">${MX_T[t].n}</b><button type="button" id="mtUp" aria-label="다음 옵션">+</button></div></div><p class="mxe" id="mxSt"${mxSig()!==mxSigV?"":" hidden"}>설정이 바뀌었어요 · 다시 계산해 주세요</p><button type="button" class="mxb" id="mxGo">${mxRes&&mxSig()!==mxSigV?"다시 계산하기":"계산하기"}</button><div id="mxOut">${mxBody()}</div></div></div>`};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iOS에서 :active(눌림 표시)가 동작하도록
+// 인출 계획 설정 내보내기/붙여넣기: key=value 한 줄씩, # 뒤는 설명(붙여넣을 때 무시). 일부 키만 넣어도 그 키만 바뀜
+function fpExport(){
+ const k=fireCore(),x=fireSim(),sx=sxGet(),L=["#FIREPLAN v1 (key=value, # 뒤는 설명)",
+ `fy=${fyGet()} # 파이어 시작 YYYY-MM (2026~2050)`,
+ `wr=${wrGet()} # 인출률 0.1% 단위 (35=3.5%, 28.4=2.84%) 5~100, 시작 자산 대비 매년 같은 실질 금액`,
+ `cy=${cyGet()} # 초기 현금 = 연 인출액 × 년수 (0~10), 명목 수익 0%`,
+ `sr=${srGet()} # VOO 명목 기대수익률 0.1% 단위 (55=5.5%) 0~150, 물가 ${FIRE_INFL*100}% 빼서 실질로 계산`,
+ `qr=${qrGet()} # QQQ 명목 기대수익률 0.1% 단위`,
+ `vm=${k.nv} # 전반기(VOO에서 인출) 개월 수, 나머지가 후반기(QQQ). 현재 ${ymT(k.nv)} / 후반기 ${ymT(k.qm)}`,
+ `xc=${k.on?k.cm:-1} # 전환: 후반기 시작 후 N개월에 QQQ 전액→VOO (-1 안 함, 0 곧바로)`,
+ `sx=${sx} # 스트레스 0 없음, 1 급락(첫해 −30%), 2 장기 약세(5년간 연 −5%), 3 10년 횡보(연 +0.5%) · 실질, QQQ 하락 ×${SX_QB}`,
+ `ss=${ssGet()} # 충격 시작 0 파이어 직후, 1 N년째(sn), 2 후반기 시작`,
+ `sn=${snGet()} # ss=1일 때 N (1~40)`,
+ `rb=${rbGet()} # 반등 0 없음, 1 있음 (급락·장기 약세만, 추세선까지 회복)`,
+ `rn=${rnGet()} # 반등 년수 (1~20)`,
+ `mt=${mtGet()} # 최대 인출률 목표 잔액 0~6 = ${MX_T.map(q=>q.n).join("/")} → 현재 ${MX_T[mtGet()].n}`,
+ `# [참고] 시작 자산 ${Math.round(FIRE_BASE).toLocaleString("ko-KR")}원 (기타 ${FP_ETC.toLocaleString("ko-KR")} + 종목 ${Math.round(FIRE_BASE-FP_ETC+FP_HOME).toLocaleString("ko-KR")} − 주거 ${FP_HOME.toLocaleString("ko-KR")}), ${FIRE_END}년(만 ${FIRE_END-1992}세)까지 ${k.sp.t}`,
+ `# [참고] 월 인출 ${wrCalc(wrGet()).m.toLocaleString("ko-KR")}원, 초기 현금 ${Math.round(k.c0).toLocaleString("ko-KR")}원, 시작 배분 VOO ${Math.round(k.voo).toLocaleString("ko-KR")} / QQQ ${Math.round(k.qqq).toLocaleString("ko-KR")}`,
+ `# [결과] ${x.l} ${x.t}${x.p?" ("+x.p+")":""}, 후반기 시작 QQQ ${Math.round(x.qs0).toLocaleString("ko-KR")}원`];
+ if(mxRes){L.push(`# [최대 인출률] 목표 ${MX_T[mxTi].n}, 열: 파이어 직후 / ${mxNi}년째 / 후반기 시작${rbGet()?", 반등 "+mxNr+"년":", 반등 없음"}${mxSig()!==mxSigV?" (설정 바뀜, 재계산 전 값)":""}`);
+  [...mxRes.slice(1),mxRes[0]].forEach(r=>L.push(`#  ${SX[r.i].n}: ${mxRow(r).map(q=>mxPct(q.h)).join(" / ")}`))}
+ return L.join("\n")}
+const FP_SX={"없음":0,"급락":1,"장기약세":2,"10년횡보":3,"횡보":3},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
+const fpYm=v=>{const m=v.match(/(\d+)\s*년(?:\s*(\d+)\s*개월)?|(\d+)\s*개월/);return m?(m[3]!=null?+m[3]:(+m[1])*12+(+(m[2]||0))):null};
+const fpI=(v,a,b)=>{const n=parseInt(v,10);return /^-?\d+/.test(v.trim())&&n>=a&&n<=b?String(n):null};
+const fpP=(v,a,b,d)=>{const n=parseFloat(v);if(isNaN(n))return null;const t=/%/.test(v)?n*10:n,r=Math.round(t*d)/d;return r>=a&&r<=b?String(r):null}; // "3.5%"는 35로
+const FP_V={
+ fy:v=>{const m=v.match(/(\d{4})\D*(\d{1,2})/);if(!m)return null;const y=+m[1],mo=+m[2];return y>=2026&&y<=2050&&mo>=1&&mo<=12?`${y}-${String(mo).padStart(2,"0")}`:null},
+ wr:v=>fpP(v,5,100,10),cy:v=>fpI(v,0,10),sr:v=>fpP(v,0,150,1),qr:v=>fpP(v,0,150,1),
+ vm:v=>{const y=fpYm(v);return y!=null&&/년|개월/.test(v)?(y<=600?String(y):null):fpI(v,0,600)},
+ xc:v=>{const c=v.replace(/\s/g,"");if(/곧바로|즉시/.test(c))return "0";if(/안함|없음/.test(c))return "-1";const y=fpYm(v);return y!=null&&/년|개월/.test(v)?String(y):fpI(v,-1,600)},
+ sx:v=>{const c=v.replace(/\s/g,"");return c in FP_SX?String(FP_SX[c]):fpI(v,0,3)},
+ ss:v=>{const c=v.replace(/\s/g,"").toLowerCase();return c in FP_SS?String(FP_SS[c]):fpI(v,0,2)},
+ sn:v=>fpI(v,1,40),
+ rb:v=>{const c=v.trim().toLowerCase();return /^(1|있음|on|true|예)$/.test(c)?"1":/^(0|없음|off|false|아니오)$/.test(c)?"0":null},
+ rn:v=>fpI(v,1,20),
+ mt:v=>{const n=parseFloat(v);if(isNaN(n))return null;if(/%/.test(v)||n>6){const i=MX_T.findIndex(q=>parseFloat(q.n)===n);return i>=0?String(i):null}return fpI(v,0,MX_T.length-1)}};
+function fpParse(t){const out={},err=[];
+ String(t).split(/\r?\n/).forEach(line=>line.replace(/#.*/,"").split(/[,;]/).forEach(seg=>{const m=seg.match(/^\s*([a-z]{2})\s*[=:]\s*(.*?)\s*$/i);if(!m)return;const k=m[1].toLowerCase();if(!FP_V[k])return;const r=FP_V[k](m[2]);if(r==null)err.push(`${k}=${m[2]}`);else out[k]=r}));
+ return {out,err}}
+const fpCopyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}};
 let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt","fo","ft","fw","fs","fx","fm"]; // 초기화 대상 (설정 + 접힘 상태)
 const mxStale=()=>{const e=$("mxSt"),sl=mxSig()!==mxSigV;if(e)e.hidden=!sl;const g=$("mxGo");if(g)g.textContent=sl?"다시 계산하기":"계산하기";const a=$("mxAp");if(a)a.disabled=mxSig()!==mxSigV};
 const fireSm=()=>{
  const x=fireSim();
  return `<div class="fsub" id="fsm"><div class="fst">자산 수명</div><div class="ftw"><div class="ftl"><div class="wrl" id="srL">${x.l}</div><div class="ftv" id="srT"${x.ok?"":' style="color:var(--up)"'}>${x.t}</div><div class="srp" id="srP"${x.ok?"":" hidden"}>${x.p||""}</div></div><div class="ftp"><div class="srh" id="srH">${x.h}</div></div></div><div class="asg" id="srG">${stGraph(x)}</div></div>`};
 const fireHTML=()=>{const D=fpData(),W=n=>n.toLocaleString("en-US")+"원",L=a=>a.map(x=>`<div class="fpi"><span>${x[0]}</span><span>${W(x[1])}</span></div>`).join("");return `<section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">${W(FIRE_BASE)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
-<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb"><div class="fph"><span>가치주 종목</span><b>${W(D.sv)}</b></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div></div></section><section class="sec ov"><div class="sh"><b>인출 계획<button class="inf" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</button></b><span style="font-size:11px">파이어 자산 합산금액 기준</span></div>${fireTerm()}${fireWr()}${fireSt()}${fireSx()}${fireSm()}${fireMx()}</section>${fireWt()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpReset" type="button">설정 초기화</button><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
+<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb"><div class="fph"><span>가치주 종목</span><b>${W(D.sv)}</b></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div></div></section><section class="sec ov"><div class="sh"><b>인출 계획<button class="inf" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</button></b><span style="font-size:11px">파이어 자산 합산금액 기준</span></div>${fireTerm()}${fireWr()}${fireSt()}${fireSx()}${fireSm()}${fireMx()}<div class="fprs"><span class="fpic"><button type="button" id="fpCopy" aria-label="설정 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="12.4" height="12.4" rx="3.4"/><rect class="f" x="8.8" y="8.8" width="12.4" height="12.4" rx="3.4"/></svg></button><button type="button" id="fpEdit" aria-label="설정 붙여넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></span><button type="button" id="fpReset">초기화</button></div></section>${fireWt()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
 // 파이어 탭 잠금: 탭엔 들어가되 카드는 숨기고 중앙 비밀번호 입력만 보여줘요 (금액 숨김 팝업과 별개)
 function fireRender(){
  const f=$("firep");
@@ -1648,7 +1699,7 @@ const stepAct=id=>{
  if(id[0]==="w"){let n=wrGet();n=up?Math.floor(n+1e-9)+1:Math.ceil(n-1e-9)-1;n=Math.max(5,Math.min(100,n));LS.set("wr",String(n));const c=wrCalc(n);$("wrV").textContent=c.t;$("wrM").textContent=c.m.toLocaleString("ko-KR")+"원";$("wrY").innerHTML=wrSub(c);cyUpd();fireSimUpd();return true}
  if(id[0]==="c"){let n=cyGet()+(up?1:-1);n=Math.max(0,Math.min(10,n));LS.set("cy",String(n));cyUpd();fireSimUpd();return true}
  if(id[1]==="r"){const q=id[0]==="q";let n=(q?qrGet():srGet())+(up?1:-1);n=Math.max(0,Math.min(150,n));LS.set(q?"qr":"sr",String(n));fireSimUpd();return true}
- if(id[1]==="y"){const n=fireSpan(fyGet()).n,u=up===(id[0]==="v");const v=Math.max(0,Math.min(n,vyGet(n)+(u?1:-1)));LS.set("vm",String(v));const q=n-v,x=parseInt(LS.get("xc","-1"),10);if(x>=0)LS.set("xc",String(q<=0?-1:Math.min(x,q-1))); // 후반기 인출 기간이 줄면 전환 시점도 함께 줄어요
+ if(id[1]==="y"){const n=fireSpan(fyGet()).n,u=up===(id[0]==="v");const v=Math.max(0,Math.min(n,vyGet(n)+(u?1:-1)));LS.set("vm",String(v));const q=n-v,x=parseInt(LS.get("xc","0"),10);if(x>=0)LS.set("xc",String(q<=0?-1:Math.min(x,q-1))); // 후반기 인출 기간이 줄면 전환 시점도 함께 줄어요
   fireSimUpd();return true}
  return false};
 const STEP_IDS=/^(wr|cy|vr|qr|vy|qy|xm)(Up|Dn)$/;
@@ -1664,7 +1715,7 @@ $("firep").addEventListener("pointerdown",e=>{
 document.addEventListener("visibilitychange",stStop);
 $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.test(sb.id)){if(e.detail===0)stepAct(sb.id);return} // 포인터로 이미 처리됨(키보드 클릭만 여기서)
  if(e.target.closest("#mxAp")){const n=mxApN(),a=$("mxAp");if(!n||a.disabled)return;LS.set("wr",String(n));const c=wrCalc(wrGet());$("wrV").textContent=c.t;$("wrM").textContent=c.m.toLocaleString("ko-KR")+"원";$("wrY").innerHTML=wrSub(c);cyUpd();fireSimUpd();
-  a.textContent="적용됨 ✓";a.classList.add("on");setTimeout(()=>{const b=$("mxAp");if(b){b.textContent="적용";b.classList.remove("on")}},1200);return}
+  mxApUpd();return}
  if(e.target.closest("#mxGo")){const g=$("mxGo");if(g.classList.contains("pr"))return;g.classList.add("pr"); // 눌림 색을 먼저 그린 뒤 계산
   requestAnimationFrame(()=>setTimeout(()=>{mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();mxNr=rnGet();$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM();mxStale();g.classList.remove("pr")},0));return}
  const mo=e.target.closest("#mtDn,#mtUp");if(mo){const n=MX_T.length;LS.set("mt",String(Math.max(0,Math.min(n-1,mtGet()+(mo.id==="mtUp"?1:-1)))));$("mtV").textContent=MX_T[mtGet()].n;mxStale();return}
@@ -1675,9 +1726,11 @@ $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.
  const so=e.target.closest("[data-sx]");if(so){LS.set("sx",so.dataset.sx);$("ssW").hidden=so.dataset.sx==="0";{const ok=sxRb(sxGet());$("rbW").classList.toggle("rbd",!ok);$("rbW").querySelectorAll("button").forEach(b=>b.disabled=!ok);$("sxN").textContent=sxNote()}document.querySelectorAll("#fsx .sxo").forEach(b=>{const on=b===so;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});$("fsX").textContent=fSumX();fireSimUpd();if(mxRes){$("mxOut").innerHTML=mxBody();$("fsM").innerHTML=fSumM()}return}
  const fb=e.target.closest(".fsb");if(fb){const o=fb.getAttribute("aria-expanded")!=="true";fb.setAttribute("aria-expanded",o);fb.nextElementSibling.hidden=!o;LS.set(fb.dataset.k,o?"1":"0");return}
  const hd=e.target.closest("#fpHd");if(hd){const o=hd.getAttribute("aria-expanded")!=="true";hd.setAttribute("aria-expanded",o);hd.nextElementSibling.hidden=!o;LS.set("fo",o?"1":"0");return}
+ if(e.target.closest("#fpCopy")){const b=$("fpCopy");fpCopyTxt(fpExport()).then(ok=>{toast(ok?"인출 계획 설정을 복사했어요":"복사하지 못했어요");if(ok){b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)}});return}
+ if(e.target.closest("#fpEdit")){$("fpPt").value="";$("fpPe").hidden=true;$("fpPm").hidden=false;setTimeout(()=>$("fpPt").focus(),50);return}
  if(e.target.closest("#fpReset")){const b=$("fpReset");
-  if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="한 번 더 누르면 초기화";clearTimeout(fpRsT);fpRsT=setTimeout(()=>{b.classList.remove("arm");b.textContent="설정 초기화"},3000);return}
-  clearTimeout(fpRsT);FP_KEYS.forEach(k=>LS.del(k));mxRes=null;fireRender();return} // 파이어 탭 설정을 기본값으로
+  if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="한 번 더 누르면 초기화";clearTimeout(fpRsT);fpRsT=setTimeout(()=>{b.classList.remove("arm");b.textContent="초기화"},3000);return}
+  clearTimeout(fpRsT);FP_KEYS.forEach(k=>LS.del(k));mxRes=null;fireRender();{const d=$("fpReset");if(d){d.textContent="초기화 완료";d.classList.add("done");setTimeout(()=>{const x=$("fpReset");if(x&&x.classList.contains("done")){x.textContent="초기화";x.classList.remove("done")}},1500)}}return} // 파이어 탭 설정을 기본값으로
  if(e.target.closest("#fpLock")){fireOk=false;fireRender()}};
 // 해제 유지: 파이어 탭/앱을 벗어난 시각을 저장해 두고 돌아올 때 시계로 비교 (백그라운드에서 타이머가 멈춰도 정확)
 // 복사·선택·길게 눌러 메뉴·드래그 차단 (입력칸은 예외)
@@ -1952,6 +2005,12 @@ syncNet();render();applyTab(true);load(false);
 
 (function(){const ap=$("app"),b=$("cpBtn");function ap_(){const c=LS.get("cp","0")==="1";ap.classList.toggle("cp",c);b.textContent=c?"펼치기":"접기";b.setAttribute("aria-expanded",!c)}
 b.onclick=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};ap_()})();
+
+(function(){const m=$("fpPm"),cl=()=>{m.hidden=true};$("fpPc").onclick=cl;m.onclick=e=>{if(e.target===m)cl()};
+ $("fpPa").onclick=()=>{const {out,err}=fpParse($("fpPt").value),n=Object.keys(out).length,pe=$("fpPe");
+  if(err.length){pe.textContent="이 값은 범위를 벗어나거나 읽을 수 없어요: "+err.join(", ");pe.hidden=false;return}
+  if(!n){pe.textContent="인식한 설정이 없어요. key=value 형식인지 확인해 주세요.";pe.hidden=false;return}
+  Object.entries(out).forEach(([k,v])=>LS.set(k,v));mxRes=null;cl();fireRender();toast(`설정 ${n}개를 적용했어요`)}})();
 </script>
 </body>
 </html>
