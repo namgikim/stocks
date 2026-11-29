@@ -1430,13 +1430,16 @@ async function load(manual){
 
 const TABS=["list","chart","pnl","fire"];
 let fireOk=false;
-const fireWt=()=>{
- // 목표 비중: (기타 자산금액 + 미국지수 종목 − 주거 예상 비용)을 전부 VOO로 환산, 가치주 종목은 그대로
- const it=[["VOO",1408000000+178097108-600000000,"#3182f6"],["버크셔 해서웨이",46692701,"#13b5a3"],["월마트",26585630,"#f59f00"],["알파벳",9905233,"#6b5cf6"]];
+const fwIn=()=>{
+ // 목표 비중: 종목 설정의 초기 배분 그대로 (현금 / VOO / QQQ) — 설정이 바뀌면 같이 바뀜
+ const k=fireCore(),it=[["현금",k.c0,"#f59f00"],["VOO",k.voo,"#3182f6"],["QQQ",k.qqq,"#13b5a3"]].filter(x=>x[1]>0);
  const tot=it.reduce((a,x)=>a+x[1],0),R=70,C=2*Math.PI*R;let off=0;
  const arcs=it.map(x=>{const l=x[1]/tot*C,d=`<circle cx="90" cy="90" r="${R}" fill="none" stroke="${x[2]}" stroke-width="26" stroke-dasharray="${l} ${C-l}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"/>`;off+=l;return d}).join("");
  const lg=it.map(x=>`<div class="fwl"><i style="background:${x[2]}"></i><span>${x[0]}</span><em>${Math.round(x[1]).toLocaleString("ko-KR")}원</em><b>${(x[1]/tot*100).toFixed(1)}%</b></div>`).join("");
- return `<section class="sec ov"><div class="sh"><b>목표 비중</b><span class="fwsum">합계 ${Math.round(tot).toLocaleString("ko-KR")}원</span></div><div class="fwc"><svg viewBox="0 0 180 180" width="180" height="180">${arcs}<text x="90" y="86" text-anchor="middle" class="fwt1">VOO</text><text x="90" y="106" text-anchor="middle" class="fwt2">${(it[0][1]/tot*100).toFixed(1)}%</text></svg></div><div class="fwg">${lg}</div></section>`};
+ const mx=it.reduce((a,x)=>x[1]>a[1]?x:a,it[0]);
+ return `<div class="sh"><b>목표 비중</b><span class="fwsum">합계 ${Math.round(tot).toLocaleString("ko-KR")}원</span></div><div class="fwc"><svg viewBox="0 0 180 180" width="180" height="180">${arcs}<text x="90" y="86" text-anchor="middle" class="fwt1">${mx[0]}</text><text x="90" y="106" text-anchor="middle" class="fwt2">${(mx[1]/tot*100).toFixed(1)}%</text></svg></div><div class="fwg">${lg}</div>`};
+const fireWt=()=>`<section class="sec ov" id="fwt">${fwIn()}</section>`;
+const fwUpd=()=>{const e=$("fwt");if(e)e.innerHTML=fwIn()};
 const FIRE_BIRTH=1992,FIRE_AGE=80; // 기준 나이: 이 숫자만 바꾸면 인출 기간·차트·잔액 기준이 모두 따라감
 const FIRE_END=FIRE_BIRTH+FIRE_AGE; // 기준 나이가 되는 해(연 나이 기준, 해당 연도 말까지) (연 나이 기준, 해당 연도 말까지)
 const fireSpan=v=>{const [y,m]=v.split("-").map(Number),n=(FIRE_END-y)*12+(12-m)+1;return n>0?{n,t:`${Math.floor(n/12)}년${n%12?" "+n%12+"개월":""}`}:{n:0,t:"0개월"}};
@@ -1590,7 +1593,7 @@ const stGraph=x=>{
  if(bx!==null&&bx>46&&R-bx>46)o+=tx(bx.toFixed(1),yr(k.nv),"middle");
  if(cxv!==null&&k.ci>0&&cxv-(bx===null?L:bx)>46&&R-cxv>46)o+=tx(cxv.toFixed(1),yr(k.ci),"middle");
  return o+`</svg><div class="asl"><em>종목별 남은 잔액</em><span><i class="lc"></i>현금</span><span><i class="lv"></i>VOO</span><span><i class="lq"></i>QQQ</span></div>`};
-const fireSimUpd=()=>{if(!$("srT"))return;const x=fireSim();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;$("srG").innerHTML=stGraph(x);stUpd();fsUpd();mxStale()};
+const fireSimUpd=()=>{if(!$("srT"))return;const x=fireSim();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;$("srG").innerHTML=stGraph(x);stUpd();fsUpd();fwUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 기준 나이 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 기준 나이 목표 잔액 = 시작 자산 × f
 const mtGet=()=>{const v=parseInt(LS.get("mt","1"),10);return v>=0&&v<MX_T.length?v:0};
