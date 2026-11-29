@@ -1470,7 +1470,7 @@ const fireWr=()=>{
  return `<div class="fsub" id="fwr">${fHead("fw","인출률","fsW",fSumW())}<div class="fbd"${fOpen("fw")?"":" hidden"}><div class="ftw"><div class="ftl"><div class="wrl">월 사용 가능액</div><div class="ftv" id="wrM">${c.m.toLocaleString("ko-KR")}원</div><div class="fth" id="wrY">${wrSub(c)}</div></div><div class="ftp"><span>연 인출률</span><div class="wrs"><button type="button" id="wrDn" aria-label="낮추기">−</button><b id="wrV">${c.t}</b><button type="button" id="wrUp" aria-label="높이기">+</button></div></div></div><div class="ftw fcw"><div class="ftl"><div class="wrl">초기 현금 확보</div><div class="fcs" id="cyS">${cySum()}</div></div><div class="ftp"><div class="wrs"><button type="button" id="cyDn" aria-label="줄이기">−</button><b id="cyV">${cyGet()}년</b><button type="button" id="cyUp" aria-label="늘리기">+</button></div></div></div></div></div>`};
 // 자산 수명 시뮬레이션 (물가 반영은 실질 기준으로 계산)
 // - 합산 금액과 월 사용 가능액은 '오늘 돈' 기준으로 보고, 파이어 시점까지는 자산이 물가만큼만 유지된다고 가정(보수적)
-// - 파이어 후: 실질 월 수익률 = (1+연 기대 수익률/12)/(1+물가)^(1/12)-1 로 불리고, 월 사용액은 오늘 돈 기준 고정(=명목으로는 매달 물가만큼 증가)
+// - 파이어 후: 실질 월 수익률 = ((1+연 기대 수익률)/(1+물가))^(1/12)-1 (연 수익률을 월복리로 정확히 환산) 로 불리고, 월 사용액은 오늘 돈 기준 고정(=명목으로는 매달 물가만큼 증가)
 // - 기준 나이(FIRE_AGE) 시점 잔액: 실질 잔액 = 현재 가치, 명목 잔액 = 현재 가치 × (1+물가)^(오늘~기준 나이 말까지 연수)
 const FIRE_INFL=0.02; // 물가상승률 가정
 const srGet=()=>{const n=parseInt(LS.get("sr","78"),10);return n>=0&&n<=150?n:70};
@@ -1483,7 +1483,7 @@ const vyGet=n=>{const k=parseInt(LS.get("vm","229"),10);return Math.max(0,Math.m
 const cmGet=qm=>{if(qm<=0)return -1;const k=parseInt(LS.get("xc","0"),10);return isNaN(k)?0:Math.max(-1,Math.min(qm-1,k))}; // 후반기 시작 후 QQQ→VOO 전환까지 개월 (-1=안 함, 0=곧바로)
 const ymAt=(fy,k)=>{const [y,m]=fy.split("-").map(Number),t=y*12+m-1+k-1;return `${Math.floor(t/12)}년 ${t%12+1}월`};
 const fyGet=()=>{const v=LS.get("fy","2028-01");return /^\d{4}-\d{2}$/.test(v)?v:"2028-01"};
-const rReal=r=>(1+r/1000/12)/Math.pow(1+FIRE_INFL,1/12)-1;
+const rReal=r=>Math.pow((1+r/1000)/(1+FIRE_INFL),1/12)-1;
 const ymT=mo=>mo<=0?"0개월":`${mo>=12?Math.floor(mo/12)+"년":""}${mo%12?(mo>=12?" ":"")+mo%12+"개월":""}`;
 const ymEnd=(fy,k)=>{const [y,m]=fy.split("-").map(Number),t=y*12+m-1+k-1;return `${Math.floor(t/12)}년 ${t%12+1}월까지`};
 // o.rate(연 %)를 주면 그 인출률로 월 인출액·초기 현금을 다시 계산 (최대 인출률 역산용). 없으면 기존 설정값 그대로
@@ -1500,7 +1500,7 @@ const SX_QB=1.3;
 const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
 const SX_ORD=[1,3,2,4,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
 const sxGet=()=>{const v=parseInt(LS.get("sx","4"),10);return v>=0&&v<SX.length?v:0};
-// 충격 시작 시점: 0 파이어 직후(전반기 안에서만) / 1 파이어 후 N년째 / 2 후반기 시작 직후
+// 충격 시작 시점: 0 파이어 직후 / 1 파이어 후 N년째 / 2 후반기 시작 직후
 const ssGet=()=>{const v=parseInt(LS.get("ss","0"),10);return v>=0&&v<=2?v:0};
 const snGet=()=>{const v=parseInt(LS.get("sn","3"),10);return v>=1&&v<=40?v:5};
 const rbGet=()=>LS.get("rb","1")==="1"?1:0;
@@ -1513,7 +1513,7 @@ const sxQ=a=>a<0?a*SX_QB:a;
 const fireSx=()=>{const c=sxGet(),ss=ssGet();return `<div class="fsub" id="fsx">${fHead("fx","스트레스 모드","fsX",fSumX())}<div class="fbd"${fOpen("fx")?"":" hidden"}><div class="sxg">${SX_ORD.filter(i=>i>0).map(i=>{const m=SX[i];return `<button type="button" class="sxo${i===c?" on":""}" data-sx="${i}" aria-pressed="${i===c}"><b>${m.n}</b><span>${m.d}</span><span>${m.r?"반등 "+m.r+"년":"반등 없음"}</span></button>`}).join("")}</div><div id="ssW"${c===0?" hidden":""}><div class="ssh">충격 시작 시점</div><div class="ssg">${[0,1,2].map(m=>`<button type="button" class="sso${m===ss?" on":""}" data-ss="${m}" aria-pressed="${m===ss}">${m===1?"N년째":ssT(m)}</button>`).join("")}</div><div class="ssr" id="ssN"${ss===1?"":" hidden"}><span>파이어 후</span><div class="wrs"><button type="button" id="snDn" aria-label="줄이기">−</button><b id="snV">${snGet()}년째</b><button type="button" id="snUp" aria-label="늘리기">+</button></div></div><div id="rbW"${sxRb(c)?"":' class="rbd"'}><div class="ssh"><span class="rbt">반등</span><span class="rbx">이 시나리오는 반등 없음</span></div><div class="ssg">${[0,1].map(v=>`<button type="button" class="sso${v===rbGet()?" on":""}" data-rb="${v}" aria-pressed="${v===rbGet()}"${sxRb(c)?"":" disabled"}>${v?"역사적 반등":"반등 없음"}</button>`).join("")}</div></div></div><p class="sxn" id="sxN">${sxNote()}</p></div></div>`};
 // o.sx: 스트레스 모드 지정 (없으면 현재 선택), o.rate: fireCore와 같음
 function fireSim(o={}){
- const k=fireCore(o),{sp,W,cd,rv,rq}=k;const sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=ssM===0?Math.min(sm.y*12,k.nv):sm.y*12,mr=a=>Math.pow(1+a,1/12)-1,sv0=mr(sm.a),sq0=mr(sxQ(sm.a));
+ const k=fireCore(o),{sp,W,cd,rv,rq}=k;const sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=sm.y*12,mr=a=>Math.pow(1+a,1/12)-1,sv0=mr(sm.a),sq0=mr(sxQ(sm.a));
  // 반등: 스트레스가 끝난 다음 달부터 rn개월 동안, 스트레스 직전 고점까지 돌아오는 월 수익률 (VOO·QQQ 각각, 모두 개월 단위)
  const rbOn=(o.rb==null?rbGet():o.rb)&&sn>0&&Math.pow(1+sv0,sn)<1&&sm.r>0,rn=rbOn?sm.r*12:0,se=s0+sn,rbV=rbOn?Math.max(Math.pow(1/Math.pow(1+sv0,sn),1/rn)-1,rv):0,rbQ=rbOn?Math.max(Math.pow(1/Math.pow(1+sq0,sn),1/rn)-1,rq):0; // 이전 고점까지 회복(평소 수익률보다 느려지지 않게)
  // 초기 현금: 명목 수익 0% (실질로는 매달 물가만큼 가치 감소). 생활비는 현금 → VOO → QQQ 순서로 인출
@@ -1528,7 +1528,7 @@ function fireSim(o={}){
  return {ok:false,l:"자산 소진 시점",t:`${left>=12?Math.floor(left/12)+"년":""}${left%12?(left>=12?" ":"")+left%12+"개월":""} 전`,h,ser,sv,sq,sc,k,qs0,b:-1,sk:{a:s0,b:Math.min(s0+sn,sp.n),n:sm.n,on:(o.sx==null?sxGet():o.sx)>0}};
 }
 // 실질 수익률 = 앱 계산(월 복리)과 같은 방식으로 환산한 연 수익률에서 물가를 뺀 값
-const rrTxt=r=>((Math.pow(1+r/12000,12)/(1+FIRE_INFL)-1)*100).toFixed(1)+"%";
+const rrTxt=r=>(((1+r/1000)/(1+FIRE_INFL)-1)*100).toFixed(1)+"%";
 const stSub=(amt,mo,end,r)=>(mo>0?`배분 ${fWon(Math.max(amt,0))}<br>${end}`:"미사용")+`<br>실질 ${rrTxt(r)}`;
 const qhSub=k=>`배분 ${fWon(Math.max(k.qqq,0))}<br>손대지 않고 성장<br>실질 ${rrTxt(qrGet())}`;
 const hiSub=k=>{const m=k.on?k.cm:k.sp.n-k.nv;return m>0?ymEnd(k.fy,k.nv+m):"인출 없음"};
