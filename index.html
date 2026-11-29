@@ -1401,7 +1401,7 @@ async function load(manual){
   if(!mainRes.value.includes("종목명")){why="CSV가 아닌 응답";throw 0}
   const next=build(mainRes.value);
   if(!next.length){why="데이터 없음";throw 0}
-  items=next;src="구글시트 · "+clock()+" 기준";render();ok=true;
+  items=next;src="구글시트 · "+clock()+" 기준";render();if(fireOk)fireRender();ok=true;
   if(manual)toast("최신 데이터로 바꿨어요");
  }catch(e){
   if(!why)why=e&&e.name==="AbortError"?"시간 초과":"네트워크";
@@ -1439,7 +1439,10 @@ const fireTerm=()=>{
  const ys=Array.from({length:25},(_,i)=>2026+i).map(x=>`<option value="${x}"${x===y?" selected":""}>${x}년</option>`).join("");
  const ms=Array.from({length:12},(_,i)=>i+1).map(x=>`<option value="${x}"${x===m?" selected":""}>${x}월</option>`).join("");
  return `<div class="fsub" id="fterm">${fHead("ft","인출 기간","fsT",fSumT())}<div class="fbd"${fOpen("ft")?"":" hidden"}><div class="ftw"><div class="ftl"><div class="wrl">파이어 후 기간</div><div class="ftv" id="ftv">${sp.t}</div><div class="fth" id="fth">${fireHint(sp)}</div></div><div class="ftp"><span>파이어 시점</span><select id="fyY" aria-label="연도">${ys}</select><select id="fyM" aria-label="월">${ms}</select></div></div></div></div>`};
-const FIRE_BASE=1408000000+178097108+83183564-600000000; // 파이어 자산 합산 금액
+const FP_US=[["QLD","QLD",38999109],["379810","KODEX 미국나스닥100",59507200],["QQQM","QQQM",10520204],["360750","TIGER 미국S&amp;P500",41633340],["VOO","VOO",27437255]],FP_VL=[["BRK.B","버크셔 해서웨이",46692701],["WMT","월마트",26585630],["GOOGL","알파벳",9905233]],FP_ETC=1408000000,FP_HOME=600000000;
+let FIRE_BASE=FP_ETC+178097108+83183564-FP_HOME; // 파이어 자산 합산 금액 (종목은 시트 평가금액으로 갱신, 못 찾으면 기본값)
+const fpV=a=>{const x=items.find(r=>r.ticker===a[0]);return x&&x.v&&x.v.KRW>0?Math.round(x.v.KRW):a[2]};
+function fpData(){const us=FP_US.map(a=>[a[1],fpV(a)]),vl=FP_VL.map(a=>[a[1],fpV(a)]),su=us.reduce((q,a)=>q+a[1],0),sv=vl.reduce((q,a)=>q+a[1],0);FIRE_BASE=FP_ETC+su+sv-FP_HOME;return{us,vl,su,sv}}
 const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","28"))*10)/10;return n>=5&&n<=100?n:35}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
 const wrCalc=n=>{const y=Math.round(FIRE_BASE*n/1000),m=Math.round(y/12);return {y,m,t:(n/10).toFixed(Number.isInteger(n)?1:2)+"%"}};
 const wrSub=c=>`연 ${c.y.toLocaleString("ko-KR")}원<br>합산 금액 기준`;
@@ -1571,7 +1574,7 @@ const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"1
 const mtGet=()=>{const v=parseInt(LS.get("mt","2"),10);return v>=0&&v<MX_T.length?v:0};
 let mxRes=null,mxSigV="",mxTi=0,mxNi=5;
 // 결과에 영향을 주는 설정만 비교 (현재 인출률·스트레스 선택은 결과와 무관)
-const mxSig=()=>[fyGet(),cyGet(),srGet(),qrGet(),LS.get("vm",""),LS.get("xc",""),mtGet(),snGet()].join("|");
+const mxSig=()=>[FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),LS.get("vm",""),LS.get("xc",""),mtGet(),snGet()].join("|");
 const mxPass=(h,sx,tg,ss)=>{const x=fireSim({rate:h/100,sx,ss});return x.ok&&x.b>=tg};
 function mxFind(sx,tg,ss){
  if(!mxPass(0,sx,tg,ss))return -1;if(mxPass(1000,sx,tg,ss))return 1000;
@@ -1603,8 +1606,8 @@ const mxStale=()=>{const e=$("mxSt");if(e)e.hidden=mxSig()===mxSigV;const a=$("m
 const fireSm=()=>{
  const x=fireSim();
  return `<div class="fsub" id="fsm"><div class="fst">자산 수명</div><div class="ftw"><div class="ftl"><div class="wrl" id="srL">${x.l}</div><div class="ftv" id="srT"${x.ok?"":' style="color:var(--up)"'}>${x.t}</div><div class="srp" id="srP"${x.ok?"":" hidden"}>${x.p||""}</div></div><div class="ftp"><div class="srh" id="srH">${x.h}</div></div></div><div class="asg" id="srG">${stGraph(x)}</div></div>`};
-const fireHTML=()=>`<section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">1,069,280,672원</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
-<div class="fpm"><div class="fpt"><span>합산 금액</span><b>1,069,280,672원</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>178,097,108원</b></div><div class="fpi"><span>QLD</span><span>38,999,109원</span></div><div class="fpi"><span>KODEX 미국나스닥100</span><span>59,507,200원</span></div><div class="fpi"><span>QQQM</span><span>10,520,204원</span></div><div class="fpi"><span>TIGER 미국S&amp;P500</span><span>41,633,340원</span></div><div class="fpi"><span>VOO</span><span>27,437,255원</span></div></div><div class="fpb"><div class="fph"><span>가치주 종목</span><b>83,183,564원</b></div><div class="fpi"><span>버크셔 해서웨이</span><span>46,692,701원</span></div><div class="fpi"><span>월마트</span><span>26,585,630원</span></div><div class="fpi"><span>알파벳</span><span>9,905,233원</span></div></div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div></div></section><section class="sec ov"><div class="sh"><b>인출 계획<button class="inf" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</button></b><span style="font-size:11px">파이어 자산 합산금액 기준</span></div>${fireTerm()}${fireWr()}${fireSt()}${fireSx()}${fireSm()}${fireMx()}</section>${fireWt()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpReset" type="button">설정 초기화</button><button id="fpLock" type="button">바로 잠그기</button></div></div>`;
+const fireHTML=()=>{const D=fpData(),W=n=>n.toLocaleString("en-US")+"원",L=a=>a.map(x=>`<div class="fpi"><span>${x[0]}</span><span>${W(x[1])}</span></div>`).join("");return `<section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">${W(FIRE_BASE)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
+<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb"><div class="fph"><span>가치주 종목</span><b>${W(D.sv)}</b></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div></div></section><section class="sec ov"><div class="sh"><b>인출 계획<button class="inf" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</button></b><span style="font-size:11px">파이어 자산 합산금액 기준</span></div>${fireTerm()}${fireWr()}${fireSt()}${fireSx()}${fireSm()}${fireMx()}</section>${fireWt()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpReset" type="button">설정 초기화</button><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
 // 파이어 탭 잠금: 탭엔 들어가되 카드는 숨기고 중앙 비밀번호 입력만 보여줘요 (금액 숨김 팝업과 별개)
 function fireRender(){
  const f=$("firep");
