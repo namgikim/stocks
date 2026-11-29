@@ -1610,7 +1610,7 @@ const mxCell=()=>{const r=mxRes&&mxRes.find(r=>r.i===sxGet());return r?mxRow(r)[
 const mxM=h=>Math.round(FIRE_BASE*h/10000/12); // 월 인출액(원)
 const mxMan=v=>Math.round(v/10000).toLocaleString("ko-KR")+"만원";
 const mxPct=h=>h<0?"불가":h>=1000?"10% 이상":(h/100).toFixed(2)+"%";
-const fSumM=()=>{if(!mxRes)return "계산 전";const r=mxCell();return `<span style="white-space:nowrap">${mxPct(r.h)} · ${sxGet()===0?SX[0].n:SX[sxGet()].n+" · "+ssT(ssGet(),mxNi)}</span> <span style="white-space:nowrap">· 목표 ${MX_T[mxTi].n}</span>`};
+const fSumM=()=>{if(!mxRes)return "계산 전";const r=mxCell();return `<span style="white-space:nowrap">${mxPct(r.h)}</span> <span style="white-space:nowrap">· 목표 ${MX_T[mxTi].n}</span>`};
 const mxDone=()=>{const n=mxApN();return n>0&&Math.abs(wrGet()-n)<1e-9}; // 지금 인출률이 이 결과값과 같으면 적용된 상태
 const mxApUpd=()=>{const b=$("mxAp");if(!b)return;const d=mxDone();b.textContent=d?"적용됨":"적용";b.classList.toggle("on",d)};
 const mxApN=()=>{const r=mxCell();return r&&r.h>=50&&r.h<=1000?r.h/10:0}; // 인출률 설정 단위(0.1%)의 10분의 1 눈금까지 그대로
