@@ -1447,7 +1447,7 @@ const AX_SB=1994,AX_DY={v:0.012,q:0.006};
 const AX_INF=["비중 조정 양도세","건보료 기준 초과","Su 증여"];
 const axTgt=()=>FIRE_BASE*MX_T[mtGet()].f; // 목표 잔액(현재 가치) = 시작 자산 × 인출 계획의 목표 비율
 // 그래프·배분표 공통: 파이어 시점 배분표 · 연도별 세금 · 계좌별 잔액 추이 (모두 현재 가치)
-const AX_C=[["c","CMA","#12b76a"],["i","ISA","#3182f6"],["p","연금저축","#f59f00"],["v","VOO","#ff8ab4"],["q","QQQ","#f04452"]];
+const AX_C=[["c","CMA","#12b76a"],["i","ISA","#3182f6"],["p","연금저축","#f59f00"],["q","QQQ","#f04452"],["v","VOO","#ff8ab4"]];
 const axInit=r=>{const W=v=>v>=5e5?fWon(v):"–",rows=[["cma","CMA (현금)"],["isa","ISA"],["pen","연금저축"],["dv","직투 VOO"],["dq","직투 QQQ"]];
  return `<table class="axt axa"><thead><tr><th></th><th>Naem</th><th>Su</th></tr></thead><tbody>${rows.map(([k,l])=>`<tr><th>${l}</th><td>${W(r.init[0][k])}</td><td>${W(r.init[1][k])}</td></tr>`).join("")}<tr class="axk"><th>합계</th>${r.init.map(o=>`<td>${fWon(o.cma+o.isa+o.pen+o.dv+o.dq)}</td>`).join("")}</tr></tbody></table>`};
 const axAge=y=>`<tspan class="sra">${y-FIRE_BIRTH}세</tspan>`;
@@ -1461,14 +1461,14 @@ const axTaxG=r=>{const ys=r.yb.map(b=>b.y),v=ys.map(y=>r.ty[y]||0),n=v.length,tm
  const tx=y=>{const i=ys.indexOf(y);return L+((i<0?n-1:i)+0.5)*bw};
  const gk=new Set(tk);for(let y=y0;y<=ye;y+=5)gk.add(y);gk.forEach(y=>{const x=tx(y).toFixed(1);o+=`<line x1="${x}" y1="${T}" x2="${x}" y2="${B}" class="axgl"/>`});
  o+=axHalf(f=>L+(f-y0)*bw,0,T,B,R,L);
- // 계좌별 누적 막대(아래부터 VOO → QQQ → ISA → 연금저축), 색은 잔액 추이와 같음
- const TC=[["v","VOO"],["q","QQQ"],["i","ISA"],["p","연금저축"]],col=c=>({v:"#ff8ab4",q:"#f04452",i:"#3182f6",p:"#f59f00"})[c];
+ // 계좌별 누적 막대(아래부터 QQQ → VOO → ISA → 연금저축), 색은 잔액 추이와 같음
+ const TC=[["q","QQQ"],["v","VOO"],["i","ISA"],["p","연금저축"]],col=c=>({v:"#ff8ab4",q:"#f04452",i:"#3182f6",p:"#f59f00"})[c];
  v.forEach((x,i)=>{if(x<=0)return;const t=r.tk&&r.tk[ys[i]]||{v:x,q:0,i:0,p:0},xx=(L+i*bw+bw*0.15).toFixed(1),ww=Math.max(bw*0.7,1).toFixed(1);let b=0,g=`<g class="axtb" data-tt="${esc(JSON.stringify([`${ys[i]}년 · ${ys[i]-FIRE_BIRTH}세`,fWon(x),TC.filter(([c])=>t[c]>=5000).map(([c,l])=>[col(c),l,fWon(t[c])])]))}"><rect x="${(L+i*bw).toFixed(1)}" y="${T}" width="${bw.toFixed(1)}" height="${B-T}" fill="transparent"/>`;
   for(const [c] of TC){if(!(t[c]>0))continue;const y1=Y(b+t[c]),y2=Y(b),h=Math.max(y2-y1,0.6);g+=`<rect x="${xx}" y="${(y2-h).toFixed(1)}" width="${ww}" height="${h.toFixed(1)}" style="fill:${col(c)}"/>`;b+=t[c]}
   o+=g+`</g>`});
  o+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" class="srx"/>`;
  tk.forEach((y,j)=>{const x=tx(y),a=j===0?"start":j===tk.length-1?"end":"middle";o+=`<text x="${x.toFixed(1)}" y="96" text-anchor="${a}" class="srt">${y}년</text><text x="${x.toFixed(1)}" y="106" text-anchor="${a}" class="sra">${y-FIRE_BIRTH}세</text>`});
- return o+`</svg><div class="asl">${TC.map(([c,l])=>`<span><i style="--c:${col(c)}" class="axli"></i>${l}</span>`).join("")}</div>`};
+ return o+`</svg><div class="asl">${[TC[1],TC[0],TC[2],TC[3]].map(([c,l])=>`<span><i style="--c:${col(c)}" class="axli"></i>${l}</span>`).join("")}</div>`};
 const AX_LW=55; // 두 그래프 y축 글자 자리(가장 긴 "2,000만" 기준)를 같게 해서 그래프 너비를 맞춤
 const axNice=mx=>{const e=Math.pow(10,Math.floor(Math.log10(mx)));for(const f of [5,2.5,2,1,0.5,0.25,0.2,0.1])if(mx/(f*e)>=4)return f*e;return e/10}; // 눈금 간격이 4개 이상 되는 가장 큰 단위
 const axAmt=v=>v<=0?"0억":v>=1e8?(+(v/1e8).toFixed(1))+"억":Math.round(v/1e4).toLocaleString("ko-KR")+"만";
@@ -1487,7 +1487,7 @@ const axBalG=r=>{const D=r.yb,n=D.length;if(n<2)return "";const tm=Math.max(...D
  o+=`<rect class="axbh" x="${L}" y="${T}" width="${R-L}" height="${B-T}" fill="transparent" data-bt="${esc(JSON.stringify({T,B,p:bt}))}"/>`;
  // x축: 10년 간격(시작·끝 포함), 연도 + 나이
  tk.forEach((y,j)=>{const x=tx(y),a=j===0?"start":j===tk.length-1?"end":"middle";o+=`<text x="${x.toFixed(1)}" y="96" text-anchor="${a}" class="srt">${y}년</text><text x="${x.toFixed(1)}" y="106" text-anchor="${a}" class="sra">${y-FIRE_BIRTH}세</text>`});
- return o+`</svg><div class="asl">${[...AX_C.slice(3),...AX_C.slice(0,3)].map(([,l,c])=>`<span><i style="--c:${c}" class="axli"></i>${l}</span>`).join("")}</div>`};
+ return o+`</svg><div class="asl">${[...AX_C.slice(3).reverse(),...AX_C.slice(0,3)].map(([,l,c])=>`<span><i style="--c:${c}" class="axli"></i>${l}</span>`).join("")}</div>`};
 const a2Ok=()=>{const r=axSim2();return r.ok&&r.fin>=axTgt()};
 const a2SmH=()=>{const mr=ax2Max(),st=a2Ok()?`<span class="a2sm ok">실현 가능</span>`:`<span class="a2sm ng">부족</span>`;return mr==null?st:`세후 ${mr.toFixed(2)}% · 월 ${mxMan(wrCalc(mr*10).m)}`};
 const axUpd=()=>{const e=$("ax2b");if(e)e.innerHTML=ax2Body();const m=$("a2Sm");if(m)m.innerHTML=a2SmH()};
@@ -1830,7 +1830,7 @@ function fpParse(t){const out={},err=[];
  String(t).split(/\r?\n/).forEach(line=>line.replace(/#.*/,"").split(/[,;]/).forEach(seg=>{const m=seg.match(/^\s*([a-z]{2})\s*[=:]\s*(.*?)\s*$/i);if(!m)return;const k=m[1].toLowerCase();if(!FP_V[k])return;const r=FP_V[k](m[2]);if(r==null)err.push(`${k}=${m[2]}`);else out[k]=r}));
  return {out,err}}
 const fpCopyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}};
-let fpRsT=0;const FP_KEYS=["fp","fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt","fo","ft","fw","fs","fx","fm"]; // 초기화 대상 (설정 + 접힘 상태)
+let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt"]; // 초기화 대상 (설정값만, 접힘 상태는 제외)
 const mxStale=()=>{const e=$("mxSt"),sl=mxSig()!==mxSigV;if(e)e.hidden=!sl;const g=$("mxGo");if(g)g.textContent=sl?"다시 계산하기":"계산하기";const a=$("mxAp");if(a)a.disabled=mxSig()!==mxSigV};
 const fireSm=()=>{
  const x=fireSim();
