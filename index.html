@@ -1687,7 +1687,7 @@ const fSumX=()=>sxGet()===0?SX[0].n:`${SX[sxGet()].n} · ${ssT(ssGet(),snGet())}
 const sxNote=()=>`실질 수익률 · QQQ 하락 가중 ${SX_QB} · ${rbGet()&&sxRb(sxGet())?"고점 회복 후 원래대로":"이후 원래대로"}`;
 const sxQ=a=>a<0?a*SX_QB:a;
 // VOO 배분 기준: 0 기본 배분(기대 수익률) / 1 스트레스 반영(고른 스트레스에서도 전반기 끝까지 VOO가 버티게)
-const vbGet=()=>LS.get("vb","0")==="1"?1:0;
+const vbGet=()=>LS.get("vb","1")==="1"?1:0;
 // 스트레스 경로(월 실질 수익률): fireSim과 같은 규칙. v(i), q(i)는 i번째 달 수익률
 function sxPath(sx,ssM,rbS,nv,rv,rq){const sm=SX[sx],s0=ssM===0?0:ssM===1?snGet()*12:nv,sn=sm.y*12,mr=a=>Math.pow(1+a,1/12)-1,sv0=mr(sm.a),sq0=mr(sxQ(sm.a));
  const rbOn=rbS&&sn>0&&Math.pow(1+sv0,sn)<1&&sm.r>0,rn=rbOn?sm.r*12:0,se=s0+sn,rbV=rbOn?Math.max(Math.pow(1/Math.pow(1+sv0,sn),1/rn)-1,rv):0,rbQ=rbOn?Math.max(Math.pow(1/Math.pow(1+sq0,sn),1/rn)-1,rq):0;
