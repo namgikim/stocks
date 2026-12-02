@@ -1754,7 +1754,7 @@ function nsSim(o={}){
  const pth=sxPath(o.sx==null?sxGet():o.sx,o.ss==null?ssGet():o.ss,o.rb==null?rbGet():o.rb,nv,k.rv,k.rq);
  const mk=b=>({b,cma:0,isa:{v:0,p:0,s:-1},pen:{v:0,q:0,p:0},dv:{v:0,b:0},dq:{v:0,b:0},g:0,pt:0,pw:0,L:Infinity});
  const P=[mk(FIRE_BIRTH),mk(AX_SB)],[N,S]=P,nm=p=>p===N?"Naem":"Su";
- const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,cyr=y0;
+ const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,cm=0,cyr=y0;
  // o.log: 연도별 상세용 기록 (r: 현재 가치, m: 명목)
  const LG=o.log?{}:null,yl=y=>LG[y]||(LG[y]={r:{},m:{},ev:[]}),lgA=(key,v)=>{if(!LG||!(v>0))return;const Y=yl(cyr);Y.r[key]=(Y.r[key]||0)+v/df;Y.m[key]=(Y.m[key]||0)+v},evA=(y,t)=>{ev.push([y,t]);if(LG)yl(y).ev.push(t)};
  const addT=(key,v)=>{if(v>0){tx[key]+=v/df;lgA("x"+key,v)}};
@@ -1763,7 +1763,7 @@ function nsSim(o={}){
  N.cma=k.c0;for(const p of P){p.pen.q=NS_PEN;p.pen.p=NS_PEN}put(N.dq,k.qqq);put(N.dv,k.voo);
  const age=(p,y)=>y-p.b;
  const fromCash=need=>{for(const p of P){const a=Math.min(need,p.cma);p.cma-=a;need-=a;lgA("c",a)}return need};
- const fromD=(need,key)=>{for(const p of [S,N]){if(need<=0)break;const x=p[key],a=Math.min(need,x.v);if(a<=0)continue;p.g+=sell(x,a);need-=a;lgA(key,a)}return need}; // 증여받은 Su 몫(취득가 높음) 먼저
+ const fromD=(need,key)=>{for(const p of [S,N]){if(need<=0)break;const x=p[key],a=Math.min(need,x.v);if(a<=0)continue;p.g+=sell(x,a);need-=a;lgA(key,a);if(key==="dq"&&p===S&&gm>0&&gs<0&&cm<=gm+12){gs=cm;evA(cyr,"증여 1년 안에 Su가 매도 (이월과세 확인)")}}return need}; // 증여받은 Su 몫(취득가 높음) 먼저
  const penTake=(p,a,vf)=>{const w=p.pen;if(vf){const x=Math.min(a,w.v);w.v-=x;a-=x;w.q-=Math.min(a,w.q)}else{const x=Math.min(a,w.q);w.q-=x;a-=x;w.v-=Math.min(a,w.v)}};
  // 연금: 원금(비과세) → 연 1,500만원·연금수령한도 안에서 저율 → (lo가 아니면) 나머지 16.5%. vf=VOO 먼저
  const fromPen=(need,y,vf,lo)=>{
@@ -1789,7 +1789,7 @@ function nsSim(o={}){
   const gv=p.dv.v-p.dv.b,gq=p.dq.v-p.dq.b,tR=Math.max(p.g-2500000,0)*0.22*T,tU=Math.max(Math.max(p.g+gv+gq-2500000,0)*0.22*T-tR,0),a=Math.max(gv,0),b=Math.max(gq,0),sh=a+b>0?a/(a+b):1;pd+=tR;v+=p.dv.v-tU*sh;q+=p.dq.v-tU*(1-sh)} // 그해 이미 실현한 이익의 세금(tR)은 아직 안 낸 세금처럼 전체에서 비율로
   const tot=c+is+pe+v+q,f=tot>0?Math.max(tot-pd,0)/tot/df:0;return [c*f,is*f,pe*f,v*f,q*f]};
  for(let i=1;i<=n;i++){
-  const [y,m,t]=cal(i);df=Math.pow(inf,i);cyr=y;
+  const [y,m,t]=cal(i);df=Math.pow(inf,i);cyr=y;cm=i;
   const tv=(1+pth.v(i))*inf-1,tq=(1+pth.q(i))*inf-1;
   if(m===1||i===1)P.forEach(p=>{p.pt=0;p.pw=0;const yr=y-(p.b+55)+1,pv=p.pen.v+p.pen.q;p.L=yr<1?0:yr<=10?pv/(11-yr)*1.2:Infinity});
   for(const p of P){
@@ -1808,7 +1808,7 @@ function nsSim(o={}){
   if(short>1){ex=i;break}}
  // 끝 잔액(세후): 남은 자산을 모두 정리했다고 보고 세금(직투 양도세, ISA 9.9%, 연금 이익 3.3%)을 뺀 금액
  const fin=ex?0:ser[n-1];
- return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,isaSum,ser,L5,yb,ev,LG}}
+ return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,isaSum,ser,L5,yb,ev,LG}}
 // 자산 수명 화면용: 엔진 결과를 그래프·표 형태로. b = 기준 나이 세후 잔액(현재 가치)
 function fireSim(o={}){
  const r=nsSim(o),k=r.k,n=k.sp.n,sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=sm.y*12;
@@ -1884,11 +1884,12 @@ const stGraph=x=>{
  const dot=(xx,v)=>`<circle cx="${xx}" cy="${Y(v).toFixed(1)}" r="2.6" class="sro" style="stroke:${col}"/>`;
  if(bx!==null&&k.nv<ser.length)o+=dot(bx.toFixed(1),ser[k.nv])+lab(bx,ser[k.nv]);
  if(cxv!==null&&k.ci>0&&k.ci!==k.nv&&k.ci<ser.length)o+=dot(cxv.toFixed(1),ser[k.ci])+lab(cxv,ser[k.ci]);
+ const gm0=x.r&&x.r.gm,gxx=gm0>0&&gm0<n&&gm0<ser.length?X(gm0):null;let vOx=null;
  // VOO 소진 시점: VOO 층 위 경계에 점 + "VOO 소진 연도"
  {const sv=ly[3][2],sb=cum[3][0];let vi=-1;for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}
-  if(vi>0&&vi<n){const vx=X(vi),vy=Y(Math.max(sb[vi],0)),ty=Math.max(vy-44,35),lx=Math.min(Math.max(vx,L+22),R-22),y2=vy-4.5;o+=`<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="2.6" class="sro" style="stroke:#ff8ab4"/>`+(y2-ty>8?`<line x1="${vx.toFixed(1)}" y1="${(ty+4).toFixed(1)}" x2="${vx.toFixed(1)}" y2="${y2.toFixed(1)}" class="sra2"/><polygon points="${(vx-2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${(vx+2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${vx.toFixed(1)},${y2.toFixed(1)}" class="sra3"/>`:"")+`<text x="${lx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" class="srv">VOO 소진</text>`}}
+  if(vi>0&&vi<n){const vx=X(vi),vy=Y(Math.max(sb[vi],0)),ty=Math.max(vy-44,35),lx0=Math.min(Math.max(vx,L+22),R-22),nr=gxx!==null&&Math.abs(vx-gxx)<42,lx=nr?(vx>gxx?vx+2:vx-2):lx0,an=nr?(vx>gxx?"start":"end"):"middle",y2=vy-4.5;vOx=vx;o+=`<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="2.6" class="sro" style="stroke:#ff8ab4"/>`+(y2-ty>8?`<line x1="${vx.toFixed(1)}" y1="${(ty+4).toFixed(1)}" x2="${vx.toFixed(1)}" y2="${y2.toFixed(1)}" class="sra2"/><polygon points="${(vx-2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${(vx+2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${vx.toFixed(1)},${y2.toFixed(1)}" class="sra3"/>`:"")+`<text x="${lx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}" class="srv">VOO 소진</text>`}}
  // 증여 시점: QQQ 층(합계선) 위의 점 + 화살표 + "증여"
- {const gm=x.r&&x.r.gm;if(gm>0&&gm<n&&gm<ser.length){const gx=X(gm),gy=Y(ser[gm]),ty=Math.max(gy-44,35),y2=gy-4.5,lx=Math.min(Math.max(gx,L+12),R-12);o+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="2.6" class="sro" style="stroke:#f04452"/>`+(y2-ty>8?`<line x1="${gx.toFixed(1)}" y1="${(ty+4).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${y2.toFixed(1)}" class="sra2"/><polygon points="${(gx-2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${(gx+2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${gx.toFixed(1)},${y2.toFixed(1)}" class="sra3"/>`:"")+`<text x="${lx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" class="srv">증여</text>`}}
+ {const gm=gm0;if(gxx!==null){const gx=gxx,gy=Y(ser[gm]),ty=Math.max(gy-44,35),y2=gy-4.5,nr=vOx!==null&&Math.abs(vOx-gx)<42,lx=nr?(gx<=vOx?gx-2:gx+2):Math.min(Math.max(gx,L+12),R-12),an=nr?(gx<=vOx?"end":"start"):"middle";o+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="2.6" class="sro" style="stroke:#f04452"/>`+(y2-ty>8?`<line x1="${gx.toFixed(1)}" y1="${(ty+4).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${y2.toFixed(1)}" class="sra2"/><polygon points="${(gx-2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${(gx+2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${gx.toFixed(1)},${y2.toFixed(1)}" class="sra3"/>`:"")+`<text x="${lx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}" class="srv"${x.r.gs>0?' style="fill:var(--up)"':""}>${x.r.gs>0?"증여 · 1년 내 매도":"증여"}</text>`}}
  // 스트레스 발생 구간: 시작 점선 + 반투명 띠 + 이름
  if(x.sk&&x.sk.on&&x.sk.a<n){const a=X(x.sk.a),b=X(Math.max(x.sk.b,x.sk.a+1)),w=Math.max(b-a,1.5);
   o+=`<rect x="${a.toFixed(1)}" y="8" width="${w.toFixed(1)}" height="${B-8}" class="ssb"/><line x1="${a.toFixed(1)}" y1="8" x2="${a.toFixed(1)}" y2="${B}" class="ssd"/>`;
