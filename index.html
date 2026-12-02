@@ -61,7 +61,7 @@ header h1{font-size:20px;margin:0;font-weight:700}
 @keyframes sli{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 
 .rf{width:36px;height:36px;border-radius:50%;background:var(--seg);color:var(--t2);display:grid;place-items:center;flex:none}.rf svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rf.spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-#pager{overflow:hidden;width:100%;touch-action:pan-y}
+#pager{overflow:hidden;width:100%;touch-action:pan-y;flex:1 0 auto}
 #track{display:flex;width:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}
 #track.drag{transition:none}
 .pane{flex:0 0 100%;min-width:0;height:0;overflow:hidden}
@@ -223,7 +223,8 @@ button.sh{width:100%;text-align:left;cursor:pointer;border-radius:20px 20px 0 0}
 html,body{height:100%;overflow:hidden}
 #app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
 .top{position:sticky;top:0;z-index:5;flex:none} /* iOS 26+ 홈화면 앱 상단 블러 방지: 상단 중앙에 꽉 찬 불투명 sticky 요소가 있어야 함 */.lt{flex:none}
-#sc{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}
+#sc{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;padding-bottom:0}
+.pane:not(#list){padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}#note{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 32px)}
 .lv button{padding:7px 11px;gap:4px}@media(max-width:360px){.lv button{padding:7px 7px;gap:3px;font-size:12.5px}.lv svg{width:16px;height:16px}}
 @media(max-width:360px){.pc .cap,.pc .cap.cr span,.pc .cap.cr b{font-size:11px}.tile.pc:has(.cr){padding-left:6px;padding-right:6px}}
 .scb{padding:2px 20px 18px}.scr{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--t3)}.scr b{font-size:16px}.scb input[type=range]{width:100%;margin:12px 0 2px;accent-color:var(--blue);height:28px}.scl{display:flex;justify-content:space-between;font-size:11px;color:var(--t3)}.scs{display:grid;grid-template-columns:1fr auto;align-items:baseline;row-gap:2px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.scs span{font-size:13px;color:var(--t3)}.scs b{font-size:18px;text-align:right}.scs em{grid-column:2;font-style:normal;font-size:13px;font-weight:600;text-align:right}
@@ -473,18 +474,30 @@ html,body{height:100%;overflow:hidden}
 #fmx .mxtb{margin-top:0}#fmx .mxtb thead th{padding-top:4px}
 #fmx #mxSt{padding-top:0;padding-bottom:15px;font-size:13px;font-weight:700;color:var(--t1)}
 #mxHd.mxpd .ftv,#mxHd.mxpd .srp{opacity:.4}
-.fpL,.fpR{display:contents}
-/* 넓은 화면(PC·가로 태블릿): 파이어 탭을 좌(설정) · 우(결과)로 나눠요. 폭 기준이라 기기와 상관없이 좁으면 한 단 */
-@media(min-width:1000px){
- #app:has(#firep.on){max-width:1240px}
- #app:has(#firep.on) #pager{overflow:clip}
- #firep.on .fpwb:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
- #firep.on .fpL,#firep.on .fpR{display:block;min-width:0}
- #firep.on .fpR{position:sticky;top:0;max-height:var(--sch,640px);overflow-y:auto;border-left:1px solid var(--line)}
- #firep.on .fpR .fsub:first-child{border-top:0}
- #firep.on .fpL{grid-column:1;grid-row:1}
- #firep.on .fprs{grid-column:1;grid-row:2}
- #firep.on .fpR{grid-column:2;grid-row:1/span 2}
+/* 태블릿·PC(폭 1024px 이상): 상단은 가로 전체 · 왼쪽 세로 메뉴(추이·분석·파이어) · 가운데 메인 · 오른쪽 종목(약 1/4). 그보다 좁으면 모바일 그대로 */
+#side{display:none}
+@media(min-width:1024px){
+ #app{max-width:none;display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);--side:clamp(390px,25vw,480px)}
+ #app>.top{grid-column:1/-1;border-bottom:1px solid var(--line)}
+ #app>.lt{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px 12px;border-right:1px solid var(--line);overflow-y:auto}
+ #lview{display:flex;flex-direction:column;gap:4px;background:none;padding:0}
+ #lview>i{display:none}
+ #lview button{justify-content:flex-start;gap:10px;padding:11px 12px;border-radius:10px;font-size:14px;min-width:0}
+ #lview button svg{width:18px;height:18px}
+ #lview button.on{background:var(--seg);color:var(--t1)}
+ #lview button[data-l="list"]{display:none}
+ #app>.lt .cpb{margin:auto 0 0;padding:8px 12px;text-align:left}
+ #sc{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) var(--side);align-items:start;container-type:size}
+ #app>#sc{padding-bottom:0}
+ #pager{grid-column:1;grid-row:1;overflow:visible;touch-action:auto;padding-bottom:32px}
+ .pane:not(#list){padding-bottom:0}#side>#note{padding-bottom:16px}
+ #side{padding-bottom:16px;box-sizing:border-box}
+ #track{display:block;transform:none!important;transition:none}
+ #track>.pane{display:none;height:auto;overflow:visible}
+ #app[data-tab="chart"] #charts,#app[data-tab="pnl"] #pnlp,#app[data-tab="fire"] #firep{display:block}
+ #side{display:block;grid-column:2;grid-row:1;position:sticky;top:0;height:100cqh;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--line)}
+ #side>#list{display:block;height:auto;overflow:visible}
+ #side>#note[hidden]{display:block}
 }
 #fst .ftw:has(#haUp){position:relative;padding-top:16px}
 #fst .ftw:has(#haUp)::before{content:"";position:absolute;top:0;left:8px;right:8px;height:1px;background:var(--line)}
@@ -2025,7 +2038,7 @@ const slSum=x=>x.ok?`현재가치 ${x.t}`:`${x.t} 소진`;
 const fpOpen=()=>LS.get("fp","1")==="1";
 const fpSum=()=>{const [y,m]=fyGet().split("-");return `개시일 ${y.slice(2)}/${m} · 인출률 ${(wrGet()/10).toFixed(2)}% · 월${Math.round(wrCalc(wrGet()).m/1e4)}만`};
 const fireHTML=()=>{const D=fpData(),W=n=>n.toLocaleString("en-US")+"원",L=a=>a.map(x=>`<div class="fpi"><span>${x[0]}</span><span>${W(x[1])}</span></div>`).join("");return `<section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">${W(FIRE_BASE)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
-<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb${fvGet()?"":" fpoff"}" id="fpVb"><div class="fph"><span>가치주 종목</span><div class="fvr"><b>${W(D.sv)}</b><button type="button" class="sw${fvGet()?" on":""}" id="fpVt" aria-pressed="${!!fvGet()}" aria-label="가치주 합산 포함"><b></b></button></div></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div><p class="fpn fpnt">소액투자와 현금성자산은 파이어 전 생활비 사용으로 제외되었어요</p></div></section><section class="sec ov"><button type="button" class="sh fpsh" id="fpPh" aria-expanded="${fpOpen()}"><b>인출 계획<span class="inf" role="button" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</span></b><span class="fpsum fpsm2" id="fpPs">${fpSum()}</span><span class="fpx">파이어 자산 합산금액 기준</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpwb"${fpOpen()?"":" hidden"}>${fpCmp?`<div class="fpcb">기본값 기준으로 보는 중이에요 · 수정은 “내 설정 보기”로 돌아간 뒤에 할 수 있어요</div>`:""}<div class="fpL">${fireTerm()}${fireRt()}${fireSt()}${fireSx()}</div><div class="fpR">${fireMx()}${fireSm()}</div><div class="fprs"><span class="fpic"><button type="button" id="fpCopy" aria-label="설정 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="12.4" height="12.4" rx="3.4"/><rect class="f" x="8.8" y="8.8" width="12.4" height="12.4" rx="3.4"/></svg></button><button type="button" id="fpEdit" aria-label="설정 붙여넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button type="button" id="fpCmpBtn" class="fpcmp${fpCmp?" on":""}${fpIsDef()?" dis":""}" aria-pressed="${!!fpCmp}">${fpCmp?"내 설정 보기":"기본값과 비교"}</button></span><button type="button" id="fpReset">초기화</button></div></div></section>${fireWt()}${fireMemo()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
+<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb${fvGet()?"":" fpoff"}" id="fpVb"><div class="fph"><span>가치주 종목</span><div class="fvr"><b>${W(D.sv)}</b><button type="button" class="sw${fvGet()?" on":""}" id="fpVt" aria-pressed="${!!fvGet()}" aria-label="가치주 합산 포함"><b></b></button></div></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div><p class="fpn fpnt">소액투자와 현금성자산은 파이어 전 생활비 사용으로 제외되었어요</p></div></section><section class="sec ov"><button type="button" class="sh fpsh" id="fpPh" aria-expanded="${fpOpen()}"><b>인출 계획<span class="inf" role="button" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</span></b><span class="fpsum fpsm2" id="fpPs">${fpSum()}</span><span class="fpx">파이어 자산 합산금액 기준</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpwb"${fpOpen()?"":" hidden"}>${fpCmp?`<div class="fpcb">기본값 기준으로 보는 중이에요 · 수정은 “내 설정 보기”로 돌아간 뒤에 할 수 있어요</div>`:""}${fireTerm()}${fireRt()}${fireSt()}${fireSx()}${fireMx()}${fireSm()}<div class="fprs"><span class="fpic"><button type="button" id="fpCopy" aria-label="설정 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="12.4" height="12.4" rx="3.4"/><rect class="f" x="8.8" y="8.8" width="12.4" height="12.4" rx="3.4"/></svg></button><button type="button" id="fpEdit" aria-label="설정 붙여넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button type="button" id="fpCmpBtn" class="fpcmp${fpCmp?" on":""}${fpIsDef()?" dis":""}" aria-pressed="${!!fpCmp}">${fpCmp?"내 설정 보기":"기본값과 비교"}</button></span><button type="button" id="fpReset">초기화</button></div></div></section>${fireWt()}${fireMemo()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
 // 파이어 탭 잠금: 탭엔 들어가되 카드는 숨기고 중앙 비밀번호 입력만 보여줘요 (금액 숨김 팝업과 별개)
 function fireRender(){
  const f=$("firep");if(!fireOk)fpCmp=0;
@@ -2116,7 +2129,7 @@ function applyTab(instant){
  panes.forEach(p=>p.classList.add("near"));
  track.classList.toggle("drag",!!instant);
  track.style.transform=`translateX(${-paneIdx()*100}%)`;
- $("note").hidden=lview!=="list";
+ $("note").hidden=lview!=="list";$("app").dataset.tab=lview;
  clearTimeout(settleT);settleT=setTimeout(settle,instant?0:340);
 }
 function goTab(next){
@@ -2129,10 +2142,16 @@ function goTab(next){
  applyTab(false);
 }
 $("lview").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.l)};
+// 넓은 화면: 종목(목록·안내)을 오른쪽 칸(#side)으로 옮기고, 가운데는 추이·분석·파이어만. 좁아지면 원래 자리로
+const wideMQ=matchMedia("(min-width:1024px)"),isWide=()=>wideMQ.matches;
+function wideApply(){const sc=$("sc"),l=$("list"),nt=$("note");let sd=$("side");
+ if(isWide()){if(!sd){sd=document.createElement("aside");sd.id="side";sd.setAttribute("aria-label","종목");sc.appendChild(sd)}if(l.parentNode!==sd){sd.appendChild(l);sd.appendChild(nt)}if(lview==="list")goTab("chart")}
+ else if(sd){track.prepend(l);sc.appendChild(nt);sd.remove();applyTab(true)}}
+wideMQ.addEventListener("change",wideApply);wideApply();
 // 좌우 드래그: 손가락을 따라 화면이 움직이고, 손을 떼면 가까운 탭으로 자리 잡음
 let tx0=0,ty0=0,tt0=0,tdrag=0,ttrack=false;
 pager.addEventListener("touchstart",e=>{
- ttrack=e.touches.length===1&&!(e.target.closest&&e.target.closest("select,input,.axg svg,.asg svg,#totalChart,#compChart")); // 차트 위 좌우 드래그는 툴팁용(탭 넘김 제외)
+ ttrack=!isWide()&&e.touches.length===1&&!(e.target.closest&&e.target.closest("select,input,.axg svg,.asg svg,#totalChart,#compChart")); // 차트 위 좌우 드래그는 툴팁용(탭 넘김 제외)
  if(!ttrack)return;
  const t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tt0=Date.now();tdrag=0;
 },{passive:true});
@@ -2378,7 +2397,7 @@ b.onclick=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};ap_()})();
   if(err.length){pe.textContent="이 값은 범위를 벗어나거나 읽을 수 없어요: "+err.join(", ");pe.hidden=false;return}
   if(!n){pe.textContent="인식한 설정이 없어요. key=value 형식인지 확인해 주세요.";pe.hidden=false;return}
   Object.entries(out).forEach(([k,v])=>LS.set(k,v));mxRes=null;cl();fireRender();toast(`설정 ${n}개를 적용했어요`)}})();
-{const setSch=()=>{const e=document.getElementById("sc");if(e)document.documentElement.style.setProperty("--sch",e.clientHeight+"px")};setSch();addEventListener("resize",setSch)} // 넓은 화면: 오른쪽 칸 높이를 스크롤 영역 높이에 맞춰요
+
 </script>
 </body>
 </html>
