@@ -1636,7 +1636,7 @@ function nsDetail(){const r=nsSim({log:1}),A=a2Amt,nm=LS.get("a2n","0")==="1",k=
   return `<tr${L.ev.length?' class="ev"':""}>${c.map((v,i)=>`<td${i===0?' class="y"':i===c.length-1?' class="m"':""}>${v}</td>`).join("")}</tr>`}).join("");
  const y0=+k.fy.split("-")[0],c0=["시작",`${y0-FIRE_BIRTH}·${y0-AX_SB}`,...Array(17).fill("–"),"–",A(k.c0),"–",A(k.pen),A(k.voo),A(k.qqq),A(FIRE_BASE),A(FIRE_BASE),"배분"];
  const row0=`<tr class="ev">${c0.map((v,i)=>`<td${i===0?' class="y"':i===c0.length-1?' class="m"':""}>${v}</td>`).join("")}</tr>`;
- return `<div class="a2d" id="a2d" role="dialog" aria-modal="true" aria-label="연도별 상세"><div class="a2dp"><div class="a2dh"><b>연도별 상세</b><span>${fSumX()} · 인출률 ${(wrGet()/10).toFixed(2)}%</span><div class="a2nm" role="group" aria-label="금액 기준"><button type="button" data-a2n="0" class="${nm?"":"on"}">현재 가치</button><button type="button" data-a2n="1" class="${nm?"on":""}">명목</button></div><button type="button" class="a2dx" id="a2dx" aria-label="닫기">✕</button></div><div class="a2ds"><table class="a2dt"><thead><tr>${H.map(([h,n],i)=>`<th colspan="${n}" class="g${i?"":" y"}">${h}</th>`).join("")}</tr><tr>${S.map((h,i)=>`<th${i===0?' class="y"':""}>${h}</th>`).join("")}</tr></thead><tbody>${row0}${rows}</tbody></table></div><p class="a2dn">지금 인출률과 고른 스트레스 기준이에요. 생활비는 그해 쓴 돈(세금 뗀 뒤), 낸 세금은 그해 납부한 돈(전년도 양도세 포함)이에요. 꺼낸 곳은 생활비와 세금 납부에 쓴 돈의 출처이고, 연금 저율·16.5%는 세금 떼기 전 금액이에요. 세금 칸은 그해 생긴 세금(양도세는 다음 해 납부)이에요. 연말 잔액은 계좌에 있는 금액, 세후 잔액은 그때 모두 정리하면 받을 금액이에요. 현재 가치는 물가(연 ${+(FIRE_INFL*100).toFixed(1)}%)를 빼서 파이어 시작 때 돈의 가치로, 명목은 그해 실제 금액이에요.</p></div></div>`}
+ return `<div class="a2d" id="a2d" role="dialog" aria-modal="true" aria-label="연도별 상세"><div class="a2dp"><div class="a2dh"><b>연도별 상세</b><span>${fSumX()} · 인출률 ${(wrGet()/10).toFixed(2)}%</span><div class="a2nm" role="group" aria-label="금액 기준"><button type="button" data-a2n="0" class="${nm?"":"on"}">현재 가치</button><button type="button" data-a2n="1" class="${nm?"on":""}">명목</button></div><button type="button" class="a2dx" id="a2dx" aria-label="닫기">✕</button></div><div class="a2ds"><table class="a2dt"><thead><tr>${H.map(([h,n],i)=>`<th colspan="${n}" class="g${i?"":" y"}">${h}</th>`).join("")}</tr><tr>${S.map((h,i)=>`<th${i===0?' class="y"':""}>${h}</th>`).join("")}</tr></thead><tbody>${row0}${rows}</tbody></table></div><p class="a2dn">지금 인출률과 고른 스트레스 기준이에요. 생활비는 그해 쓴 돈(세금 뗀 뒤), 낸 세금은 그해 납부한 돈(전년도 양도세 포함)이에요. 꺼낸 곳은 생활비와 세금 납부에 쓴 돈의 출처이고, 연금 저율·16.5%는 세금 떼기 전 금액이에요. 세금 칸은 그해 생긴 세금(양도세는 다음 해 납부)이에요. 연말 잔액은 계좌에 있는 금액, 세후 잔액은 그때 모두 정리하면 받을 금액이에요. 현재 가치는 물가(연 ${inflTxt()})를 빼서 파이어 시작 때 돈의 가치로, 명목은 그해 실제 금액이에요.</p></div></div>`}
 function a2Detail(){const r=axSim2(),A=a2Amt,nm=LS.get("a2n","0")==="1";
  const H=[["연도",1],["나이",1],["생활비",1],["낸 세금",1],["꺼낸 곳",6],["옮긴 돈",4],["세금 (그해 발생)",6],["연말 잔액",6],["메모",1]];
  const S=["","Naem·Su","","(전년분)","CMA","직투 VOO","직투 QQQ","연금 원금","연금 과세","ISA","ISA 납입","ISA→연금","ISA 해지→직투","직투 비중 조정","양도","비중 조정","배당","ISA","연금","합계","CMA","ISA","연금","직투 VOO","직투 QQQ","합계",""];
@@ -1645,7 +1645,7 @@ function a2Detail(){const r=axSim2(),A=a2Amt,nm=LS.get("a2n","0")==="1";
   return `<tr${g.ev.length||g.in>=5e5||g.gf>=5e5?' class="ev"':""}>${c.map((v,i)=>`<td${i===0?' class="y"':i===c.length-1?' class="m"':""}>${v}</td>`).join("")}</tr>`}).join("");
  const I=r.init.reduce((a,p)=>({c:a.c+p.cma,i:a.i+p.isa,p:a.p+p.pen,v:a.v+p.dv,q:a.q+p.dq}),{c:0,i:0,p:0,v:0,q:0}),y0=+fireCore().fy.split("-")[0],c0=["시작",`${y0-FIRE_BIRTH}·${y0-AX_SB}`,...Array(12).fill("–"),...Array(6).fill("–"),A(I.c),A(I.i),A(I.p),A(I.v),A(I.q),A(I.c+I.i+I.p+I.v+I.q),"파이어 시점 배분"];
  const row0=`<tr class="ev">${c0.map((v,i)=>`<td${i===0?' class="y"':i===c0.length-1?' class="m"':""}>${v}</td>`).join("")}</tr>`;
- return `<div class="a2d" id="a2d" role="dialog" aria-modal="true" aria-label="연도별 상세"><div class="a2dp"><div class="a2dh"><b>연도별 상세</b><span>${fSumX()} · 인출률 ${(wrGet()/10).toFixed(2)}%</span><div class="a2nm" role="group" aria-label="금액 기준"><button type="button" data-a2n="0" class="${nm?"":"on"}">현재 가치</button><button type="button" data-a2n="1" class="${nm?"on":""}">명목</button></div><button type="button" class="a2dx" id="a2dx" aria-label="닫기">✕</button></div><div class="a2ds"><table class="a2dt"><thead><tr>${H.map(([h,n],i)=>`<th colspan="${n}" class="g${i?"":" y"}">${h}</th>`).join("")}</tr><tr>${S.map((h,i)=>`<th${i===0?' class="y"':""}>${h}</th>`).join("")}</tr></thead><tbody>${row0}${rows}</tbody></table></div><p class="a2dn">생활비는 그해 실제로 쓴 금액, 낸 세금은 전년도 양도세처럼 그해 납부한 금액이에요. 현재 가치는 물가(연 ${+(FIRE_INFL*100).toFixed(1)}%)를 빼서 파이어 시작 때 돈의 가치로, 명목은 그해 실제 금액이에요. 세금 기준(공제 250만원 등)은 명목 금액 기준이에요. 세금 칸은 그해에 생긴 세금(배당·연금·ISA는 바로, 양도세는 다음 해 납부)이에요. 꺼낸 곳은 생활비와 세금 납부에 쓴 돈의 출처, 옮긴 돈은 계좌 사이 이동이에요. 연금 과세는 세금을 떼기 전 금액이에요.</p></div></div>`}
+ return `<div class="a2d" id="a2d" role="dialog" aria-modal="true" aria-label="연도별 상세"><div class="a2dp"><div class="a2dh"><b>연도별 상세</b><span>${fSumX()} · 인출률 ${(wrGet()/10).toFixed(2)}%</span><div class="a2nm" role="group" aria-label="금액 기준"><button type="button" data-a2n="0" class="${nm?"":"on"}">현재 가치</button><button type="button" data-a2n="1" class="${nm?"on":""}">명목</button></div><button type="button" class="a2dx" id="a2dx" aria-label="닫기">✕</button></div><div class="a2ds"><table class="a2dt"><thead><tr>${H.map(([h,n],i)=>`<th colspan="${n}" class="g${i?"":" y"}">${h}</th>`).join("")}</tr><tr>${S.map((h,i)=>`<th${i===0?' class="y"':""}>${h}</th>`).join("")}</tr></thead><tbody>${row0}${rows}</tbody></table></div><p class="a2dn">생활비는 그해 실제로 쓴 금액, 낸 세금은 전년도 양도세처럼 그해 납부한 금액이에요. 현재 가치는 물가(연 ${inflTxt()})를 빼서 파이어 시작 때 돈의 가치로, 명목은 그해 실제 금액이에요. 세금 기준(공제 250만원 등)은 명목 금액 기준이에요. 세금 칸은 그해에 생긴 세금(배당·연금·ISA는 바로, 양도세는 다음 해 납부)이에요. 꺼낸 곳은 생활비와 세금 납부에 쓴 돈의 출처, 옮긴 돈은 계좌 사이 이동이에요. 연금 과세는 세금을 떼기 전 금액이에요.</p></div></div>`}
 const fireNew2=()=>{const o=LS.get("f2","1")==="1";return `<div class="fsub" id="fn2w"><button type="button" class="fst fsb" data-k="f2" aria-expanded="${o}"><b>최대 인출률 세후</b><span class="fss" id="a2Sm">${a2SmH()}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fbd"${o?"":" hidden"}><div class="fnb" id="ax2b">${ax2Body()}</div></div></div>`};
 // 연도별 세금 막대 툴팁: 막대를 누르면 위에 계좌별 금액 표시, 다른 곳을 누르면 닫힘
 let axDrag=0,axAct=null;
@@ -1706,7 +1706,8 @@ const fireWr=()=>{
 // - 합산 금액과 월 사용 가능액은 '오늘 돈' 기준으로 보고, 파이어 시점까지는 자산이 물가만큼만 유지된다고 가정(보수적)
 // - 파이어 후: 실질 월 수익률 = ((1+연 기대 수익률)/(1+물가))^(1/12)-1 (연 수익률을 월복리로 정확히 환산) 로 불리고, 월 사용액은 오늘 돈 기준 고정(=명목으로는 매달 물가만큼 증가)
 // - 기준 나이(FIRE_AGE) 시점 잔액: 실질 잔액 = 현재 가치, 명목 잔액 = 현재 가치 × (1+물가)^(오늘~기준 나이 말까지 연수)
-const FIRE_INFL=0.02; // 물가상승률 가정
+const FIRE_INFL=0.022; // 물가상승률 가정 (변경 시 이 값만 수정)
+const inflTxt=()=>+(FIRE_INFL*100).toFixed(2)+"%";
 const srGet=()=>{const n=parseInt(LS.get("sr","78"),10);return n>=0&&n<=150?n:70};
 const fWon=n=>{const a=Math.abs(n);return a>=1e8?(n/1e8).toFixed(1)+"억원":Math.round(n/1e4).toLocaleString("ko-KR")+"만원"};
 // 종목 설정(투트랙): 전반기 VOO, 후반기 QQQ
@@ -1840,7 +1841,7 @@ function fireSim(o={}){
  const h=`<div class="wrl">배분</div>${row("#ff8ab4","VOO",k.voo)}${k.qqq>0?row("#f04452","QQQ",k.qqq):""}${row("#f04452","연금",k.pen)}`;
  const sk={a:s0,b:Math.min(s0+sn,n),n:sm.n,on:(o.sx==null?sxGet():o.sx)>0};
  if(!r.ex){const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),b=r.fin;
-  return {ok:true,l:"세후 잔액 (현재 가치)",t:fWon(b),p:`명목 ${fWon(b*Math.pow(1+FIRE_INFL,yrs))} · 물가 ${FIRE_INFL*100}%`,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
+  return {ok:true,l:"세후 잔액 (현재 가치)",t:fWon(b),p:`명목 ${fWon(b*Math.pow(1+FIRE_INFL,yrs))} · 물가 ${inflTxt()}`,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
  const left=n-r.ex;
  return {ok:false,l:"자산 소진 시점",t:`${left>=12?Math.floor(left/12)+"년":""}${left%12?(left>=12?" ":"")+left%12+"개월":""} 전`,h,ser,ly,k,b:-1,sk,r}}
 // 실질 수익률 = 앱 계산(월 복리)과 같은 방식으로 환산한 연 수익률에서 물가를 뺀 값
@@ -1858,7 +1859,7 @@ const step=(id,v,dn,up)=>`<div class="wrs"><button type="button" id="${id}Dn" ar
 const RATE_LB=`<span class="rtl">연 기대 수익률<small class="rtn">(환차익·배당 포함)</small></span>`;
 // 한 줄: 왼쪽(역할·종목·안내) + 오른쪽(설정들)
 const gRow=(role,nm,sid,sub,ctl)=>`<div class="ftw"><div class="ftl"><div class="wrl">${role}</div><div class="ftv nm">${nm}</div><div class="fth" id="${sid}">${sub}</div></div><div class="ftp">${ctl}</div></div>`;
-const rtSub=r=>`실질 <b>${rrTxt(r)}</b><br>물가 ${FIRE_INFL*100}% 반영`;
+const rtSub=r=>`실질 <b>${rrTxt(r)}</b><br>물가 ${inflTxt()} 반영`;
 const fireRt=()=>`<div class="fsub" id="frt">${fHead("fr","종목별 기대 수익률","frS",fSumS())}<div class="fbd"${fOpen("fr")?"":" hidden"}>`+
  gRow("S&P500","VOO","rvS",rtSub(srGet()),RATE_LB+step("vr",(srGet()/10).toFixed(1)+"%","낮추기","높이기"))+
  gRow("나스닥100","QQQ","rqS",rtSub(qrGet()),RATE_LB+step("qr",(qrGet()/10).toFixed(1)+"%","낮추기","높이기"))+
