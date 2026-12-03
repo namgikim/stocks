@@ -62,7 +62,7 @@ header h1{font-size:20px;margin:0;font-weight:700}header h1{display:flex;align-i
 .sl{animation:sli .22s ease-out}
 @keyframes sli{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 
-.rf{width:36px;height:36px;border-radius:50%;background:var(--seg);color:var(--t2);display:grid;place-items:center;flex:none}.rf svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rf.spin svg{animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.rf{width:36px;height:36px;border-radius:50%;background:var(--seg);color:var(--t2);display:grid;place-items:center;flex:none}.rf svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}@keyframes spin{to{transform:rotate(360deg)}}
 #pager{overflow:hidden;width:100%;touch-action:pan-y;flex:1 0 auto}
 #track{display:flex;width:100%;transition:transform .3s cubic-bezier(.2,.8,.2,1);will-change:transform}
 #track.drag{transition:none}
@@ -205,6 +205,12 @@ header h1{font-size:20px;margin:0;font-weight:700}header h1{display:flex;align-i
 .rfc .xf{animation:none}.rfc .xb{width:52px;height:52px;border-radius:15px}.rfc .xs svg{width:26px;height:26px}.rfc .xd{width:64px}
 .rfc p{margin:16px 0 0;font-size:14px;font-weight:600;color:var(--t2)}
 @keyframes rfi{from{opacity:0}to{opacity:1}}
+#moreBtn svg{fill:currentColor;stroke:none}
+#moreMenu{position:fixed;z-index:25;min-width:150px;background:var(--card);border-radius:14px;padding:6px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+#moreMenu[hidden]{display:none}
+#moreMenu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--t1);text-align:left;background:none}
+#moreMenu button:active{background:var(--seg)}
+#moreMenu svg{width:18px;height:18px;stroke:var(--t2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 @keyframes bl{0%,80%,100%{opacity:.15}40%{opacity:1}}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fu{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
@@ -618,10 +624,10 @@ html,body{height:100%;overflow:hidden}
 .lt{display:flex;align-items:center;gap:6px}.lt .lv{flex:0 1 auto;min-width:0}.cpb{flex:none;margin-left:auto;font-size:12px;font-weight:600;color:var(--t3);padding:8px 4px}
 #app.cp .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 8px}
 #app.cp header,#app.cp header>div,#app.cp .hb,#app.cp .hero,#app.cp .tr{display:contents}
-#app.cp .sub,#app.cp #shBtn,#app.cp .hero .lb,#app.cp .plr,#app.cp #hideLbl{display:none}
+#app.cp .sub,#app.cp .hero .lb,#app.cp .plr,#app.cp #hideLbl{display:none}
 #app.cp h1{order:1;font-size:16px;margin-right:-2px;white-space:nowrap}
 #app.cp .total{order:2;font-size:15px;font-weight:400;margin:0;white-space:nowrap}
-#app.cp .tr .swr{gap:0}#app.cp .tr .swr::before{content:'';width:15px;height:15px;margin-right:1px;background:var(--t3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}#app.cp .swr{order:3}#app.cp #rfBtn{order:4;width:26px;height:26px;margin-left:auto}#app.cp #rfBtn svg{width:15px;height:15px}
+#app.cp .tr .swr{gap:0}#app.cp .tr .swr::before{content:'';width:15px;height:15px;margin-right:1px;background:var(--t3);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2.5' fill='%23000'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center/contain no-repeat}#app.cp .swr{order:3}#app.cp #rfBtn{order:4;width:26px;height:26px;margin-left:auto}#app.cp #moreBtn{order:5;width:26px;height:26px}#app.cp #moreBtn svg{width:15px;height:15px}#app.cp #rfBtn svg{width:15px;height:15px}
 .mxrg{margin:10px 0 0;font-size:12px;color:var(--t3);text-align:center}.mxrg b{color:var(--t2);font-weight:700;white-space:nowrap}
 .rbx{display:none}#rbW.rbd .rbx{display:inline}#rbW.rbd .rbt{display:none}#rbW.rbd .ssg,#rbW.rbd .ssr{display:none}
 .ssr{justify-content:flex-end}
@@ -638,6 +644,7 @@ html,body{height:100%;overflow:hidden}
 </style>
 </head>
 <body>
+<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button></div>
 <div id="rfOv" hidden><div class="rfc"><div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div><p>시트에서 가져오는 중</p></div></div>
 <div id="intro">
   <div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div>
@@ -649,8 +656,7 @@ html,body{height:100%;overflow:hidden}
   <div class="top"><button type="button" class="cpt" id="cpTab" aria-label="상단 정보 접기" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
   <header>
     <div><h1><img class="lg" id="lgImg" alt="" width="26" height="26">우리집주식</h1><div class="sub" id="upd">불러오는 중</div></div>
-    <div class="hb"><button class="rf" data-shimg id="shBtn" aria-label="이미지 공유"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
-    <button class="rf" id="rfBtn" aria-label="새로고침"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></button></div>
+    <div class="hb"><button class="rf" id="rfBtn" aria-label="새로고침"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></button><button class="rf" id="moreBtn" aria-label="더보기" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg></button></div>
   </header>
   <section class="hero">
     <div class="lb"><span>총 평가금액</span></div>
@@ -2318,9 +2324,13 @@ function tryPw(){
  if(v===PW){closePw();showAmt=true;LS.set("amt","1");syncEye();render();return}
  $("pwErr").textContent="비밀번호가 맞지 않아요";i.value="";i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");i.focus();
 }
+(function(){const b=$("moreBtn"),m=$("moreMenu"),cl=()=>{m.hidden=true;b.setAttribute("aria-expanded","false")};
+b.onclick=e=>{e.stopPropagation();if(!m.hidden){cl();return}const r=b.getBoundingClientRect();m.hidden=false;m.style.top=(r.bottom+6)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px";b.setAttribute("aria-expanded","true")};
+document.addEventListener("click",e=>{if(!m.hidden&&!e.target.closest("#moreBtn"))cl()});document.addEventListener("keydown",e=>{if(e.key==="Escape")cl()});window.addEventListener("resize",cl);
+$("mmReload").onclick=()=>{cl();setTimeout(()=>location.reload(),80)}})();
 let rfBusy=false;
-$("rfBtn").onclick=async()=>{if(rfBusy)return;rfBusy=true;const b=$("rfBtn"),ov=$("rfOv");b.classList.add("spin");ov.hidden=false;const t0=Date.now();
- try{await load(true)}finally{const w=Math.max(0,1100-(Date.now()-t0));setTimeout(()=>{ov.hidden=true;b.classList.remove("spin");rfBusy=false},w)}};
+$("rfBtn").onclick=async()=>{if(rfBusy)return;rfBusy=true;const b=$("rfBtn"),ov=$("rfOv");ov.hidden=false;const t0=Date.now();
+ try{await load(true)}finally{const w=Math.max(0,1100-(Date.now()-t0));setTimeout(()=>{ov.hidden=true;rfBusy=false},w)}};
 $("eyeBtn").onclick=()=>{if(showAmt){showAmt=false;LS.set("amt","0");syncEye();render()}else openPw()};
 $("pwIn").oninput=e=>{if(PW)$("pwErr").textContent="";if(PW&&e.target.value.length>=PW.length)tryPw()};
 $("pwIn").onkeydown=e=>{if(e.key==="Enter")tryPw()};
