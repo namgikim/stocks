@@ -2024,23 +2024,20 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  const halo=(c,t,xx,yy)=>{c.lineWidth=3;c.strokeStyle=C.card;c.lineJoin="round";c.strokeText(t,xx,yy);c.fillText(t,xx,yy)};
  const deco={id:"stjDeco",
   beforeDatasetsDraw(ch){const c=ch.ctx,a=ch.chartArea,X=ch.scales.x,px=i=>X.getPixelForValue(qOf(i));c.save();
-   // 구간 배경: 전반기 | 후반기 (| 연금 전환 후)
-   const cuts=[[a.left,nv>0?px(nv):(k.nv>=n?a.right:a.left),"전반기"]];if(k.nv<n){const b0=nv>0?px(nv):a.left;if(ci>0){cuts.push([b0,px(ci),"후반기"]);cuts.push([px(ci),a.right,"후반기"])}else cuts.push([b0,a.right,"후반기"])}
+   // 구간 배경: 전반기 | 후반기
+   const cuts=[[a.left,nv>0?px(nv):(k.nv>=n?a.right:a.left),"전반기"]];if(k.nv<n){const b0=nv>0?px(nv):a.left;cuts.push([b0,a.right,"후반기"])}
    cuts.filter(([l,r])=>r-l>1).forEach(([l,r,t],j,arr)=>{const l2=j?l+2:l,r2=j<arr.length-1?r-2:r;c.globalAlpha=dark?.28:.55;c.fillStyle=C.seg;c.beginPath();c.roundRect?c.roundRect(l2,a.top,r2-l2,a.bottom-a.top,8):c.rect(l2,a.top,r2-l2,a.bottom-a.top);c.fill();c.globalAlpha=1;
     if(r-l>56){c.font=font(11,600);c.fillStyle=C.t3;c.globalAlpha=.55;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(t,(l+r)/2,a.top+15);c.globalAlpha=1}});
    // 스트레스 구간: 반투명 띠 + 시작 점선
    if(sk){const l=px(sk.a),r=Math.max(px(Math.max(sk.b,sk.a+1)),l+2);c.globalAlpha=.22;c.fillStyle="#f5a524";c.fillRect(l,a.top,r-l,a.bottom-a.top);c.globalAlpha=1;c.setLineDash([3,2]);c.strokeStyle="#f5a524";c.lineWidth=1.6;c.beginPath();c.moveTo(l,a.top);c.lineTo(l,a.bottom);c.stroke();c.setLineDash([])}
    c.restore()},
   afterDatasetsDraw(ch){const c=ch.ctx,a=ch.chartArea,X=ch.scales.x,Y=ch.scales.y,px=i=>X.getPixelForValue(qOf(i)),py=v=>Y.getPixelForValue(Math.max(v,0));c.save();c.textBaseline="alphabetic";
-   // 전·후반기(·연금 전환) 경계 점선: 면 위에 그려 흐려지지 않게
-   [nv>0?px(nv):null,ci>0?px(ci):null].forEach(xx=>{if(xx===null)return;c.save();c.setLineDash([3,3]);c.strokeStyle=C.t3;c.globalAlpha=.7;c.lineWidth=1;c.beginPath();c.moveTo(xx,a.top);c.lineTo(xx,a.bottom);c.stroke();c.restore()});
+   // 전·후반기 경계 점선: 면 위에 그려 흐려지지 않게
+   [nv>0?px(nv):null].forEach(xx=>{if(xx===null)return;c.save();c.setLineDash([3,3]);c.strokeStyle=C.t3;c.globalAlpha=.7;c.lineWidth=1;c.beginPath();c.moveTo(xx,a.top);c.lineTo(xx,a.bottom);c.stroke();c.restore()});
    // 보고 있는 툴팁 위치에 세로 점선
    {const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(ae.length){const xx=ae[0].element.x;c.save();c.setLineDash([3,3]);c.strokeStyle=C.t3;c.globalAlpha=.8;c.lineWidth=1;c.beginPath();c.moveTo(xx,a.top);c.lineTo(xx,a.bottom);c.stroke();c.restore()}}
    const dot=(xx,yy,s)=>{c.beginPath();c.arc(xx,yy,3.2,0,Math.PI*2);c.fillStyle=C.card;c.fill();c.lineWidth=2;c.strokeStyle=s;c.stroke()};
    const val=(xx,yy,t,al)=>{c.font=font(10.5,700);c.fillStyle=C.t2;c.textAlign=al;halo(c,t,xx,Math.min(yy+16,a.bottom-4))};
-   // 후반기 시작·연금 전환 점 + 잔액(선 아래)
-   
-   if(ci>0){const xx=px(ci),yy=py(ySum(ci));dot(xx,yy,col);val(xx+6,yy,fWon(ySum(ci)),"left")}
    // 끝 점 + 잔액
    {const xx=px(last),yy=py(ser[last]);c.beginPath();c.arc(xx,yy,6.5,0,Math.PI*2);c.fillStyle=col;c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.beginPath();c.arc(xx,yy,3.8,0,Math.PI*2);c.fill();
     val(a.right,yy,x.ok&&x.b>=0?fWon(x.b):ser[last]>0?fWon(ser[last]):"0원","right")}
@@ -2063,8 +2060,8 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    // 스트레스 이름
    if(sk){const l=px(sk.a);c.font=font(10,700);c.fillStyle="#f5a524";const nr=l>a.right-60;c.textAlign=nr?"right":"left";halo(c,sk.n,nr?l-4:l+5,a.bottom-8)}
    c.restore()}};
- // x축: 시작 · 후반기 시작 · 연금 전환 · 65세 · 끝 (가까우면 생략), 두 줄(연도/나이)
- const tickM=[1,nv>0?nv+1:-1,ci>0?ci+1:-1,m65>1&&m65<n?m65:-1,last].filter(v=>v>0);
+ // x축: 시작 · 후반기 시작 · 65세 · 끝 (가까우면 생략), 두 줄(연도/나이)
+ const tickM=[1,nv>0?nv+1:-1,m65>1&&m65<n?m65:-1,last].filter(v=>v>0);
  const ds=ly.map(([l,c,a],j)=>({label:l,data:idx.map(i=>Math.max(a[i],0)),backgroundColor:c+"bf",borderColor:sep,borderWidth:.7,pointRadius:0,pointHoverRadius:0,fill:j===0?"origin":"-1",stack:"a",order:2}));
  ds.push({label:"합계",data:idx.map(i=>ser[i]),borderColor:col,borderWidth:1.7,fill:false,stack:"t",order:1,pointRadius:0,pointHoverRadius:4,pointBackgroundColor:col,pointBorderColor:C.card,pointBorderWidth:1.5});
  const mxV=Math.max(...ser,1);
