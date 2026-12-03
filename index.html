@@ -932,6 +932,24 @@ const SUBGRID={id:"subgrid",beforeDatasetsDraw(chart){
  ctx.restore();
 }};
 
+// 보고 있는 시점 정보를 차트 안쪽 맨 위에 가로로 펼쳐 표시 (자산 수명 차트와 같은 모양) — fn(차트, 인덱스)이 내용을 돌려줌 (옵션이 아니라 플러그인 인자로 받아야 Chart.js가 함수를 멋대로 실행하지 않음)
+const TIPTOP=fn=>({id:"tipTop",afterDatasetsDraw(ch){const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(!ae.length)return;
+ const r=fn(ch,ae[0].index),c=ch.ctx,a=ch.chartArea,dark=matchMedia("(prefers-color-scheme: dark)").matches,f=(s,w)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
+ c.save();c.textBaseline="alphabetic";const pad=9,lh=17,gap=10;let mw=0;
+ c.font=f(11,700);mw=c.measureText(String(r.title)).width;
+ r.items.forEach(it=>{c.font=f(11,600);const lw=c.measureText(it.l).width;c.font=f(11,700);it.lw=lw;it.aw=c.measureText(it.a).width;mw=Math.max(mw,8+lw+gap+it.aw)});
+ const bw=Math.min(Math.ceil(mw)+pad*2,(a.right-a.left)*.6),by=a.top,bh=pad*2+lh*(r.items.length+1)-2,px=ae[0].element.x,left=px>(a.left+a.right)/2,bx=left?a.left:a.right-bw;
+ c.fillStyle=dark?"rgba(44,44,46,0.96)":"rgba(25,31,40,0.93)";c.beginPath();c.roundRect?c.roundRect(bx,by,bw,bh,10):c.rect(bx,by,bw,bh);c.fill();
+ let y=by+pad+11;c.textAlign="left";c.font=f(11,700);c.fillStyle="#aeb6bf";c.fillText(String(r.title),bx+pad,y);
+ y+=lh+2;r.items.forEach(it=>{c.fillStyle=it.c;c.beginPath();c.arc(bx+pad+3,y-4,3,0,Math.PI*2);c.fill();c.textAlign="left";c.font=f(11,600);c.fillStyle="#d7dce1";c.fillText(it.l,bx+pad+8,y);c.textAlign="right";c.font=f(11,700);c.fillStyle="#fff";c.fillText(it.a,bx+bw-pad,y);y+=lh});
+ c.restore()}});
+
+const MAXMARK={id:"maxMark",afterDatasetsDraw(ch){const d=ch.data.datasets[0].data,mt=ch.getDatasetMeta(0).data;let k=-1;d.forEach((v,i)=>{if(v!=null&&(k<0||v>d[k]))k=i});if(k<0||!mt[k]||d.length<2)return;
+ const c=ch.ctx,a=ch.chartArea,x=mt[k].x,y=mt[k].y,cs=getComputedStyle(document.documentElement),t2=cs.getPropertyValue("--t2").trim()||"#4e5968",t3=cs.getPropertyValue("--t3").trim()||"#8b95a1",bg=cs.getPropertyValue("--card").trim()||"#fff",t="최고 "+swV(d[k]);
+ c.save();c.font='700 10.5px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif';c.textBaseline="alphabetic";const w=c.measureText(t).width,l=Math.min(Math.max(x-w/2,2),ch.width-w-2),ty=Math.max(y-26,11);
+ c.fillStyle="#f04452";c.globalAlpha=.22;c.beginPath();c.arc(x,y,7,0,Math.PI*2);c.fill();c.globalAlpha=1;c.beginPath();c.arc(x,y,4,0,Math.PI*2);c.fillStyle=bg;c.fill();c.beginPath();c.arc(x,y,3,0,Math.PI*2);c.fillStyle="#f04452";c.fill();
+ const y2=y-6;if(y2-ty>12){c.strokeStyle=t3;c.lineWidth=1.2;c.beginPath();c.moveTo(x,ty+4);c.lineTo(x,y2-5);c.stroke();c.fillStyle=t3;c.beginPath();c.moveTo(x-3.5,y2-6);c.lineTo(x+3.5,y2-6);c.lineTo(x,y2);c.closePath();c.fill()}
+ c.textAlign="left";c.lineWidth=3;c.strokeStyle=bg;c.lineJoin="round";c.strokeText(t,l,ty);c.fillStyle=t2;c.fillText(t,l,ty);c.restore()}};
 function drawTotalChart(){
  const cv=$("totalChart");
  if(!cv)return;
@@ -948,7 +966,7 @@ function drawTotalChart(){
  const pts=rows.length;
  chartInst=new Chart(ctx,{
   type:"line",
-  plugins:[SUBGRID],
+  plugins:[SUBGRID,MAXMARK],
   data:{
    labels:rows.map(d=>d.x),
    datasets:[{
@@ -969,7 +987,7 @@ function drawTotalChart(){
    responsive:true,
    maintainAspectRatio:false,
    animation:false,
-   layout:{padding:{right:6,top:6}},
+   layout:{padding:{right:6,top:36}},
    interaction:{mode:"index",intersect:false},
    events:CH_EV,
    plugins:{
@@ -980,12 +998,16 @@ function drawTotalChart(){
      titleColor:"#aeb6bf",
      bodyColor:"#fff",
      bodyFont:{size:14,weight:"700"},
+     footerColor:"#ffd166",
+     footerFont:{size:11,weight:"700"},
+     footerMarginTop:4,
      padding:10,
      cornerRadius:10,
      displayColors:false,
      callbacks:{
       title:items=>items[0]?items[0].label:"",
-      label:c=>swV(c.parsed.y)
+      label:c=>swV(c.parsed.y),
+      footer:its=>{const c=its[0];if(!c)return "";const d=c.dataset.data;let k=-1;d.forEach((v,i)=>{if(v!=null&&(k<0||v>d[k]))k=i});return c.dataIndex===k&&d.length>1?"최고점":""}
      }
     }
    },
@@ -1035,7 +1057,7 @@ function drawCompChart(){
  ];
  compInst=new Chart(cv.getContext("2d"),{
   type:"line",
-  plugins:[SUBGRID],
+  plugins:[SUBGRID,TIPTOP((ch,q)=>({title:ch.data.labels[q],right:"",items:ch.data.datasets.map((d,j)=>({l:d.label,c:d.borderColor,v:d.data[q],j})).filter(o=>o.l!=="기준선"&&ch.isDatasetVisible(o.j)&&o.v!=null&&!isNaN(o.v)).map(o=>({l:o.l,c:o.c,a:o.v.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%"}))}))],
   data:{
    labels:rows.map(d=>d.x),
    datasets:series.filter(s=>s.key==="f"||rows.some(d=>d[s.key]!==null&&d[s.key]!==undefined)).map(s=>({
@@ -1077,23 +1099,7 @@ function drawCompChart(){
       font:{size:11,weight:"600"}
      }
     },
-    tooltip:{
-     enabled:true,
-     backgroundColor:dark?"rgba(44,44,46,0.95)":"rgba(25,31,40,0.92)",
-     titleColor:"#aeb6bf",
-     bodyColor:"#fff",
-     bodyFont:{size:12,weight:"600"},
-     padding:10,
-     cornerRadius:10,
-     filter:c=>c.dataset.label!=="기준선",
-     usePointStyle:true,
-     boxWidth:8,
-     boxHeight:8,
-     callbacks:{
-      title:items=>items[0]?items[0].label:"",
-      label:c=>{const v=c.parsed.y;return " "+c.dataset.label+": "+(v==null||isNaN(v)?"-":v.toLocaleString("ko-KR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%")}
-     }
-    }
+    tooltip:{backgroundColor:"rgba(0,0,0,0)",titleColor:"rgba(0,0,0,0)",bodyColor:"rgba(0,0,0,0)",footerColor:"rgba(0,0,0,0)",borderWidth:0,padding:0,displayColors:false,caretSize:0,callbacks:{title:()=>"",label:()=>"",footer:()=>""}}
    },
    scales:{
     x:{
@@ -2023,7 +2029,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  const C={t2:cv_("--t2")||"#4e5968",t3:cv_("--t3")||"#8b95a1",card:cv_("--card")||"#fff",seg:cv_("--seg")||"#e5e8eb",up:"#f04452"};
  const stp=Math.max(1,Math.round(last/240)),idx=[];for(let i=0;i<=last;i+=stp)idx.push(i);if(idx[idx.length-1]!==last)idx.push(last);
  const qOf=i=>i>=last?idx.length-1:Math.min(i/stp,idx.length-1),near=i=>Math.round(qOf(i)),mOf=q=>q>=idx.length-1?last:Math.round(q*stp);
- const ym=i=>calYM(k.fy,Math.max(i,1)),lab=idx.map(i=>{const [y,m]=ym(i);return `${y}년 ${m}월 · ${manAge(y,m)}세`});
+ const ym=i=>calYM(k.fy,Math.max(i,1)),lab=idx.map(i=>{const [y,m]=ym(i);return `${y}년 ${String(m).padStart(2,"0")}월 · ${manAge(y,m)}세`});
  const col=ser[last]<ser[0]-1?"#3182f6":"#f04452",sep=dark?"rgba(201,205,211,.55)":"#e6e9ec";
  let vi=-1;{const sv=ly[3][2];for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}}if(!(vi>0&&vi<n))vi=-1;
  const gm=x.r&&x.r.gm>0&&x.r.gm<n&&x.r.gm<=last?x.r.gm:-1,gtx=x.r&&x.r.gs>0?"증여 · 1년 내 매도":"증여";
@@ -2051,13 +2057,13 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    {const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(ae.length){const q=ae[0].index,i=idx[q],dT=ch.data.datasets[ch.data.datasets.length-1].data[q];
     const items=[];ly.forEach(([l,cc],j)=>{const v=ch.data.datasets[j].data[q];if(v>=5e5)items.unshift({l,v,c:cc})}); // 위층부터
     const evs=[];if(ev[q])evs.push(ev[q]);if(sk&&i>sk.a&&i<=Math.max(sk.b,sk.a+1))evs.push(sk.n+" 구간");
-    const bx=a.left+2,bw=a.right-a.left-4,pad=9,lh=16,gap=11,maxW=bw-pad*2;c.font=font(12,700);
-    const rows=[[]];let cur=0;items.forEach(o=>{o.t=o.l+" ";o.a=fWon(o.v);c.font=font(12,600);const w=8+c.measureText(o.t).width+(c.font=font(12,700),c.measureText(o.a).width);o.w=w;if(cur&&cur+gap+w>maxW){rows.push([]);cur=0}if(cur)cur+=gap;o.x=cur;cur+=w;rows[rows.length-1].push(o)});
+    const bx=a.left+2,bw=a.right-a.left-4,pad=9,lh=14,gap=7,maxW=bw-pad*2;c.font=font(10,700);
+    const rows=[[]];let cur=0;items.forEach(o=>{o.t=o.l+" ";o.a=fWon(o.v).replace(/원$/,"");c.font=font(10,600);const w=8+c.measureText(o.t).width+(c.font=font(10,700),c.measureText(o.a).width);o.w=w;if(cur&&cur+gap+w>maxW){rows.push([]);cur=0}if(cur)cur+=gap;o.x=cur;cur+=w;rows[rows.length-1].push(o)});
     const lines=1+rows.length+(evs.length?1:0),bh=pad*2+lh*lines-4,by=a.top+2;
     c.globalAlpha=1;c.fillStyle=dark?"rgba(44,44,46,0.96)":"rgba(25,31,40,0.93)";c.beginPath();c.roundRect?c.roundRect(bx,by,bw,bh,10):c.rect(bx,by,bw,bh);c.fill();
-    let y=by+pad+11;c.textAlign="left";c.font=font(12,700);c.fillStyle="#aeb6bf";c.fillText(`${lab[q]} · ${half(i)}`,bx+pad,y);{const sm=fWon(dT);c.font=font(12,700);c.fillStyle="#fff";c.textAlign="right";c.fillText(sm,bx+bw-pad,y);const sw=c.measureText(sm).width;c.font=font(12,600);c.fillStyle="#aeb6bf";c.fillText("합계",bx+bw-pad-sw-5,y);c.textAlign="left"}y+=lh;
-    rows.forEach(r=>{r.forEach(o=>{const x0=bx+pad+o.x;c.fillStyle=o.c;c.beginPath();c.arc(x0+3,y-4,3,0,Math.PI*2);c.fill();c.font=font(12,600);c.fillStyle="#d7dce1";c.fillText(o.t,x0+8,y);const tw=c.measureText(o.t).width;c.font=font(12,700);c.fillStyle="#fff";c.fillText(o.a,x0+8+tw,y)});y+=lh});
-    if(evs.length){c.font=font(12,700);c.fillStyle="#ffd166";c.fillText(evs.join(" · "),bx+pad,y)}}}
+    let y=by+pad+11;c.textAlign="left";c.font=font(10,700);c.fillStyle="#aeb6bf";c.fillText(`${lab[q]} · ${half(i)}`,bx+pad,y);{const sm=fWon(dT).replace(/원$/,"");c.font=font(10,700);c.fillStyle="#fff";c.textAlign="right";c.fillText(sm,bx+bw-pad,y);const sw=c.measureText(sm).width;c.font=font(10,600);c.fillStyle="#aeb6bf";c.fillText("합계",bx+bw-pad-sw-5,y);c.textAlign="left"}y+=lh;
+    rows.forEach(r=>{r.forEach(o=>{const x0=bx+pad+o.x;c.fillStyle=o.c;c.beginPath();c.arc(x0+3,y-4,3,0,Math.PI*2);c.fill();c.font=font(10,600);c.fillStyle="#d7dce1";c.fillText(o.t,x0+8,y);const tw=c.measureText(o.t).width;c.font=font(10,700);c.fillStyle="#fff";c.fillText(o.a,x0+8+tw,y)});y+=lh});
+    if(evs.length){c.font=font(10,700);c.fillStyle="#ffd166";c.fillText(evs.join(" · "),bx+pad,y)}}}
 
    const val=(xx,yy,t,al)=>{c.font=font(10.5,700);c.fillStyle=C.t2;c.textAlign=al;halo(c,t,xx,Math.min(yy+16,a.bottom-4))};
    // 끝 점 + 잔액
@@ -2095,7 +2101,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
   scales:{x:{grid:{display:false},border:{display:false},
     afterBuildTicks(s){const w=s.width||300,pick=[];tickM.forEach((m,j)=>{const q=qOf(m),p=q/(idx.length-1)*w;if(j===tickM.length-1){while(pick.length&&p-pick[pick.length-1].p<46)pick.pop();pick.push({q,p})}else if(!pick.length||p-pick[pick.length-1].p>=46)pick.push({q,p})});s.ticks=pick.map(o=>({value:o.q}))},
     ticks:{color:C.t3,font:{size:10.5,lineHeight:1.15},padding:0,maxRotation:0,autoSkip:false,align:"inner",callback:v=>{const i=mOf(v),[y,m]=ym(i);return [`${y}년`,`${manAge(y,m)}세`]}}},
-   y:{stacked:true,position:"right",beginAtZero:true,suggestedMax:mxV*1.12,grid:{color:dark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)"},border:{display:false},
+   y:{stacked:true,position:"right",beginAtZero:true,suggestedMax:mxV*1.5,grid:{color:dark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)"},border:{display:false},
     ticks:{color:C.t3,font:{size:10},maxTicksLimit:8,callback:v=>v===0?"0":`${+(v/1e8).toFixed(1)}억`}}}}})}
 const fireSimUpd=()=>{if(!$("srT"))return;const x=slSim();if($("hyV"))$("hyV").textContent=ymT(fireCore().nv);if($("slB"))$("slB").innerHTML=slBtns();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;if($("srC")){$("srC").innerHTML=srCmp(x);$("srC").className=srCls(x)}$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;stLastX=x;stjDraw();if($("fsL"))$("fsL").textContent=slSum(x);stUpd();fsUpd();fwUpd();axUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 기준 나이 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
