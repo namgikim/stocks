@@ -188,9 +188,6 @@ header h1{font-size:20px;margin:0;font-weight:700}header h1{display:flex;align-i
 .logo svg{width:46px;height:46px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #intro h2{margin:26px 0 6px;font-size:26px;font-weight:800;color:var(--t1);animation:fu .6s .35s both}
 #intro p{margin:0;font-size:15px;color:var(--t3);animation:fu .6s .5s both}
-#dots b{font-weight:400;animation:bl 1.2s infinite both}
-#dots b:nth-child(2){animation-delay:.2s}
-#dots b:nth-child(3){animation-delay:.4s}
 .xf{display:flex;align-items:center;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
 .xb{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;flex:none;object-fit:cover}
 .xs{background:linear-gradient(135deg,#3ddc97,#12b76a)}
@@ -211,7 +208,12 @@ header h1{font-size:20px;margin:0;font-weight:700}header h1{display:flex;align-i
 #moreMenu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--t1);text-align:left;background:none}
 #moreMenu button:active{background:var(--seg)}
 #moreMenu svg{width:18px;height:18px;stroke:var(--t2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-@keyframes bl{0%,80%,100%{opacity:.15}40%{opacity:1}}
+.ilg{width:96px;height:96px;border-radius:26px;display:block;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+#introRt{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 56px);display:flex;flex-direction:column;align-items:center;animation:fu .4s both}
+#introRt[hidden]{display:none}
+#introRt p{font-size:14px;line-height:1.5;text-align:center;color:var(--t3);animation:none}
+#introBtn{margin-top:16px;padding:13px 34px;border-radius:14px;background:var(--blue);color:#fff;font-size:15px;font-weight:700}
+#introBtn:disabled{opacity:.55}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes fu{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -647,9 +649,9 @@ html,body{height:100%;overflow:hidden}
 <div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button></div>
 <div id="rfOv" hidden><div class="rfc"><div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div><p>시트에서 가져오는 중</p></div></div>
 <div id="intro">
-  <div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div>
+  <img class="ilg xlg" alt="">
   <h2>우리집주식</h2>
-  <p><span id="introMsg">최신 시세를 조회하고 있어요</span><span id="dots"><b>.</b><b>.</b><b>.</b></span></p>
+  <div id="introRt" hidden><p>데이터를 불러오지 못했어요<br>네트워크를 확인하고 다시 시도해 주세요</p><button type="button" id="introBtn">다시 시도</button></div>
 </div>
 
 <div id="app">
@@ -1514,7 +1516,7 @@ async function load(manual){
   $("upd").textContent=src;
   if(chartRows.length)render();
   if(manual)toast("불러오지 못했어요 · "+why);
- }finally{clearTimeout(tm);if(ok)$("introMsg").parentNode.style.visibility="hidden";else{$("introMsg").textContent="저장된 데이터로 시작해요";$("dots").style.display="none"}loaded=true;tryClose();if(lview==="chart"||lview==="pnl")render()}
+ }finally{clearTimeout(tm);if(ok)introOk=true;else if(!introOk)introFail();loaded=true;tryClose();if(lview==="chart"||lview==="pnl")render()}
 }
 
 const TABS=["list","chart","pnl","fire"];
@@ -2493,11 +2495,13 @@ document.addEventListener("click",e=>{
  if((e.target.closest&&e.target.closest("#shClose"))||e.target.id==="shModal"){closeSh()}
 });
 
-let introMin=false,loaded=false;
+let introMin=false,loaded=false,introOk=false;
 function closeIntro(){const e=$("intro");e.classList.add("out");setTimeout(()=>{e.style.display="none"},320)}
-function tryClose(){if(introMin&&loaded)closeIntro()}
-setTimeout(()=>{introMin=true;tryClose()},2200);
-setTimeout(closeIntro,6000);
+// 시트를 한 번이라도 불러와야 인트로를 넘겨요. 실패하면 인트로에서 다시 시도하게 해요 (저장된 데이터로 시작하는 로직은 그대로 두고 화면에서만 막아요)
+function tryClose(){if(introMin&&loaded&&introOk)closeIntro()}
+function introFail(){$("introRt").hidden=false;const b=$("introBtn");b.disabled=false;b.textContent="다시 시도"}
+$("introBtn").onclick=async()=>{const b=$("introBtn");b.disabled=true;b.textContent="불러오는 중...";await load(false)};
+setTimeout(()=>{introMin=true;tryClose()},1600);
 
 // 확대/축소 차단 (iOS 사파리는 user-scalable=no를 무시함)
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
