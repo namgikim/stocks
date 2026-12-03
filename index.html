@@ -664,6 +664,9 @@ html,body{height:100%;overflow:hidden}
 #fsm .ftw+.slh{padding-top:0;margin-top:-6px}
 @media(min-width:1024px){#fsm>.fbd[hidden]{display:block}#fsm>.fsb{cursor:default;pointer-events:none}#fsm>.fsb>svg{display:none}}
 @media(min-width:1024px) and (min-height:760px){#firep .fpcR>#fsm{position:sticky;top:0}}
+.srlr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}#firep .fsub .srlr .wrl{margin:0;line-height:1}.a2nm.srnm{margin-top:0;padding:2px}.a2nm.srnm{flex:none}.a2nm.srnm button{padding:2px 7px;font-size:10px;white-space:nowrap}
+#fsm #ssB{margin-bottom:8px}#fsm .cbox.stj{margin-top:0}
+#fsm>.fbd>.ftw{flex-wrap:wrap;row-gap:10px}#fsm>.fbd>.ftw>.ftl{flex:1 1 120px}
 </style>
 </head>
 <body>
@@ -1757,7 +1760,7 @@ document.addEventListener("click",e=>{if(Date.now()-axDrag<450){axDrag=0;return}
 document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest(".axbh,.axtb");axAct=t?{id:e.pointerId,x:e.clientX,y:e.clientY,mv:0}:null;if(t&&e.pointerType==="touch"){axDrag=Date.now();axTipFn({target:t,clientX:e.clientX,clientY:e.clientY})}});
 document.addEventListener("pointermove",e=>{if(!axAct||e.pointerId!==axAct.id)return;if(!axAct.mv&&Math.abs(e.clientX-axAct.x)<6)return;axAct.mv=1;axDrag=Date.now();const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest(".axbh,.axtb"))axTipFn({target:el,clientX:e.clientX,clientY:e.clientY})});
 for(const ev of ["pointerup","pointercancel"])document.addEventListener(ev,()=>{axAct=null});
-document.addEventListener("click",e=>{const yr=e.target.closest&&e.target.closest("#a2d tr.yr");if(yr){const y=+yr.dataset.ny,d=yr.nextElementSibling;if(nsOpen.has(y))nsOpen.delete(y);else nsOpen.add(y);yr.classList.toggle("op");if(d)d.hidden=!d.hidden;return}const nb=e.target.closest&&e.target.closest("[data-a2n]");if(nb){if(nb.classList.contains("on"))return;LS.set("a2n",nb.dataset.a2n);const sl=document.querySelector("#a2d .a2ds"),sx=sl?sl.scrollLeft:0,sy=sl?sl.scrollTop:0;$("a2d").remove();document.body.insertAdjacentHTML("beforeend",nsDetail());nsDW();const n2=document.querySelector("#a2d .a2ds");if(n2){n2.scrollLeft=sx;n2.scrollTop=sy}return}const d=$("a2d");if(!d)return;if(e.target.closest("#a2dx")||e.target===d){d.remove();document.body.style.overflow=""}});
+document.addEventListener("click",e=>{const yr=e.target.closest&&e.target.closest("#a2d tr.yr");if(yr){const y=+yr.dataset.ny,d=yr.nextElementSibling;if(nsOpen.has(y))nsOpen.delete(y);else nsOpen.add(y);yr.classList.toggle("op");if(d)d.hidden=!d.hidden;return}const nb=e.target.closest&&e.target.closest("[data-a2n]");if(nb){if(nb.classList.contains("on"))return;LS.set("a2n",nb.dataset.a2n);setTimeout(()=>{if(typeof fireSimUpd==="function")fireSimUpd()},0);const sl=document.querySelector("#a2d .a2ds"),sx=sl?sl.scrollLeft:0,sy=sl?sl.scrollTop:0;$("a2d").remove();document.body.insertAdjacentHTML("beforeend",nsDetail());nsDW();const n2=document.querySelector("#a2d .a2ds");if(n2){n2.scrollLeft=sx;n2.scrollTop=sy}return}const d=$("a2d");if(!d)return;if(e.target.closest("#a2dx")||e.target===d){d.remove();document.body.style.overflow=""}});
 document.addEventListener("keydown",e=>{const d=$("a2d");if(d&&e.key==="Escape"){d.remove();document.body.style.overflow=""}});
 const fwUpd=()=>{const e=$("fwt");if(e)e.innerHTML=fwIn()};
 const FIRE_BIRTH=1992,FIRE_BM=9,FIRE_AGE=80; // Naem 1992.9.4생: 만 나이는 9월에 한 살 늘어요 (월 단위 계산)
@@ -1923,6 +1926,8 @@ function nsSim(o={}){
  // 끝 잔액(세후): 남은 자산을 모두 정리했다고 보고 세금(직투 양도세, ISA 9.9%, 연금 이익 3.3%)을 뺀 금액
  const fin=ex?0:ser[n-1];
  return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,im,imN,isaSum,ser,L5,yb,ev,LG}}
+const nmOn=()=>LS.get("a2n","0")==="1",nmF=i=>nmOn()?Math.pow(1+FIRE_INFL,i/12):1; // 자산 수명 금액 기준: 현재 가치(파이어 시작 때 돈의 가치) / 명목 — 연도별 상세와 같은 설정
+const nmTg=()=>{const o=nmOn();return `<div class="a2nm srnm" role="group" aria-label="금액 기준"><button type="button" data-srn="0" class="${o?"":"on"}">현재 가치</button><button type="button" data-srn="1" class="${o?"on":""}">명목</button></div>`};
 // 자산 수명 화면용: 엔진 결과를 그래프·표 형태로. b = 기준 나이 세후 잔액(현재 가치)
 function fireSim(o={}){
  const r=nsSim(o),k=r.k,n=k.sp.n,sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=sm.y*12;
@@ -1933,8 +1938,8 @@ function fireSim(o={}){
  const tot=k.c0+k.voo+k.qqq+k.pen||1,row=(c,l,v)=>`<div class="srk"><span><i style="background:${c}"></i>${l}</span><b>${fWon(v)}</b><em>${Math.round(v/tot*100)}%</em></div>`;
  const h=`<div class="wrl">초기 배분</div>${k.c0>0?row("#12b76a","현금",k.c0):""}${row("#ff8ab4","VOO",k.voo)}${k.qqq>0?row("#f04452","QQQ",k.qqq):""}${row("#f04452","연금",k.pen)}`;
  const sk={a:s0,b:Math.min(s0+sn,n),n:sm.n,on:(o.sx==null?sxGet():o.sx)>0};
- if(!r.ex){const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),b=r.fin;
-  return {ok:true,l:"세후 잔액 (현재 가치)",t:fWon(b),p:`명목 ${fWon(b*Math.pow(1+FIRE_INFL,yrs))}<br>물가 ${inflTxt()}`,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
+ if(!r.ex){const b=r.fin,fE=Math.pow(1+FIRE_INFL,n/12),nmo=nmOn(); // 명목 = 파이어 시작부터 물가를 다시 곱한 그해 실제 금액
+  return {ok:true,l:"세후 잔액",t:fWon(nmo?b*fE:b),p:`${nmo?"현재 가치 "+fWon(b):"명목 "+fWon(b*fE)}<br>물가 ${inflTxt()}`,fE,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
  const left=n-r.ex;
  return {ok:false,l:"자산 소진 시점",t:`${left>=12?Math.floor(left/12)+"년":""}${left%12?(left>=12?" ":"")+left%12+"개월":""} 전`,h,ser,ly,k,b:-1,sk,r}}
 // 실질 수익률 = 앱 계산(월 복리)과 같은 방식으로 환산한 연 수익률에서 물가를 뺀 값
@@ -2032,7 +2037,7 @@ const stGraph=x=>{const sgU=++sgC;
 // 자산 수명 차트(Chart.js): 계좌별 세후 잔액 누적. 구간 배경·스트레스 띠·화살표·잔액 글자는 플러그인으로 캔버스에 직접 그림 (비교 팝업은 SVG stGraph 사용)
 let stjInst=null,stLastX=null;
 function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy()}catch(e){}stjInst=null}if(!cv||!x||typeof Chart==="undefined")return;
- const {ser,ly,k}=x,n=k.sp.n,last=ser.length-1,dark=matchMedia("(prefers-color-scheme: dark)").matches,cs=getComputedStyle(document.documentElement),cv_=v=>cs.getPropertyValue(v).trim();
+ const k=x.k,ser=x.ser.map((v,i)=>v*nmF(i)),ly=x.ly.map(([l,c,a])=>[l,c,a.map((v,i)=>v*nmF(i))]),n=k.sp.n,last=ser.length-1,dark=matchMedia("(prefers-color-scheme: dark)").matches,cs=getComputedStyle(document.documentElement),cv_=v=>cs.getPropertyValue(v).trim();
  const C={t2:cv_("--t2")||"#4e5968",t3:cv_("--t3")||"#8b95a1",card:cv_("--card")||"#fff",seg:cv_("--seg")||"#e5e8eb",up:"#f04452"};
  const stp=Math.max(1,Math.round(last/240)),idx=[];for(let i=0;i<=last;i+=stp)idx.push(i);if(idx[idx.length-1]!==last)idx.push(last);
  const qOf=i=>i>=last?idx.length-1:Math.min(i/stp,idx.length-1),near=i=>Math.round(qOf(i)),mOf=q=>q>=idx.length-1?last:Math.round(q*stp);
@@ -2075,7 +2080,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    const val=(xx,yy,t,al)=>{c.font=font(10.5,700);c.fillStyle=C.t2;c.textAlign=al;halo(c,t,xx,Math.min(yy+16,a.bottom-4))};
    // 끝 점 + 잔액
    {const xx=px(last),yy=py(ser[last]);c.beginPath();c.arc(xx,yy,6.5,0,Math.PI*2);c.fillStyle=col;c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.beginPath();c.arc(xx,yy,3.8,0,Math.PI*2);c.fill();
-    val(a.right,yy,x.ok&&x.b>=0?fWon(x.b):ser[last]>0?fWon(ser[last]):"0원","right")}
+    val(a.right,yy,x.ok&&x.b>=0?fWon(x.b*nmF(last)):ser[last]>0?fWon(ser[last]):"0원","right")}
    // 화살표: VOO 소진(VOO 층 위 경계) · 증여(합계선). 가까우면 문구를 한 줄로 합침
    const fst=v=>{for(let i=1;i<v.length&&i<n;i++)if(v[i-1]>=1&&v[i]<1)return i;return -1},lyS=(j,i)=>ly.slice(0,j+1).reduce((t,l)=>t+Math.max(l[2][i],0),0);
    const pi=fst(ly[0][2]),im=x.r&&x.r.im>0&&x.r.im<n?x.r.im:-1,ord=[];
@@ -2115,7 +2120,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
 const fireSimUpd=()=>{if(!$("srT"))return;const x=slSim();if($("hyV"))$("hyV").textContent=ymT(fireCore().nv);if($("slB"))$("slB").innerHTML=slBtns();$("srL").textContent=x.l;$("srP").innerHTML=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;if($("srC")){$("srC").innerHTML=srCmp(x);$("srC").className=srCls(x)}$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;stLastX=x;stjDraw();if($("fsL"))$("fsL").textContent=slSum(x);stUpd();fsUpd();fwUpd();axUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 기준 나이 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 기준 나이 목표 잔액 = 시작 자산 × f
-const mtMT=()=>fWon(FIRE_BASE*MX_T[mtGet()].f),mtST=()=>{if(!mtGet())return "남기지 않아도 돼요";const n=new Date(),y=FIRE_END+1-(n.getFullYear()+n.getMonth()/12);return `명목 ${fWon(FIRE_BASE*MX_T[mtGet()].f*Math.pow(1+FIRE_INFL,y))}`};
+const mtMT=()=>fWon(FIRE_BASE*MX_T[mtGet()].f),mtST=()=>{if(!mtGet())return "남기지 않아도 돼요";const y=fireSpan(fyGet()).n/12;return `명목 ${fWon(FIRE_BASE*MX_T[mtGet()].f*Math.pow(1+FIRE_INFL,y))}`}; // 자산 수명·연도별 상세와 같은 기준: 파이어 시작부터 기준 나이까지 물가
 const mtGet=()=>{const v=parseInt(LS.get("mt","1"),10);return v>=0&&v<MX_T.length?v:0};
 let mxRes=null,mxSigV="",mxTi=0,mxNi=3;
 const mxEnsure=()=>{if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet()}};
@@ -2187,15 +2192,15 @@ const mxStale=()=>{wrDUpd();const sl=mxSig()!==mxSigV,h=$("mxHd");if(h)h.classLi
 // 자산 수명 카드 위 스트레스 비교 버튼: 보기만 바꿔요 (설정은 그대로, 배분도 현재 설정 기준 하나)
 let slV=4; // 자산 수명의 스트레스 모드: 저장하지 않고 열 때마다 약세 10년 (0=스트레스 없음)
 const slSim=()=>fireSim({sx:slV}); // slV: null=현재 모드, 0=선택 해제(스트레스 없음 기준), 1~4=해당 시나리오
-const slBtns=()=>[["급락",1],["횡보",3],["약세5년",2],["약세10년",4]].map(([l,i])=>{const x=fireSim({sx:i}),v=x.ok?fWon(x.b).replace("원",""):"소진",on=i===slV;return `<button type="button" class="slo${on?" on":""}${x.ok?"":" dn"}" data-sl="${i}" aria-pressed="${on}"><span>${l}</span><b>${v}</b></button>`}).join("");
+const slBtns=()=>[["급락",1],["횡보",3],["약세5년",2],["약세10년",4]].map(([l,i])=>{const x=fireSim({sx:i}),v=x.ok?fWon(x.b*(nmOn()?x.fE:1)).replace("원",""):"소진",on=i===slV;return `<button type="button" class="slo${on?" on":""}${x.ok?"":" dn"}" data-sl="${i}" aria-pressed="${on}"><span>${l}</span><b>${v}</b></button>`}).join("");
 const ssBtns=()=>[0,1,2].map(m=>`<button type="button" class="sso${m===ssGet()?" on":""}" data-ss="${m}" aria-pressed="${m===ssGet()}">${ssT(m,snGet())}</button>`).join("");
 const fireSm=()=>{
  const x=slSim();
- const so=LS.get("fl","1")==="1"||matchMedia("(min-width:1024px)").matches;return `<div class="fsub" id="fsm"><button type="button" class="fst fsb" data-k="fl" aria-expanded="${so}"><b>자산 수명</b><span class="fss" id="fsL">${slSum(x)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fbd"${so?"":" hidden"}><div class="ftw"><div class="ftl"><div class="wrl" id="srL">${x.l}</div><div class="srt"><div class="ftv" id="srT"${x.ok?"":' style="color:var(--up)"'}>${x.t}</div><span class="${srCls(x)}" id="srC" title="목표 잔액 대비">${srCmp(x)}</span></div><div class="srp" id="srP"${x.ok?"":" hidden"}>${x.p||""}</div></div><div class="ftp"><div class="srh" id="srH">${x.h}</div></div></div><div class="slh">스트레스 모드</div><div class="slb" id="slB">${slBtns()}</div><div class="slh">충격 시점</div><div class="ssg" id="ssB">${ssBtns()}</div><div class="slh">계좌별 잔액 (세후)</div><div class="cbox stj"><canvas id="stjC" role="img" aria-label="계좌별 잔액 추이"></canvas></div>${(stLastX=x,"")}<div class="nsbb"><button type="button" class="a2db" id="nsdb">연도별 상세</button></div></div></div>`};
+ const so=LS.get("fl","1")==="1"||matchMedia("(min-width:1024px)").matches;return `<div class="fsub" id="fsm"><button type="button" class="fst fsb" data-k="fl" aria-expanded="${so}"><b>자산 수명</b><span class="fss" id="fsL">${slSum(x)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fbd"${so?"":" hidden"}><div class="ftw"><div class="ftl"><div class="srlr"><div class="wrl" id="srL">${x.l}</div>${nmTg()}</div><div class="srt"><div class="ftv" id="srT"${x.ok?"":' style="color:var(--up)"'}>${x.t}</div><span class="${srCls(x)}" id="srC" title="목표 잔액 대비">${srCmp(x)}</span></div><div class="srp" id="srP"${x.ok?"":" hidden"}>${x.p||""}</div></div><div class="ftp"><div class="srh" id="srH">${x.h}</div></div></div><div class="slh">스트레스 모드</div><div class="slb" id="slB">${slBtns()}</div><div class="slh">충격 시점</div><div class="ssg" id="ssB">${ssBtns()}</div><div class="slh">계좌별 잔액 (세후)</div><div class="cbox stj"><canvas id="stjC" role="img" aria-label="계좌별 잔액 추이"></canvas></div>${(stLastX=x,"")}<div class="nsbb"><button type="button" class="a2db" id="nsdb">연도별 상세</button></div></div></div>`};
 // 자산 잔액이 목표 잔액보다 큰지/작은지 꺾쇠로 표기 (정확히 같을 때만 표기 없음)
-const srCmp=x=>{if(!x.ok)return "";const tg=axTgt();if(!(tg>0))return "";const d=x.b-tg;if(Math.abs(d)<5000)return "";const up=d>0;return `<svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="${up?"2.5,8 6,4.5 9.5,8":"2.5,4 6,7.5 9.5,4"}"/></svg>${fWon(Math.abs(d))}`};
+const srCmp=x=>{if(!x.ok)return "";const tg=axTgt();if(!(tg>0))return "";const d=x.b-tg;if(Math.abs(d)<5000)return "";const up=d>0;return `<svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="${up?"2.5,8 6,4.5 9.5,8":"2.5,4 6,7.5 9.5,4"}"/></svg>${fWon(Math.abs(d)*(nmOn()&&x.fE?x.fE:1))}`};
 const srCls=x=>{const h=srCmp(x);return h?(x.b>axTgt()?"src up":"src dn"):"src"};
-const slSum=x=>x.ok?`현재가치 ${x.t}`:`${x.t} 소진`;
+const slSum=x=>x.ok?`${nmOn()?"명목":"현재가치"} ${x.t}`:`${x.t} 소진`;
 const fpOpen=()=>LS.get("fp","1")==="1";
 const fpSum=()=>{const [y,m]=fyGet().split("-");return `개시일 ${y.slice(2)}/${m} · 인출률 ${(wrGet()/10).toFixed(2)}% · 월${Math.round(wrCalc(wrGet()).m/1e4)}만`};
 const fireHTML=()=>{const D=fpData(),W=n=>n.toLocaleString("en-US")+"원",L=a=>a.map(x=>`<div class="fpi"><span>${x[0]}</span><span>${W(x[1])}</span></div>`).join("");return `<div class="fptop"><section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">${W(FIRE_BASE)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
@@ -2252,6 +2257,7 @@ $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.
   {const c=wrCalc(wrGet());$("wrV").textContent=c.t;$("wrM").textContent=c.m.toLocaleString("ko-KR")+"원";$("wrY").innerHTML=wrSub(c)}
   fireSimUpd();wrDUpd();toast(`인출률 ${mxPct(h)} 적용했어요`);return}
  const mo=e.target.closest("#mtDn,#mtUp");if(mo){const n=MX_T.length;LS.set("mt",String(Math.max(0,Math.min(n-1,mtGet()+(mo.id==="mtUp"?1:-1)))));$("mtV").textContent=MX_T[mtGet()].n;$("mtM").textContent=mtMT();$("mtS").textContent=mtST();mxStale();return}
+ const srn=e.target.closest("[data-srn]");if(srn){if(srn.classList.contains("on"))return;LS.set("a2n",srn.dataset.srn);document.querySelectorAll("[data-srn]").forEach(b=>b.classList.toggle("on",b===srn));fireSimUpd();return}
  const ssb=e.target.closest("[data-ss]");if(ssb){ssV=+ssb.dataset.ss;$("ssB").innerHTML=ssBtns();fireSimUpd();return}
  const slb=e.target.closest("[data-sl]");if(slb){const v=+slb.dataset.sl;slV=slV===v?0:v;fireSimUpd();return}
  if(e.target.closest("#fpVt")){LS.set("fv",fvGet()?"0":"1");fireRender();return}
