@@ -1868,7 +1868,7 @@ function nsSim(o={}){
  const pth=sxPath(o.sx==null?sxGet():o.sx,o.ss==null?ssGet():o.ss,o.rb==null?rbGet():o.rb,nv,k.rv,k.rq);
  const mk=b=>({b,cma:0,isa:{v:0,p:0,s:-1},pen:{v:0,q:0,p:0},dv:{v:0,b:0},dq:{v:0,b:0},g:0,pt:0,pw:0,L:Infinity});
  const P=[mk(FIRE_BIRTH),mk(AX_SB)],[N,S]=P,nm=p=>p===N?"Naem":"Su";
- const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,im=-1,cm=0,cyr=y0;
+ const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,im=-1,imN=[],cm=0,cyr=y0;
  // o.log: 연도별 상세용 기록 (r: 현재 가치, m: 명목)
  const LG=o.log?{}:null,yl=y=>LG[y]||(LG[y]={r:{},m:{},ev:[]}),lgA=(key,v)=>{if(!LG||!(v>0))return;const Y=yl(cyr);Y.r[key]=(Y.r[key]||0)+v/df;Y.m[key]=(Y.m[key]||0)+v},evA=(y,t)=>{ev.push([y,t]);if(LG)yl(y).ev.push(t)};
  const addT=(key,v)=>{if(v>0){tx[key]+=v/df;lgA("x"+key,v)}};
@@ -1888,9 +1888,9 @@ function nsSim(o={}){
    if(!lo&&need>0&&cap>0){const g=Math.min(need/(1-0.165*T),cap);penTake(p,g,vf);need-=g*(1-0.165*T);addT("pen",g*0.165*T);p.pw+=g;lgA("ph",g)}}
   return need};
  const fromIsa=(need,t,y)=>{for(const p of P){if(need<=0)break;const w=p.isa;if(w.v<=0)continue;
-   if(w.p>0&&w.v>w.p){const a=Math.min(need,w.p);w.v-=a;w.p-=a;need-=a;(im<0&&(im=cm)),lgA("ia",a);if(need<=0)continue}
+   if(w.p>0&&w.v>w.p){const a=Math.min(need,w.p);w.v-=a;w.p-=a;need-=a;(im<0&&(im=cm)),(im===cm&&!imN.includes(nm(p))&&imN.push(nm(p))),lgA("ia",a);if(need<=0)continue}
    const gn=Math.max(w.v-w.p,0),tt=t-w.s>=36?Math.max(gn-2000000,0)*0.099*T:gn*0.154*T,net=w.v-tt,a=Math.min(need,net);addT("isa",tt);
-   put(p.dv,net-a);need-=a;w.v=0;w.p=0;(im<0&&(im=cm)),lgA("ia",a);lgA("io",net-a);evA(y,`${nm(p)} ISA 해지`)}
+   put(p.dv,net-a);need-=a;w.v=0;w.p=0;(im<0&&(im=cm)),(im===cm&&!imN.includes(nm(p))&&imN.push(nm(p))),lgA("ia",a);lgA("io",net-a);evA(y,`${nm(p)} ISA 해지`)}
   return need};
  const draw=(need,i,y,t)=>{
   need=fromCash(need);if(need<=0)return 0;
@@ -1922,7 +1922,7 @@ function nsSim(o={}){
   if(short>1){ex=i;break}}
  // 끝 잔액(세후): 남은 자산을 모두 정리했다고 보고 세금(직투 양도세, ISA 9.9%, 연금 이익 3.3%)을 뺀 금액
  const fin=ex?0:ser[n-1];
- return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,im,isaSum,ser,L5,yb,ev,LG}}
+ return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,im,imN,isaSum,ser,L5,yb,ev,LG}}
 // 자산 수명 화면용: 엔진 결과를 그래프·표 형태로. b = 기준 나이 세후 잔액(현재 가치)
 function fireSim(o={}){
  const r=nsSim(o),k=r.k,n=k.sp.n,sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=sm.y*12;
@@ -2041,7 +2041,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  let vi=-1;{const sv=ly[3][2];for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}}if(!(vi>0&&vi<n))vi=-1;
  const gm=x.r&&x.r.gm>0&&x.r.gm<n&&x.r.gm<=last?x.r.gm:-1,gtx=x.r&&x.r.gs>0?"증여 · 1년 내 매도":"증여";
  const ci=k.on&&k.ci>0&&k.ci<n&&k.ci!==k.nv?k.ci:-1,nv=k.nv>0&&k.nv<n?k.nv:-1,sk=x.sk&&x.sk.on&&x.sk.a<n?x.sk:null;
- const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 매도");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
+ const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 매도"+(x.r.imN&&x.r.imN.length?" ("+x.r.imN.join("·")+")":""));const pci=k.on&&k.ci+1>1&&k.ci+1<n?k.ci+1:-1;if(pci>0)evA(pci,"연금 QQQ→VOO 전환");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
  const half=i=>nv<0?(k.nv>=n?"전반기":"후반기"):i<=nv?"전반기":"후반기",ySum=i=>ser[Math.min(i,last)];
  const font=(s,w)=>`${w||600} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
  const halo=(c,t,xx,yy)=>{c.lineWidth=3;c.strokeStyle=C.card;c.lineJoin="round";c.strokeText(t,xx,yy);c.fillText(t,xx,yy)};
@@ -2092,6 +2092,8 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    ord.forEach(o=>{let l=o.l;ord.forEach(u=>{if(u!==o&&!same(u,o)&&u.ty<o.ty&&u.x>l-4&&u.x<l+o.w+4)l=u.x<l+o.w/2?u.x+6:u.x-6-o.w});o.l2=cl(l,o.w)});
    ord.forEach(o=>{const g=ord.filter(u=>same(u,o));if(g.length>1){const b=g.reduce((p,q)=>q.ty>p.ty?q:p);o.l2=b.l2+b.w/2-o.w/2}});
    c.textAlign="left";ord.forEach(o=>{if(ord.some(u=>u!==o&&same(u,o)&&u.ty>o.ty))dot(o.x,o.y,o.s);else arrow(o,o.ty);const l=o.l2;c.fillStyle=o.red?C.up:C.t2;halo(c,o.t,l,o.ty)});
+   // 연금 QQQ(국내)→VOO(국내) 전환: 화살표 없이 점만 (연금 층 위)
+   if(pci>0)dot(px(pci),py(lyS(0,pci)),"#f59f00");
    // 스트레스 이름
    if(sk){const l=px(sk.a);c.font=font(10,700);c.fillStyle="#f5a524";const nr=l>a.right-60;c.textAlign=nr?"right":"left";halo(c,sk.n,nr?l-4:l+5,a.bottom-8)}
    c.restore()}};
