@@ -2019,7 +2019,6 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  const ci=k.on&&k.ci>0&&k.ci<n&&k.ci!==k.nv?k.ci:-1,nv=k.nv>0&&k.nv<n?k.nv:-1,sk=x.sk&&x.sk.on&&x.sk.a<n?x.sk:null;
  const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 매도");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
  const half=i=>nv<0?(k.nv>=n?"전반기":"후반기"):i<=nv?"전반기":"후반기",ySum=i=>ser[Math.min(i,last)];
- const m65=((FIRE_BIRTH+65)*12+FIRE_BM-1)-(+k.fy.slice(0,4)*12+(+k.fy.slice(5))-1)+1;
  const font=(s,w)=>`${w||600} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
  const halo=(c,t,xx,yy)=>{c.lineWidth=3;c.strokeStyle=C.card;c.lineJoin="round";c.strokeText(t,xx,yy);c.fillText(t,xx,yy)};
  const deco={id:"stjDeco",
@@ -2060,8 +2059,9 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    // 스트레스 이름
    if(sk){const l=px(sk.a);c.font=font(10,700);c.fillStyle="#f5a524";const nr=l>a.right-60;c.textAlign=nr?"right":"left";halo(c,sk.n,nr?l-4:l+5,a.bottom-8)}
    c.restore()}};
- // x축: 시작 · 후반기 시작 · 65세 · 끝 (가까우면 생략), 두 줄(연도/나이)
- const tickM=[1,nv>0?nv+1:-1,m65>1&&m65<n?m65:-1,last].filter(v=>v>0);
+ // x축: 시작 · 후반기 시작 · 연금 소진 · 끝 (가까우면 생략), 두 줄(연도/나이)
+ const pdm=(()=>{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1)return i;return -1})(); // 연금 소진 시점(화살표와 같은 달)
+ const tickM=[1,nv>0?nv+1:-1,pdm,last].filter(v=>v>0);
  const ds=ly.map(([l,c,a],j)=>({label:l,data:idx.map(i=>Math.max(a[i],0)),backgroundColor:c+"bf",borderColor:sep,borderWidth:.7,pointRadius:0,pointHoverRadius:0,fill:j===0?"origin":"-1",stack:"a",order:2}));
  ds.push({label:"합계",data:idx.map(i=>ser[i]),borderColor:col,borderWidth:1.7,fill:false,stack:"t",order:1,pointRadius:0,pointHoverRadius:4,pointBackgroundColor:col,pointBorderColor:C.card,pointBorderWidth:1.5});
  const mxV=Math.max(...ser,1);
