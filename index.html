@@ -1823,7 +1823,7 @@ function fireCore(o={}){
  const fy=fyGet(),sp=fireSpan(fy),W=o.rate==null?wrCalc(wrGet()).m:Math.round(oy/12),cd=1/Math.pow(1+FIRE_INFL,1/12),rv=rReal(srGet()),rq=rReal(qrGet()),c0=o.rate==null?cyCalc().c:oy*cyGet();
  // 전반기: Naem 나이(연 나이)가 후반기 시작 나이가 되는 해 1월 전까지 (개월 수)
  const ha=haGet(),[fy0,fm0]=fy.split("-").map(Number);let nv=sp.n;for(let i=1;i<=sp.n;i++){const t=fy0*12+fm0-1+i-1;if(manAge(Math.floor(t/12),t%12+1)>=ha){nv=i-1;break}}
- const pen=2*NS_PEN,inv=Math.max(FIRE_BASE-c0-pen,0),qqq=Math.min(dqGet()*1e7,inv),voo=inv-qqq; // 직투 QQQ는 설정값, 나머지 직투 VOO
+ const pen=Math.min(2*pnGet()*1e7,Math.max(FIRE_BASE-c0,0)),inv=Math.max(FIRE_BASE-c0-pen,0),qqq=Math.min(dqGet()*1e7,inv),voo=inv-qqq; // 직투 QQQ는 설정값, 나머지 직투 VOO
  const qm=sp.n-nv,cm=cmGet(qm),on=cm>=0,ci=on?nv+cm:-1; // ci: 연금 QQQ → S&P500 전환하는 달(그 다음 달 초에 전환)
  return {fy,sp,W,cd,rv,rq,nv,c0,voo,qqq,pen,qm,cm,on,ci};
 }
@@ -1864,6 +1864,7 @@ const dqGet=()=>{const v=parseInt(LS.get("dq","12"),10);return v>=0&&v<=300?v:12
 const iaGet=()=>{const v=parseInt(LS.get("ia","2"),10);return v>=0&&v<=10?v:10}; // ISA 1인 최종 납입 총액 (1,000만원 단위, 최대 1억)
 const iyGet=()=>{const v=parseInt(LS.get("iy","0"),10);return v>=0&&v<=10?v:0}; // ISA 첫 납입: 파이어 후 N년
 const gfGet=()=>LS.get("gf","1")==="1"?1:0; // 증여
+const pnGet=()=>{const v=parseInt(LS.get("pn","5"),10);return v>=0&&v<=30?v:5}; // 초기 연금 확보: 1인 연금저축 금액 (1,000만원 단위)
 function nsSim(o={}){
  const k=fireCore(o),n=k.sp.n,nv=k.nv,[y0,m0]=k.fy.split("-").map(Number),T=o.notax?0:1,inf=Math.pow(1+FIRE_INFL,1/12);
  const isA=iaGet()*1e7,isY=iyGet(),gi=gfGet()&&nv<n?Math.max(nv+1-12,1):-1,isI=isA>0?1+isY*12:-1;
@@ -1877,7 +1878,7 @@ function nsSim(o={}){
  const addT=(key,v)=>{if(v>0){tx[key]+=v/df;lgA("x"+key,v)}};
  const put=(x,a)=>{x.v+=a;x.b+=a};
  const sell=(x,a)=>{if(a<=0||x.v<=0)return 0;a=Math.min(a,x.v);const g=a*(1-x.b/x.v);x.b-=x.b*a/x.v;x.v-=a;return g};
- N.cma=k.c0;for(const p of P){p.pen.q=NS_PEN;p.pen.p=NS_PEN}put(N.dq,k.qqq);put(N.dv,k.voo);
+ N.cma=k.c0;for(const p of P){p.pen.q=k.pen/2;p.pen.p=k.pen/2}put(N.dq,k.qqq);put(N.dv,k.voo);
  let mm=1;const age=(p,y)=>y-p.b-(p===N&&mm<FIRE_BM?1:0); // Naem은 만 나이(월 단위), Su는 연 나이
  const fromCash=need=>{for(const p of P){const a=Math.min(need,p.cma);p.cma-=a;need-=a;lgA("c",a)}return need};
  const fromD=(need,key)=>{for(const p of [S,N]){if(need<=0)break;const x=p[key],a=Math.min(need,x.v);if(a<=0)continue;p.g+=sell(x,a);need-=a;lgA(key,a);if(key==="dq"&&p===S&&gm>0&&gs<0&&cm<=gm+12){gs=cm;evA(cyr,"증여 1년 안에 Su가 매도 (이월과세 확인)")}}return need}; // 증여받은 Su 몫(취득가 높음) 먼저
@@ -1952,7 +1953,7 @@ const g2T=k=>{const q=fireSim().qs0;return `시작 자금 QQQ ${fWon(Math.max(q=
 const xmT=cm=>cm<0?"안 함":cm===0?"곧바로":ymT(cm);
 const xSub=k=>k.on?`${ymAt(k.fy,k.ci+1)}부터`:"전환 안 함";
 const stUpd=()=>{if($("vrV")){$("vrV").textContent=(srGet()/10).toFixed(1)+"%";$("qrV").textContent=(qrGet()/10).toFixed(1)+"%";$("rvS").innerHTML=rtSub(srGet());$("rqS").innerHTML=rtSub(qrGet())}
- if(!$("dqV"))return;const k=fireCore();$("dqV").textContent=k.qqq?fWon(k.qqq):"0원";$("dqS").innerHTML=dqSub(k);$("iaV").textContent=iaT();$("iyV").textContent=iyT();$("iaS").innerHTML=iaSub();$("haV").textContent=haGet()+"세";$("haS").innerHTML=haSub(k);$("xmV").textContent=xmT(k.cm);$("xS").innerHTML=xSub(k);$("gfS").innerHTML=gfSub(k)};
+ if(!$("dqV"))return;const k=fireCore();$("dqV").textContent=k.qqq?fWon(k.qqq):"0원";$("dqS").innerHTML=dqSub(k);if($("pnV")){$("pnV").textContent=pnT();$("pnS").innerHTML=pnSub(k)}$("iaV").textContent=iaT();$("iyV").textContent=iyT();$("iaS").innerHTML=iaSub();$("haV").textContent=haGet()+"세";$("haS").innerHTML=haSub(k);$("xmV").textContent=xmT(k.cm);$("xS").innerHTML=xSub(k);$("gfS").innerHTML=gfSub(k)};
 const step=(id,v,dn,up)=>`<div class="wrs"><button type="button" id="${id}Dn" aria-label="${dn}">−</button><b id="${id}V">${v}</b><button type="button" id="${id}Up" aria-label="${up}">+</button></div>`;
 const RATE_LB=`<span class="rtl">연 기대 수익률<small class="rtn">(환차익·배당 포함)</small></span>`;
 // 한 줄: 왼쪽(역할·종목·안내) + 오른쪽(설정들)
@@ -1963,6 +1964,7 @@ const fireRt=()=>`<div class="fsub" id="frt">${fHead("fr","종목별 기대 수�
  gRow("나스닥100","QQQ","rqS",rtSub(qrGet()),RATE_LB+step("qr",(qrGet()/10).toFixed(1)+"%","낮추기","높이기"))+
  `</div></div>`;
 const nw=t=>`<span style="white-space:nowrap">${t}</span>`,dqSub=k=>`${nw("VOO "+fWon(k.voo))}<br>${nw("연금 QQQ(국내) "+fWon(k.pen))}`;
+const pnT=()=>pnGet()?fWon(pnGet()*1e7):"안 함",pnSub=k=>k.pen>0?`Naem·Su 각자<br>${nw("연금저축 QQQ(국내)")}<br>${nw("합계 "+fWon(k.pen))}`:"연금 없음";
 const iaT=()=>iaGet()?fWon(iaGet()*1e7):"안 함",iyT=()=>iyGet()?iyGet()+"년 후":"곧바로";
 const iaSub=()=>{if(!iaGet())return "납입 안 함";const n=Math.ceil(iaGet()/2),k=fireCore(),[y]=k.fy.split("-").map(Number);return `Naem·Su 각자<br>${nw(`${y+iyGet()}년부터 ${n}번`)}<br>${nw("VOO를 팔아 넣어요")}`};
 const haSub=k=>{if(k.nv>=k.sp.n)return "후반기 없음";const [y,m]=calYM(k.fy,k.nv+1);return `${y}년 ${m}월부터<br>연금을 먼저 써요`};
@@ -1970,6 +1972,7 @@ const gfSub=k=>gfGet()?(k.nv<k.sp.n?`${calYM(k.fy,Math.max(k.nv+1-12,1)).join("�
 const fireSt=()=>{const k=fireCore();
  return `<div class="fsub" id="fst">${fHead("fs","계산 설정 값","fsS",fSumG())}<div class="fbd"${fOpen("fs")?"":" hidden"}>`+
  gRow("초기","현금 확보","cyS",cySum(),`<span>확보 기간</span>`+step("cy",cyGet()+"년","줄이기","늘리기"))+
+ gRow("초기","연금 확보","pnS",pnSub(k),`<span>1인 금액</span>`+step("pn",pnT(),"줄이기","늘리기"))+
  gRow("초기 배분","QQQ","dqS",dqSub(k),`<span>배분 금액</span>`+step("dq",k.qqq?fWon(k.qqq):"0원","줄이기","늘리기"))+
  gRow("2차 배분(ISA)","VOO(국내)","iaS",iaSub(),`<span>1인 납입 총액</span>`+step("ia",iaT(),"줄이기","늘리기")+`<span>첫 납입</span>`+step("iy",iyT(),"당기기","늦추기"))+
  gRow("후반기","시작 나이","haS",haSub(k),`<span>Naem 나이</span>`+step("ha",haGet()+"세","낮추기","높이기"))+
@@ -2128,7 +2131,7 @@ const mxEnsure=()=>{if(!mxRes){mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=s
 const wrDH=()=>{if(!mxRes)return "";if(mxSig()!==mxSigV)return `<span class="wrd0">최대 인출률 계산 중</span>`;const r=mxCell();if(!r||r.h<0)return "";const n=r.h/100,c=wrGet()/10,d=Math.round((c-n)*100)/100;if(d===0)return `<span class="wrda">최대 인출률 적용 중</span>`;return `최대 ${mxPct(r.h)} 대비<br><b class="${d>0?"wro":"wru"}">${d>0?"+":"−"}${Math.abs(d).toFixed(2)}%p</b>`};
 const wrDUpd=()=>{const e=$("wrD");if(e)e.innerHTML=wrDH()};
 // 결과에 영향을 주는 설정만 비교 (현재 인출률·스트레스 선택은 결과와 무관)
-const mxSig=()=>[FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),haGet(),dqGet(),iaGet(),iyGet(),gfGet(),LS.get("xc",""),mtGet(),snGet(),rbGet()].join("|");
+const mxSig=()=>[FIRE_BASE,fyGet(),cyGet(),srGet(),qrGet(),haGet(),dqGet(),pnGet(),iaGet(),iyGet(),gfGet(),LS.get("xc",""),mtGet(),snGet(),rbGet()].join("|");
 // 종목 값이 새로 들어와 합산 금액만 바뀌었으면 최대 인출률을 새 금액으로 다시 계산 (다른 설정이 바뀐 상태면 그대로 "확정 전")
 const mxBaseOnly=()=>{if(!mxRes)return;const a=mxSig(),r=x=>x.slice(x.indexOf("|"));if(a!==mxSigV&&r(a)===r(mxSigV))mxRes=null};
 const mxPass=(h,sx,tg,ss,rb)=>{const x=fireSim({rate:h/100,sx,ss,rb});return x.ok&&x.b>=tg};
@@ -2166,7 +2169,7 @@ document.addEventListener("touchstart",()=>{},{passive:true}); // iOS에서 :act
 // 지금 설정이 이미 기본값이면 "기본값과 비교" 버튼을 흐리게 하고 누를 수 없게 함 (비교 중에는 되돌리기 위해 항상 보임)
 function fpIsDef(){if(fpCmp)return false;const a=fpExport()+fvGet();fpCmp=1;let b;try{b=fpExport()+fvGet()}finally{fpCmp=0}return a===b}
 function fpCmpVis(){const b=$("fpCmpBtn");if(b)b.classList.toggle("dis",fpIsDef())}
-function fpExport(){const k=fireCore();return `fy=${fyGet()},wr=${wrGet()},cy=${cyGet()},sr=${srGet()},qr=${qrGet()},dq=${dqGet()},ia=${iaGet()},iy=${iyGet()},ha=${haGet()},xc=${k.on?k.cm:-1},gf=${gfGet()},sx=${sxGet()},ss=${ssGet()},sn=${snGet()},rb=${rbGet()},mt=${mtGet()}`}
+function fpExport(){const k=fireCore();return `fy=${fyGet()},wr=${wrGet()},cy=${cyGet()},pn=${pnGet()},sr=${srGet()},qr=${qrGet()},dq=${dqGet()},ia=${iaGet()},iy=${iyGet()},ha=${haGet()},xc=${k.on?k.cm:-1},gf=${gfGet()},sx=${sxGet()},ss=${ssGet()},sn=${snGet()},rb=${rbGet()},mt=${mtGet()}`}
 const FP_SX={"없음":0,"급락":1,"장기약세":2,"장기약세5년":2,"약세5년":2,"10년횡보":3,"횡보":3,"장기약세10년":4,"약세10년":4},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
 const fpYm=v=>{const m=v.match(/(\d+)\s*년(?:\s*(\d+)\s*개월)?|(\d+)\s*개월/);return m?(m[3]!=null?+m[3]:(+m[1])*12+(+(m[2]||0))):null};
 const fpI=(v,a,b)=>{const n=parseInt(v,10);return /^-?\d+/.test(v.trim())&&n>=a&&n<=b?String(n):null};
@@ -2178,14 +2181,14 @@ const FP_V={
  xc:v=>{const c=v.replace(/\s/g,"");if(/곧바로|즉시/.test(c))return "0";if(/안함|없음/.test(c))return "-1";const y=fpYm(v);return y!=null&&/년|개월/.test(v)?String(y):fpI(v,-1,600)},
  sx:v=>{const c=v.replace(/\s/g,"");return c in FP_SX?String(FP_SX[c]):fpI(v,0,SX.length-1)},
  ss:v=>{const c=v.replace(/\s/g,"").toLowerCase();return c in FP_SS?String(FP_SS[c]):fpI(v,0,2)},
- sn:v=>fpI(v,1,40),dq:v=>fpI(v,0,300),ia:v=>fpI(v,0,10),iy:v=>fpI(v,0,10),ha:v=>fpI(v,55,75),gf:v=>{const c=v.trim();return /^(1|함|on)$/i.test(c)?"1":/^(0|안함|안 함|off)$/i.test(c)?"0":null},vb:v=>{const c=v.replace(/\s/g,"");return /^(1|스트레스반영|on)$/i.test(c)?"1":/^(0|기본|기본배분|off)$/i.test(c)?"0":null},
+ sn:v=>fpI(v,1,40),dq:v=>fpI(v,0,300),pn:v=>fpI(v,0,30),ia:v=>fpI(v,0,10),iy:v=>fpI(v,0,10),ha:v=>fpI(v,55,75),gf:v=>{const c=v.trim();return /^(1|함|on)$/i.test(c)?"1":/^(0|안함|안 함|off)$/i.test(c)?"0":null},vb:v=>{const c=v.replace(/\s/g,"");return /^(1|스트레스반영|on)$/i.test(c)?"1":/^(0|기본|기본배분|off)$/i.test(c)?"0":null},
  rb:v=>{const c=v.trim().toLowerCase();return /^(1|있음|on|true|예)$/.test(c)?"1":/^(0|없음|off|false|아니오)$/.test(c)?"0":null},
  mt:v=>{const n=parseFloat(v);if(isNaN(n))return null;if(/%/.test(v)||n>6){const i=MX_T.findIndex(q=>parseFloat(q.n)===n);return i>=0?String(i):null}return fpI(v,0,MX_T.length-1)}};
 function fpParse(t){const out={},err=[];
  String(t).split(/\r?\n/).forEach(line=>line.replace(/#.*/,"").split(/[,;]/).forEach(seg=>{const m=seg.match(/^\s*([a-z]{2})\s*[=:]\s*(.*?)\s*$/i);if(!m)return;const k=m[1].toLowerCase();if(!FP_V[k])return;const r=FP_V[k](m[2]);if(r==null)err.push(`${k}=${m[2]}`);else out[k]=r}));
  return {out,err}}
 const fpCopyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}};
-let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt","vb","fv","dq","ia","iy","ha","gf"]; // 초기화 대상 (설정값만, 접힘 상태는 제외)
+let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt","vb","fv","dq","pn","ia","iy","ha","gf"]; // 초기화 대상 (설정값만, 접힘 상태는 제외)
 let mxTm=0;
 const mxRun=()=>{mxTm=0;if(mxSig()===mxSigV||!$("mxOut"))return;mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();$("mxOut").innerHTML=mxBody();mxHdUpd();const h=$("mxHd");if(h)h.classList.remove("mxpd");wrDUpd()};
 const mxStale=()=>{wrDUpd();const sl=mxSig()!==mxSigV,h=$("mxHd");if(h)h.classList.toggle("mxpd",sl);clearTimeout(mxTm);mxTm=0;if(sl)mxTm=setTimeout(()=>requestAnimationFrame(mxRun),400)}; // 입력이 멈추면(0.4초) 자동으로 다시 계산
@@ -2229,6 +2232,7 @@ $("firep").onchange=e=>{
 const stepAct=id=>{
  const up=id.endsWith("Up"),p2=id.slice(0,2);
  if(p2==="dq"){const k=fireCore(),mx=Math.floor((k.voo+k.qqq)/1e7);let n=dqGet();n=up?n+1:n-1;LS.set("dq",String(Math.max(0,Math.min(mx,n))));fireSimUpd();return true}
+ if(p2==="pn"){const k=fireCore(),mx=Math.min(30,Math.floor((FIRE_BASE-k.c0)/2e7));LS.set("pn",String(Math.max(0,Math.min(mx,pnGet()+(up?1:-1)))));fireSimUpd();return true}
  if(p2==="ia"){LS.set("ia",String(Math.max(0,Math.min(10,iaGet()+(up?1:-1)))));fireSimUpd();return true}
  if(p2==="iy"){LS.set("iy",String(Math.max(0,Math.min(10,iyGet()+(up?1:-1)))));fireSimUpd();return true}
  if(p2==="ha"){LS.set("ha",String(Math.max(55,Math.min(75,haGet()+(up?1:-1)))));const k=fireCore(),x=parseInt(LS.get("xc","0"),10);if(x>=0)LS.set("xc",String(k.qm<=0?-1:Math.min(x,k.qm-1)));fireSimUpd();return true}
@@ -2239,7 +2243,7 @@ const stepAct=id=>{
  if(id[1]==="y"){const n=fireSpan(fyGet()).n,u=up===(id[0]!=="q");/* vy·hy(빠른 설정): 전반기 늘리기, qy: 후반기 늘리기 */const v=Math.max(0,Math.min(n,vyGet(n)+(u?1:-1)));LS.set("vm",String(v));const q=n-v,x=parseInt(LS.get("xc","0"),10);if(x>=0)LS.set("xc",String(q<=0?-1:Math.min(x,q-1))); // 후반기 인출 기간이 줄면 전환 시점도 함께 줄어요
   fireSimUpd();return true}
  return false};
-const STEP_IDS=/^(wr|cy|vr|qr|xm|dq|ia|iy|ha)(Up|Dn)$/;
+const STEP_IDS=/^(wr|cy|pn|vr|qr|xm|dq|ia|iy|ha)(Up|Dn)$/;
 let stT=0,stI=0,stSkip=0;
 const stStop=()=>{clearTimeout(stT);stT=0};
 $("firep").addEventListener("pointerdown",e=>{
@@ -2356,7 +2360,7 @@ function endDrag(e){
 pager.addEventListener("touchend",endDrag,{passive:true});
 pager.addEventListener("touchcancel",endDrag,{passive:true});
 $("infoBtn").onclick=()=>{$("modalAmt").textContent=NET?swV(NET):"-";$("modal").hidden=false};
-const pm=()=>$("pnlModal");$("pnlOk").onclick=()=>{pm().hidden=true};pm().onclick=e=>{if(e.target===pm())pm().hidden=true};const PT={"ISA 운용 가정":"ISA는 5년간 1인 1억까지 채운 뒤 연금저축으로 옮기고, 연금저축 5,000만원은 시작 때 한 번에 넣는다고 가정해요.\n\n기존 ISA를 유지하며 1억을 먼저 채우고 연금은 연 1,800만원씩 채우는 방식도 비교했는데, 세후 최대 인출률 차이가 0.01%p 이하라 그대로 둬요.\n\nISA 손실은 나중 이익과 합쳐 과세돼서 손해가 아니에요. 연금으로 옮길 때 수익 구간을 기다릴 세금상 이유는 없어요. 이체액의 10%(최대 300만원)는 추가 세액공제돼요.","비중 조정 양도세":"인출 계획의 VOO·QQQ 비중(전환 포함)을 맞추느라 직투에서 팔 때 생긴 양도세예요. 전환 시점부터는 연금·ISA 안에서 먼저 바꾸고, 모자랄 때만 직투에서 팔아요.","세후 최대 인출률":"지금 계좌 구성(연금저축·ISA·직투)으로 세금을 모두 내고도 80세 세후 잔액이 인출 계획의 목표 잔액 이상 남는 최대 연 인출률이에요. 인출 계획의 최대 인출률과 같은 방식(현금 비중·종목 배분 포함)으로 계산해요.","Su 증여":"전환 시점(QQQ → VOO)보다 13개월 앞서 Naem의 QQQ를 Su에게 증여해요. 1년치 생활비는 Naem에게 남기고, 배우자 증여 공제 6억원(명목, 10년 합산) 안에서만 해요. Su의 취득가액이 증여 때 시가로 바뀌어 전환할 때 양도세가 줄어요. 증여 후 1년 안에 팔면 이월과세로 원래 취득가액이 적용돼서 13개월을 띄워요. 2036년 12월 전이거나 전환을 안 하면 증여하지 않아요. 판 돈이 실질적으로 증여자에게 돌아가는지(부당행위 계산) 등은 세무사와 확인하세요.","건보료 기준 초과":"1인 배당소득이 연 1,000만원을 넘는 해가 몇 년인지 세어요. 넘으면 건강보험료가 더 붙을 수 있어서 해당 연수만 보여주고, 보험료 금액은 계산하지 않아요. 실제 부과 기준은 건보공단에서 확인하세요.","인출 계획":"최대 인출률 표의 최소값을 기준으로 인출률을 정하고, 매년 현재 총 평가금액으로 다시 계산하는 것을 추천해요.","고점 뱃지":"52주 고점 대비 낙폭이 4% 이내인 종목에 '고점' 뱃지가 붙어요. 고점 가까이 회복했다는 뜻이에요.","주가손익":"매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요. 환노출 ETF를 제외한 모든 종목이 포함돼요.","환차손익":"매입할 때와 지금의 환율 차이로 생긴 손익 금액이에요. 해외상장종목만 포함돼요.","환노출 ETF":"국내상장 해외 ETF의 손익 금액이에요. 주가와 환율이 모두 영향을 줘요.","고점, 저점 기준":"52주 최고가를 고점, 최저가를 저점으로 해요. 종목마다 고(고점), 중(고점과 저점의 중간값), 저(저점) 중 하나를 고르면, 고른 종목들의 예상 손익이 합산돼요. 선택한 버튼을 다시 누르면 해제돼요.","영향 종목 기준":"나스닥100(A), S&P500(B) 섹터로 지정된 종목을 가져와요. 레버리지 종목은 평가금액에 레버리지 배수를 곱해서 지수 종목에 합산해요.","손익 시뮬레이션":"현재 총 손익에 예상 주가·예상 환율 변동액을 더한 값이에요.\n투자수익 토글을 켜면 순입금액 기준으로 계산해요.","예상 환율":"해외상장종목과 환노출 ETF의 평가금액에만 환율 변동을 반영해 계산한 값이에요. 원화 자산은 포함되지 않아요. 예상 주가에서 고른 변동분도 환율 계산에 반영돼요.","현금성 자산":"변동성이 적어서 주가 변동으로는 금액이 변하지 않는다고 가정해요. 환율 효과만 반영돼요."};document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pnl]");if(b){const k=b.dataset.pnl;$("pnlT").textContent=k;$("pnlP").textContent=PT[k]||(window.PTX&&PTX[k])||"";pm().hidden=false}});
+const pm=()=>$("pnlModal");$("pnlOk").onclick=()=>{pm().hidden=true};pm().onclick=e=>{if(e.target===pm())pm().hidden=true};const PT={"ISA 운용 가정":"ISA는 5년간 1인 1억까지 채운 뒤 연금저축으로 옮기고, 연금저축은 '초기 연금 확보' 금액을 시작 때 한 번에 넣는다고 가정해요.\n\n기존 ISA를 유지하며 1억을 먼저 채우고 연금은 연 1,800만원씩 채우는 방식도 비교했는데, 세후 최대 인출률 차이가 0.01%p 이하라 그대로 둬요.\n\nISA 손실은 나중 이익과 합쳐 과세돼서 손해가 아니에요. 연금으로 옮길 때 수익 구간을 기다릴 세금상 이유는 없어요. 이체액의 10%(최대 300만원)는 추가 세액공제돼요.","비중 조정 양도세":"인출 계획의 VOO·QQQ 비중(전환 포함)을 맞추느라 직투에서 팔 때 생긴 양도세예요. 전환 시점부터는 연금·ISA 안에서 먼저 바꾸고, 모자랄 때만 직투에서 팔아요.","세후 최대 인출률":"지금 계좌 구성(연금저축·ISA·직투)으로 세금을 모두 내고도 80세 세후 잔액이 인출 계획의 목표 잔액 이상 남는 최대 연 인출률이에요. 인출 계획의 최대 인출률과 같은 방식(현금 비중·종목 배분 포함)으로 계산해요.","Su 증여":"전환 시점(QQQ → VOO)보다 13개월 앞서 Naem의 QQQ를 Su에게 증여해요. 1년치 생활비는 Naem에게 남기고, 배우자 증여 공제 6억원(명목, 10년 합산) 안에서만 해요. Su의 취득가액이 증여 때 시가로 바뀌어 전환할 때 양도세가 줄어요. 증여 후 1년 안에 팔면 이월과세로 원래 취득가액이 적용돼서 13개월을 띄워요. 2036년 12월 전이거나 전환을 안 하면 증여하지 않아요. 판 돈이 실질적으로 증여자에게 돌아가는지(부당행위 계산) 등은 세무사와 확인하세요.","건보료 기준 초과":"1인 배당소득이 연 1,000만원을 넘는 해가 몇 년인지 세어요. 넘으면 건강보험료가 더 붙을 수 있어서 해당 연수만 보여주고, 보험료 금액은 계산하지 않아요. 실제 부과 기준은 건보공단에서 확인하세요.","인출 계획":"최대 인출률 표의 최소값을 기준으로 인출률을 정하고, 매년 현재 총 평가금액으로 다시 계산하는 것을 추천해요.","고점 뱃지":"52주 고점 대비 낙폭이 4% 이내인 종목에 '고점' 뱃지가 붙어요. 고점 가까이 회복했다는 뜻이에요.","주가손익":"매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요. 환노출 ETF를 제외한 모든 종목이 포함돼요.","환차손익":"매입할 때와 지금의 환율 차이로 생긴 손익 금액이에요. 해외상장종목만 포함돼요.","환노출 ETF":"국내상장 해외 ETF의 손익 금액이에요. 주가와 환율이 모두 영향을 줘요.","고점, 저점 기준":"52주 최고가를 고점, 최저가를 저점으로 해요. 종목마다 고(고점), 중(고점과 저점의 중간값), 저(저점) 중 하나를 고르면, 고른 종목들의 예상 손익이 합산돼요. 선택한 버튼을 다시 누르면 해제돼요.","영향 종목 기준":"나스닥100(A), S&P500(B) 섹터로 지정된 종목을 가져와요. 레버리지 종목은 평가금액에 레버리지 배수를 곱해서 지수 종목에 합산해요.","손익 시뮬레이션":"현재 총 손익에 예상 주가·예상 환율 변동액을 더한 값이에요.\n투자수익 토글을 켜면 순입금액 기준으로 계산해요.","예상 환율":"해외상장종목과 환노출 ETF의 평가금액에만 환율 변동을 반영해 계산한 값이에요. 원화 자산은 포함되지 않아요. 예상 주가에서 고른 변동분도 환율 계산에 반영돼요.","현금성 자산":"변동성이 적어서 주가 변동으로는 금액이 변하지 않는다고 가정해요. 환율 효과만 반영돼요."};document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-pnl]");if(b){const k=b.dataset.pnl;$("pnlT").textContent=k;$("pnlP").textContent=PT[k]||(window.PTX&&PTX[k])||"";pm().hidden=false}});
 $("modalOk").onclick=()=>{$("modal").hidden=true};
 $("modal").onclick=e=>{if(e.target===$("modal"))$("modal").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("modal").hidden=true;pm().hidden=true;closePw()}});
