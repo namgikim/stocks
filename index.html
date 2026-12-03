@@ -657,6 +657,11 @@ html,body{height:100%;overflow:hidden}
 .fppe{margin:8px 0 0;font-size:12.5px;color:var(--up);word-break:break-all}.fppb{display:flex;gap:8px;margin-top:14px}.fppb button{flex:1;padding:13px 0;border-radius:12px;font-weight:700;font-size:15px}#fpPc{background:var(--seg);color:var(--t2)}.fppb .ok{margin:0}
 .mxtb .mxmn{font:inherit;font-weight:700;color:var(--blue);background:var(--blue-bg,rgba(49,130,246,.12));border-radius:8px;padding:1px 6px 2px;margin:-1px -6px -2px;-webkit-tap-highlight-color:transparent}.mxtb th:not(:first-child),.mxtb td:not(:first-child){text-align:center;padding-left:2px;padding-right:2px}.mxtb .mxcb{font:inherit;font-weight:600;color:var(--t1);background:var(--seg);border:0;border-radius:8px;padding:1px 6px 2px;margin:-1px -6px -2px;-webkit-tap-highlight-color:transparent;cursor:pointer;-webkit-appearance:none}.mxtb .mxcb:active{filter:brightness(.92)}.mxtb td.mxb1 .mxcb{font-weight:700}.mxtb .mxmn:active{background:rgba(49,130,246,.25)}
 .mxtb{table-layout:fixed}.mxtb th:first-child,.mxtb td:first-child{width:31%}.mxtb th:not(:first-child),.mxtb td:not(:first-child){width:23%;padding-right:4px}.mxtb th{white-space:nowrap}
+#srH .srk span{font-size:11.5px}#srH .srk b{font-size:11px;font-weight:400}#srH .srk em{font-size:10px}#srH .wrl{font-size:11px}
+.sxo{background:color-mix(in srgb,var(--seg) 40%,var(--card))}
+.mxtt{padding:2px 16px 6px;font-size:12px;color:var(--t3)}@media(max-width:360px){.mxtt{padding-left:8px;padding-right:8px}}
+#srH{background:color-mix(in srgb,var(--seg) 40%,var(--card));border-radius:12px;padding:10px 12px}
+#fsm .ftw+.slh{padding-top:0;margin-top:-6px}
 </style>
 </head>
 <body>
@@ -1778,7 +1783,7 @@ let FIRE_BASE=FP_ETC+178097108+83183564-FP_HOME; // 파이어 자산 합산 금�
 const fvGet=()=>LS.get("fv","1")==="1"?1:0; // 가치주 합산 포함 여부
 const fpV=a=>{const x=items.find(r=>r.ticker===a[0]);return x&&x.v&&x.v.KRW>0?Math.round(x.v.KRW):a[2]};
 function fpData(){const us=FP_US.map(a=>[a[1],fpV(a)]),vl=FP_VL.map(a=>[a[1],fpV(a)]),su=us.reduce((q,a)=>q+a[1],0),sv=vl.reduce((q,a)=>q+a[1],0);FIRE_BASE=FP_ETC+su+(fvGet()?sv:0)-FP_HOME;return{us,vl,su,sv}}
-const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","28.8"))*10)/10;return n>=5&&n<=100?n:28.8}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
+const wrGet=()=>{const n=Math.round(parseFloat(LS.get("wr","29.2"))*10)/10;return n>=5&&n<=100?n:29.2}; // 0.1% 단위 (최대 인출률 적용 시 0.01% 단위 값 허용)
 const wrCalc=n=>{const y=Math.round(FIRE_BASE*n/1000),m=Math.round(y/12);return {y,m,t:(n/10).toFixed(Number.isInteger(n)?1:2)+"%"}};
 const wrSub=c=>`연 ${c.y.toLocaleString("ko-KR")}원<br>합산 금액 기준`;
 const cyGet=()=>{const n=parseInt(LS.get("cy","3"),10);return n>=0&&n<=10?n:2};
@@ -1850,8 +1855,8 @@ const vbNote=()=>vbGet()?"고른 스트레스에서도 VOO가 전반기 끝까�
 // 증여: 후반기 시작 1년 전 Naem 직투 QQQ를 6억원(명목) 한도로 Su에게(취득가 = 증여 때 시가) · 연금 전환: 후반기 시작 후 설정 시점에 연금 QQQ → S&P500(세금 없음)
 const NS_ISA=20000000,NS_PEN=50000000,NS_GIFT=600000000;
 const haGet=()=>{const v=parseInt(LS.get("ha","55"),10);return v>=55&&v<=75?v:55}; // 후반기 시작 나이(Naem)
-const dqGet=()=>{const v=parseInt(LS.get("dq","0"),10);return v>=0&&v<=300?v:0}; // 직투 QQQ 배분 (1,000만원 단위)
-const iaGet=()=>{const v=parseInt(LS.get("ia","3"),10);return v>=0&&v<=10?v:10}; // ISA 1인 최종 납입 총액 (1,000만원 단위, 최대 1억)
+const dqGet=()=>{const v=parseInt(LS.get("dq","12"),10);return v>=0&&v<=300?v:12}; // 직투 QQQ 배분 (1,000만원 단위)
+const iaGet=()=>{const v=parseInt(LS.get("ia","4"),10);return v>=0&&v<=10?v:10}; // ISA 1인 최종 납입 총액 (1,000만원 단위, 최대 1억)
 const iyGet=()=>{const v=parseInt(LS.get("iy","0"),10);return v>=0&&v<=10?v:0}; // ISA 첫 납입: 파이어 후 N년
 const gfGet=()=>LS.get("gf","1")==="1"?1:0; // 증여
 function nsSim(o={}){
@@ -1923,11 +1928,11 @@ function fireSim(o={}){
  if(r.ex){const l=ser.length-1;ser[l]=0;A.forEach(a=>a[l]=0)}
  // 그래프 층 (아래 → 위): 연금 · ISA · 직투 QQQ · 직투 VOO · 현금 — 모두 지금 정리하면 받을 금액(세후)
  const ly=[["연금","#f59f00",A[2]],["ISA","#3182f6",A[1]],["QQQ","#f04452",A[4]],["VOO","#ff8ab4",A[3]],["현금","#12b76a",A[0]]];
- const tot=k.voo+k.qqq+k.pen||1,row=(c,l,v)=>`<div class="srk"><span><i style="background:${c}"></i>${l}</span><b>${fWon(v)}</b><em>${Math.round(v/tot*100)}%</em></div>`;
- const h=`<div class="wrl">배분</div>${row("#ff8ab4","VOO",k.voo)}${k.qqq>0?row("#f04452","QQQ",k.qqq):""}${row("#f04452","연금",k.pen)}`;
+ const tot=k.c0+k.voo+k.qqq+k.pen||1,row=(c,l,v)=>`<div class="srk"><span><i style="background:${c}"></i>${l}</span><b>${fWon(v)}</b><em>${Math.round(v/tot*100)}%</em></div>`;
+ const h=`<div class="wrl">초기 배분</div>${k.c0>0?row("#12b76a","현금",k.c0):""}${row("#ff8ab4","VOO",k.voo)}${k.qqq>0?row("#f04452","QQQ",k.qqq):""}${row("#f04452","연금",k.pen)}`;
  const sk={a:s0,b:Math.min(s0+sn,n),n:sm.n,on:(o.sx==null?sxGet():o.sx)>0};
  if(!r.ex){const nw=new Date(),yrs=FIRE_END+1-(nw.getFullYear()+nw.getMonth()/12),b=r.fin;
-  return {ok:true,l:"세후 잔액 (현재 가치)",t:fWon(b),p:`명목 ${fWon(b*Math.pow(1+FIRE_INFL,yrs))} · 물가 ${inflTxt()}`,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
+  return {ok:true,l:"세후 잔액 (현재 가치)",t:fWon(b),p:`명목 ${fWon(b*Math.pow(1+FIRE_INFL,yrs))}<br>물가 ${inflTxt()}`,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
  const left=n-r.ex;
  return {ok:false,l:"자산 소진 시점",t:`${left>=12?Math.floor(left/12)+"년":""}${left%12?(left>=12?" ":"")+left%12+"개월":""} 전`,h,ser,ly,k,b:-1,sk,r}}
 // 실질 수익률 = 앱 계산(월 복리)과 같은 방식으로 환산한 연 수익률에서 물가를 뺀 값
@@ -2103,7 +2108,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
     ticks:{color:C.t3,font:{size:10.5,lineHeight:1.15},padding:0,maxRotation:0,autoSkip:false,align:"inner",callback:v=>{const i=mOf(v),[y,m]=ym(i);return [`${y}년`,`${manAge(y,m)}세`]}}},
    y:{stacked:true,position:"right",beginAtZero:true,suggestedMax:mxV*1.5,grid:{color:dark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)"},border:{display:false},
     ticks:{color:C.t3,font:{size:10},maxTicksLimit:8,callback:v=>v===0?"0":`${+(v/1e8).toFixed(1)}억`}}}}})}
-const fireSimUpd=()=>{if(!$("srT"))return;const x=slSim();if($("hyV"))$("hyV").textContent=ymT(fireCore().nv);if($("slB"))$("slB").innerHTML=slBtns();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;if($("srC")){$("srC").innerHTML=srCmp(x);$("srC").className=srCls(x)}$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;stLastX=x;stjDraw();if($("fsL"))$("fsL").textContent=slSum(x);stUpd();fsUpd();fwUpd();axUpd();mxStale()};
+const fireSimUpd=()=>{if(!$("srT"))return;const x=slSim();if($("hyV"))$("hyV").textContent=ymT(fireCore().nv);if($("slB"))$("slB").innerHTML=slBtns();$("srL").textContent=x.l;$("srP").innerHTML=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;if($("srC")){$("srC").innerHTML=srCmp(x);$("srC").className=srCls(x)}$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;stLastX=x;stjDraw();if($("fsL"))$("fsL").textContent=slSum(x);stUpd();fsUpd();fwUpd();axUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 기준 나이 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 기준 나이 목표 잔액 = 시작 자산 × f
 const mtMT=()=>fWon(FIRE_BASE*MX_T[mtGet()].f),mtST=()=>{if(!mtGet())return "남기지 않아도 돼요";const n=new Date(),y=FIRE_END+1-(n.getFullYear()+n.getMonth()/12);return `명목 ${fWon(FIRE_BASE*MX_T[mtGet()].f*Math.pow(1+FIRE_INFL,y))}`};
@@ -2144,7 +2149,7 @@ const mxBody=()=>{
  if(!mxRes)return `<p class="mxe">버튼을 누르면 현재 설정으로 계산해요</p>`;
  let mi=-1,mj=-1,mh=1e9;mxRes.forEach(r=>{if(r.i>0)mxRow(r).forEach((x,j)=>{if(x.h>=50&&x.h<mh){mh=x.h;mi=r.i;mj=j}})}); // 표에서 가장 낮은 칸(스트레스 행만)
  const rows=[0,...SX_ORD.filter(i=>i)].map(i=>mxRes.find(r=>r.i===i)).map(r=>`<tr><td>${SX[r.i].n}</td>${mxRow(r).map((x,j)=>`<td>${r.i===mi&&j===mj?`<button type="button" class="mxmn" data-mi="${mi}" data-mj="${mj}">${mxPct(x.h)}</button>`:x.h>=50&&x.h<=1000?`<button type="button" class="mxcb" data-mi="${r.i}" data-mj="${j}">${mxPct(x.h)}</button>`:`<span class="mxv">${mxPct(x.h)}</span>`}${x.h>=0&&x.h<1000?`<small>월 ${mxMan(mxM(x.h)).replace("원","")}</small>`:""}</td>`).join("")}</tr>`).join("");
- return `<table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table>`};
+ return `<div class="mxtt">스트레스별 최대 인출률</div><table class="mxtb"><thead><tr><th>스트레스</th><th>파이어 직후</th><th>${mxNi}년째</th><th>후반기 시작</th></tr></thead><tbody>${rows}</tbody></table>`};
 const fireMx=()=>{const t=mtGet();mxBaseOnly();mxEnsure();if(mxSig()!==mxSigV)setTimeout(mxStale,0); // 처음 열 때 자동 계산
  return `<div class="fsub" id="fmx">${fHead("fm","인출률","fsM",fSumM())}<div class="fbd"${fOpen("fm")?"":" hidden"}>${fireWr()}<div class="ftw"><div class="ftl"><div class="wrl">목표 잔액</div><div class="ftv" id="mtM">${mtMT()}</div><div class="fth" id="mtS">${mtST()}</div></div><div class="ftp"><span>시작 자산 대비</span><div class="wrs mxs"><button type="button" id="mtDn" aria-label="이전 옵션">−</button><b id="mtV">${MX_T[t].n}</b><button type="button" id="mtUp" aria-label="다음 옵션">+</button></div></div></div><div class="ftw"><div class="ftl mxr2" id="mxHd">${mxHeadH()}</div></div><div id="mxOut">${mxBody()}</div></div></div>`};
 document.addEventListener("touchstart",()=>{},{passive:true}); // iOS에서 :active(눌림 표시)가 동작하도록
