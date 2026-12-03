@@ -1858,7 +1858,7 @@ const vbNote=()=>vbGet()?"고른 스트레스에서도 VOO가 전반기 끝까�
 const NS_ISA=20000000,NS_PEN=50000000,NS_GIFT=600000000;
 const haGet=()=>{const v=parseInt(LS.get("ha","55"),10);return v>=55&&v<=75?v:55}; // 후반기 시작 나이(Naem)
 const dqGet=()=>{const v=parseInt(LS.get("dq","12"),10);return v>=0&&v<=300?v:12}; // 직투 QQQ 배분 (1,000만원 단위)
-const iaGet=()=>{const v=parseInt(LS.get("ia","4"),10);return v>=0&&v<=10?v:10}; // ISA 1인 최종 납입 총액 (1,000만원 단위, 최대 1억)
+const iaGet=()=>{const v=parseInt(LS.get("ia","2"),10);return v>=0&&v<=10?v:10}; // ISA 1인 최종 납입 총액 (1,000만원 단위, 최대 1억)
 const iyGet=()=>{const v=parseInt(LS.get("iy","0"),10);return v>=0&&v<=10?v:0}; // ISA 첫 납입: 파이어 후 N년
 const gfGet=()=>LS.get("gf","1")==="1"?1:0; // 증여
 function nsSim(o={}){
