@@ -530,6 +530,17 @@ html,body{height:100%;overflow:hidden}
  #side>#note[hidden]{display:block}
  .asg .srt,.asg .srs{font-size:calc(10px*var(--ssc,1))}.asg .sra{font-size:calc(9px*var(--ssc,1))}.asg .ssl2{font-size:calc(8px*var(--ssc,1))}.asg .srvb{font-size:calc(8.5px*var(--ssc,1))}.asg .srv{font-size:calc(9.5px*var(--ssc,1))}
 }
+/* 태블릿: 오른쪽 종목 영역 접기/펼치기 — 구분선 위 버튼, 접으면 아이콘+이름만 세로로 */
+#sfBtn,.sfh{display:none}
+@media(min-width:1024px){#sc{position:relative}
+#sfBtn{display:flex;align-items:center;justify-content:center;position:absolute;z-index:6;top:50%;right:calc(var(--side) - 12px);transform:translateY(-50%);width:24px;height:44px;padding:0;border-radius:12px;background:var(--card);border:1px solid var(--pcl,#d1d6db);color:var(--t3);-webkit-tap-highlight-color:transparent}
+#sfBtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#app.sf #sfBtn svg{transform:rotate(180deg)}
+#app.sf{--side:68px}
+#app.sf #side{overflow:hidden}
+#app.sf #side>#list,#app.sf #side>#note{display:none!important}
+#app.sf .sfh{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:18px 0;color:var(--t2);font-size:12px;font-weight:600;background:none}
+.sfh svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}}
 /* 태블릿: 상단 접기/펼치기는 상단과 본문 사이 구분선 가운데 작은 탭으로 */
 .cpt{display:none}
 @media(min-width:1024px){#app>.top{position:relative;z-index:3}#app>.lt .cpb{display:none}.cpt{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);width:44px;height:22px;padding:0;border-radius:11px;background:var(--card);border:1px solid var(--pcl,#d1d6db);color:var(--t3);-webkit-tap-highlight-color:transparent}.cpt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#app.cp .cpt svg{transform:rotate(180deg)}}
@@ -672,7 +683,7 @@ html,body{height:100%;overflow:hidden}
 
   </div>
   <div class="lt" id="lt"><div class="seg lv" id="lview"><i></i><button data-l="list" aria-label="종목" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V12M12 21V4M19 21V9"/></svg><span>종목</span></button><button data-l="chart" aria-label="추이"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg><span>추이</span></button><button data-l="pnl" aria-label="분석"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.9-4.9"/><path d="M8 12.5v-1.5M10.5 12.5V8.5M13 12.5V10"/></svg><span>분석</span></button><button data-l="fire" aria-label="파이어"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2 2 2.5C11 8 11 5.5 12 3z"/></svg><span>파이어</span></button></div><button class="cpb" id="cpBtn" aria-expanded="true">접기</button></div>
-  <div id="sc"><div id="pager"><div id="track"><main id="list" class="pane"></main><main id="charts" class="pane"></main><main id="pnlp" class="pane"></main><main id="firep" class="pane"></main></div></div>
+  <div id="sc"><button type="button" id="sfBtn" aria-label="종목 영역 접기" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button><div id="pager"><div id="track"><main id="list" class="pane"></main><main id="charts" class="pane"></main><main id="pnlp" class="pane"></main><main id="firep" class="pane"></main></div></div>
   <div class="note" id="note"></div>
   </div>
 </div>
@@ -2272,9 +2283,11 @@ $("lview").onclick=e=>{const b=e.target.closest("button");if(b)goTab(b.dataset.l
 // 넓은 화면: 종목(목록·안내)을 오른쪽 칸(#side)으로 옮기고, 가운데는 추이·분석·파이어만. 좁아지면 원래 자리로
 const wideMQ=matchMedia("(min-width:1024px)"),isWide=()=>wideMQ.matches;
 function wideApply(){const sc=$("sc"),l=$("list"),nt=$("note");let sd=$("side");
- if(isWide()){if(!sd){sd=document.createElement("aside");sd.id="side";sd.setAttribute("aria-label","종목");sc.appendChild(sd)}if(l.parentNode!==sd){sd.appendChild(l);sd.appendChild(nt)}if(lview==="list")goTab("chart")}
+ if(isWide()){if(!sd){sd=document.createElement("aside");sd.id="side";sd.setAttribute("aria-label","종목");sd.innerHTML='<button type="button" class="sfh" id="sfh" aria-label="종목 영역 펼치기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V12M12 21V4M19 21V9"/></svg><span>종목</span></button>';sc.appendChild(sd)}if(l.parentNode!==sd){sd.appendChild(l);sd.appendChild(nt)}if(lview==="list")goTab("chart")}
  else if(sd){track.prepend(l);sc.appendChild(nt);sd.remove();applyTab(true)}}
 wideMQ.addEventListener("change",wideApply);wideApply();
+(function(){const ap=$("app"),b=$("sfBtn"),ap_=()=>{const f=LS.get("sf","0")==="1";ap.classList.toggle("sf",f);b.setAttribute("aria-expanded",!f);b.setAttribute("aria-label",f?"종목 영역 펼치기":"종목 영역 접기");setTimeout(()=>window.dispatchEvent(new Event("resize")),30)},tg=()=>{LS.set("sf",LS.get("sf","0")==="1"?"0":"1");ap_()};
+b.onclick=tg;document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#sfh"))tg()});ap_()})();
 // 넓은 화면: 자산 수명 차트가 가로로 커지면 글자만 모바일 크기로 유지
 {const ssc=()=>{document.querySelectorAll(".asg").forEach(e=>{const w=e.clientWidth-32;e.style.setProperty("--ssc",isWide()&&w>360?(360/w).toFixed(3):"1")})};
  window.stScale=ssc;addEventListener("resize",ssc);new MutationObserver(()=>ssc()).observe(document.body,{childList:true,subtree:true})}
