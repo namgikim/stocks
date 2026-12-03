@@ -208,6 +208,9 @@ header h1{font-size:20px;margin:0;font-weight:700}header h1{display:flex;align-i
 #moreMenu button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;color:var(--t1);text-align:left;background:none}
 #moreMenu button:active{background:var(--seg)}
 #moreMenu svg{width:18px;height:18px;stroke:var(--t2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#dots b{font-weight:400;animation:bl 1.2s infinite both}#dots b:nth-child(2){animation-delay:.2s}#dots b:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.15}40%{opacity:1}}
+#introMsg[hidden]{display:none}
 .ilg{width:96px;height:96px;border-radius:26px;display:block;animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
 #introRt{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 56px);display:flex;flex-direction:column;align-items:center;animation:fu .4s both}
 #introRt[hidden]{display:none}
@@ -651,6 +654,7 @@ html,body{height:100%;overflow:hidden}
 <div id="intro">
   <img class="ilg xlg" alt="">
   <h2>우리집주식</h2>
+  <p id="introMsg"><span>최신 시세를 조회하고 있어요</span><span id="dots"><b>.</b><b>.</b><b>.</b></span></p>
   <div id="introRt" hidden><p>데이터를 불러오지 못했어요<br>네트워크를 확인하고 다시 시도해 주세요</p><button type="button" id="introBtn">다시 시도</button></div>
 </div>
 
@@ -2499,8 +2503,8 @@ let introMin=false,loaded=false,introOk=false;
 function closeIntro(){const e=$("intro");e.classList.add("out");setTimeout(()=>{e.style.display="none"},320)}
 // 시트를 한 번이라도 불러와야 인트로를 넘겨요. 실패하면 인트로에서 다시 시도하게 해요 (저장된 데이터로 시작하는 로직은 그대로 두고 화면에서만 막아요)
 function tryClose(){if(introMin&&loaded&&introOk)closeIntro()}
-function introFail(){$("introRt").hidden=false;const b=$("introBtn");b.disabled=false;b.textContent="다시 시도"}
-$("introBtn").onclick=async()=>{const b=$("introBtn");b.disabled=true;b.textContent="불러오는 중...";await load(false)};
+function introFail(){$("introMsg").hidden=true;$("introRt").hidden=false;const b=$("introBtn");b.disabled=false;b.textContent="다시 시도"}
+$("introBtn").onclick=async()=>{$("introRt").hidden=true;$("introMsg").hidden=false;await load(false)};
 setTimeout(()=>{introMin=true;tryClose()},1600);
 
 // 확대/축소 차단 (iOS 사파리는 user-scalable=no를 무시함)
