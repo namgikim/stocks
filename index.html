@@ -2047,6 +2047,18 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    // 보고 있는 툴팁 위치에 세로 점선
    {const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(ae.length){const xx=ae[0].element.x;c.save();c.setLineDash([3,3]);c.strokeStyle=C.t3;c.globalAlpha=.8;c.lineWidth=1;c.beginPath();c.moveTo(xx,a.top);c.lineTo(xx,a.bottom);c.stroke();c.restore()}}
    const dot=(xx,yy,s)=>{c.beginPath();c.arc(xx,yy,3.2,0,Math.PI*2);c.fillStyle=C.card;c.fill();c.lineWidth=2;c.strokeStyle=s;c.stroke()};
+   // 보고 있는 시점 정보: 차트 안쪽 맨 위에 좌우로 펼쳐서 (시점 / 합계·계좌별 / 변화)
+   {const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(ae.length){const q=ae[0].index,i=idx[q],dT=ch.data.datasets[ch.data.datasets.length-1].data[q];
+    const items=[];ly.forEach(([l,cc],j)=>{const v=ch.data.datasets[j].data[q];if(v>=5e5)items.unshift({l,v,c:cc})}); // 위층부터
+    const evs=[];if(ev[q])evs.push(ev[q]);if(sk&&i>sk.a&&i<=Math.max(sk.b,sk.a+1))evs.push(sk.n+" 구간");
+    const bx=a.left+2,bw=a.right-a.left-4,pad=9,lh=16,gap=11,maxW=bw-pad*2;c.font=font(12,700);
+    const rows=[[]];let cur=0;items.forEach(o=>{o.t=o.l+" ";o.a=fWon(o.v);c.font=font(12,600);const w=8+c.measureText(o.t).width+(c.font=font(12,700),c.measureText(o.a).width);o.w=w;if(cur&&cur+gap+w>maxW){rows.push([]);cur=0}if(cur)cur+=gap;o.x=cur;cur+=w;rows[rows.length-1].push(o)});
+    const lines=1+rows.length+(evs.length?1:0),bh=pad*2+lh*lines-4,by=a.top+2;
+    c.globalAlpha=1;c.fillStyle=dark?"rgba(44,44,46,0.96)":"rgba(25,31,40,0.93)";c.beginPath();c.roundRect?c.roundRect(bx,by,bw,bh,10):c.rect(bx,by,bw,bh);c.fill();
+    let y=by+pad+11;c.textAlign="left";c.font=font(12,700);c.fillStyle="#aeb6bf";c.fillText(`${lab[q]} · ${half(i)}`,bx+pad,y);{const sm=fWon(dT);c.font=font(12,700);c.fillStyle="#fff";c.textAlign="right";c.fillText(sm,bx+bw-pad,y);const sw=c.measureText(sm).width;c.font=font(12,600);c.fillStyle="#aeb6bf";c.fillText("합계",bx+bw-pad-sw-5,y);c.textAlign="left"}y+=lh;
+    rows.forEach(r=>{r.forEach(o=>{const x0=bx+pad+o.x;c.fillStyle=o.c;c.beginPath();c.arc(x0+3,y-4,3,0,Math.PI*2);c.fill();c.font=font(12,600);c.fillStyle="#d7dce1";c.fillText(o.t,x0+8,y);const tw=c.measureText(o.t).width;c.font=font(12,700);c.fillStyle="#fff";c.fillText(o.a,x0+8+tw,y)});y+=lh});
+    if(evs.length){c.font=font(12,700);c.fillStyle="#ffd166";c.fillText(evs.join(" · "),bx+pad,y)}}}
+
    const val=(xx,yy,t,al)=>{c.font=font(10.5,700);c.fillStyle=C.t2;c.textAlign=al;halo(c,t,xx,Math.min(yy+16,a.bottom-4))};
    // 끝 점 + 잔액
    {const xx=px(last),yy=py(ser[last]);c.beginPath();c.arc(xx,yy,6.5,0,Math.PI*2);c.fillStyle=col;c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.beginPath();c.arc(xx,yy,3.8,0,Math.PI*2);c.fill();
@@ -2079,11 +2091,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  stjInst=new Chart(cv.getContext("2d"),{type:"line",plugins:[deco],data:{labels:lab,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,
   interaction:{mode:"index",intersect:false},events:CH_EV,layout:{padding:{top:4,right:2,left:2}},
   plugins:{legend:{display:true,position:"bottom",reverse:true,labels:{filter:it=>it.text!=="합계",boxWidth:8,boxHeight:8,usePointStyle:true,pointStyle:"rectRounded",color:C.t3,font:{size:11},padding:10}},
-   tooltip:{backgroundColor:dark?"rgba(44,44,46,0.95)":"rgba(25,31,40,0.92)",titleColor:"#aeb6bf",bodyColor:"#fff",footerColor:"#ffd166",padding:10,cornerRadius:10,boxWidth:8,boxHeight:8,usePointStyle:true,
-    itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,filter:it=>it.dataset.label==="합계"||it.parsed.y>=5e5,
-    callbacks:{title:it=>it[0]?`${it[0].label} · ${half(idx[it[0].dataIndex])}`:"",label:c=>`${c.dataset.label} ${fWon(c.parsed.y)}`,
-     labelColor:c=>({borderColor:"transparent",backgroundColor:c.dataset.label==="합계"?col:ly[c.datasetIndex][1]}),
-     footer:it=>{if(!it[0])return"";const q=it[0].dataIndex,i=idx[q],f=[];if(ev[q])f.push(ev[q]);if(sk&&i>sk.a&&i<=Math.max(sk.b,sk.a+1))f.push(sk.n+" 구간");return f.join(" · ")}}}},
+   tooltip:{backgroundColor:"rgba(0,0,0,0)",titleColor:"rgba(0,0,0,0)",bodyColor:"rgba(0,0,0,0)",footerColor:"rgba(0,0,0,0)",borderWidth:0,padding:0,displayColors:false,caretSize:0,callbacks:{title:()=>"",label:()=>"",footer:()=>""}}},
   scales:{x:{grid:{display:false},border:{display:false},
     afterBuildTicks(s){const w=s.width||300,pick=[];tickM.forEach((m,j)=>{const q=qOf(m),p=q/(idx.length-1)*w;if(j===tickM.length-1){while(pick.length&&p-pick[pick.length-1].p<46)pick.pop();pick.push({q,p})}else if(!pick.length||p-pick[pick.length-1].p>=46)pick.push({q,p})});s.ticks=pick.map(o=>({value:o.q}))},
     ticks:{color:C.t3,font:{size:10.5,lineHeight:1.15},padding:0,maxRotation:0,autoSkip:false,align:"inner",callback:v=>{const i=mOf(v),[y,m]=ym(i);return [`${y}년`,`${manAge(y,m)}세`]}}},
