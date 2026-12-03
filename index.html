@@ -13,7 +13,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 :root{--bg:#f2f4f6;--card:#fff;--t1:#191f28;--t2:#4e5968;--t3:#6b7684;--line:#f2f4f6;--blue:#3182f6;--up:#f04452;--down:#3182f6;--seg:#e5e8eb}
-@media(prefers-color-scheme:dark){:root{--bg:#101012;--card:#1c1c1e;--t1:#f2f4f6;--t2:#c3c7cd;--t3:#8b95a1;--line:#2c2c2e;--seg:#2c2c2e}}
+@media(prefers-color-scheme:dark){:root{--bg:#101012;--card:#1c1c1e;--t1:#f2f4f6;--t2:#c3c7cd;--t3:#8b95a1;--line:#2c2c2e;--pcl:#3a3a3c;--seg:#2c2c2e}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 /* 글자 선택·복사·길게 눌러 메뉴 차단 (입력칸은 예외) */
 html,body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}img,svg{-webkit-user-drag:none;user-drag:none}
@@ -43,13 +43,14 @@ header h1{font-size:20px;margin:0;font-weight:700}
 .pwin{width:100%;font-size:24px;letter-spacing:.5em;text-align:center;padding:12px 0 12px .5em;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);outline:none}
 .pwin:focus{border-color:var(--blue)}
 .pwerr{min-height:18px;margin:8px 0 14px;font-size:13px;color:var(--up);text-align:center}
-.fpg{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 40px;text-align:center}.fpg p{margin:0 0 16px;font-size:14px;color:var(--t2);line-height:1.5}.fpm{padding:2px 16px 10px;display:flex;flex-direction:column;gap:10px}.fpt{display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px 6px}.fpt span{font-size:12.5px;color:var(--t2)}.fpt b{font-size:18px;font-weight:800;color:var(--t1)}.fpb{background:var(--line);border-radius:14px;padding:12px 14px}.fph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.fph span{font-size:13px;font-weight:700;color:var(--t1)}.fph b{font-size:14px;font-weight:800;color:var(--t1);white-space:nowrap}.fph+.fpi{padding-top:9px}.mmh{display:flex;align-items:baseline;justify-content:space-between;padding:14px 20px 8px}.mmh b{font-size:17px;font-weight:700;color:var(--t1)}.mmc{font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums}.mmc.full{color:var(--up);font-weight:600}.mmw{padding:0 16px 14px}#mmT{display:block;width:100%;resize:none;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;outline:none;-webkit-appearance:none}.mmb{display:flex;justify-content:center;padding:0 16px 4px}.mmg{width:64px;height:24px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mmg i{width:36px;height:4px;border-radius:2px;background:var(--t3);opacity:.45;pointer-events:none;transition:opacity .15s,background .15s}.mmg.on i{opacity:1;background:var(--blue)}#mmT:focus{border-color:var(--blue)}#mmT::placeholder{color:var(--t3)}.sld{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff9500;margin-right:3px;vertical-align:1px}.srt{display:flex;align-items:baseline;gap:6px}.src{display:inline-flex;align-items:center;gap:1px;font-size:11px;font-weight:600;white-space:nowrap}.src:empty{display:none}.src svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.src.up{color:var(--up)}.src.dn{color:var(--blue)}.wrd{font-size:11px;line-height:1.4;color:var(--t3);padding:0 2px;min-height:0}.wrd:empty{display:none}.wrd:not(:empty){min-height:31px}.wrd b{font-weight:700}.wrd .wro{color:var(--up)}.wrd .wru{color:var(--t2)}.wrd0{color:var(--t3)}.wrda{color:var(--blue);font-weight:600}.wrdt{display:inline-block;overflow:hidden;vertical-align:bottom;width:0;font-style:normal;animation:wrdt 1.2s steps(4) infinite}@keyframes wrdt{to{width:1em}}@media(prefers-reduced-motion:reduce){.wrdt{animation:none;width:auto}}.fvr{display:flex;align-items:center;gap:10px}.fvr .sw{padding:0}.fpoff .fvr>b,.fpoff .fpi{opacity:.4}.fpoff .fph>span{color:var(--t3)}.fpoff .fvr>b,.fpoff .fpi span:last-child{text-decoration:line-through}.fpn{margin-top:6px;font-size:11.5px;color:var(--t3)}.fpi{display:flex;justify-content:space-between;gap:10px;padding:5px 0 0;font-size:12px;color:var(--t2)}.fpi span:last-child{white-space:nowrap}
+.fpg{min-height:62vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 40px;text-align:center}.fpg p{margin:0 0 16px;font-size:14px;color:var(--t2);line-height:1.5}.fpm{padding:2px 16px 10px;display:flex;flex-direction:column;gap:10px}.fpt{display:flex;justify-content:space-between;align-items:baseline;padding:2px 2px 6px}.fpt span{font-size:12.5px;color:var(--t2)}.fpt b{font-size:18px;font-weight:800;color:var(--t1)}.fpb{background:var(--line);border-radius:14px;padding:12px 14px}.fph{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.fph span{font-size:13px;font-weight:700;color:var(--t1)}.fph b{font-size:14px;font-weight:800;color:var(--t1);white-space:nowrap}.fph+.fpi{padding-top:9px}.mmh{display:flex;align-items:baseline;justify-content:space-between;padding:14px 20px 8px}.mmh b{font-size:17px;font-weight:700;color:var(--t1)}.mmc{font-size:11px;color:var(--t3);font-variant-numeric:tabular-nums}.mmc.full{color:var(--up);font-weight:600}.mmw{padding:0 16px 14px}#mmT{display:block;width:100%;resize:none;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;outline:none;-webkit-appearance:none}.mmb{display:flex;justify-content:center;padding:0 16px 4px}.mmg{width:64px;height:24px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.mmg i{width:36px;height:4px;border-radius:2px;background:var(--t3);opacity:.45;pointer-events:none;transition:opacity .15s,background .15s}.mmg.on i{opacity:1;background:var(--blue)}
+#fmm{background:none;border-radius:0;padding:0}#fmm .mmh{padding:6px 24px 6px}#fmm .mmh b{font-size:14px;font-weight:600;color:var(--t2)}#fmm .mmw{padding:0 16px 6px}#fmm #mmT{background:var(--card);border-color:transparent;font-size:14px}#fmm #mmT:focus{border-color:var(--blue)}#fmm .mmb{padding-bottom:12px}#mmT:focus{border-color:var(--blue)}#mmT::placeholder{color:var(--t3)}.sld{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff9500;margin-right:3px;vertical-align:1px}.srt{display:flex;align-items:baseline;gap:6px}.src{display:inline-flex;align-items:center;gap:1px;font-size:11px;font-weight:600;white-space:nowrap}.src:empty{display:none}.src svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.src.up{color:var(--up)}.src.dn{color:var(--blue)}.wrd{font-size:11px;line-height:1.4;color:var(--t3);padding:0 2px;min-height:0}.wrd:empty{display:none}.wrd:not(:empty){min-height:31px}.wrd b{font-weight:700}.wrd .wro{color:var(--up)}.wrd .wru{color:var(--t2)}.wrd0{color:var(--t3)}.wrda{color:var(--blue);font-weight:600}.wrdt{display:inline-block;overflow:hidden;vertical-align:bottom;width:0;font-style:normal;animation:wrdt 1.2s steps(4) infinite}@keyframes wrdt{to{width:1em}}@media(prefers-reduced-motion:reduce){.wrdt{animation:none;width:auto}}.fvr{display:flex;align-items:center;gap:10px}.fvr .sw{padding:0}.fpoff .fvr>b,.fpoff .fpi{opacity:.4}.fpoff .fph>span{color:var(--t3)}.fpoff .fvr>b,.fpoff .fpi span:last-child{text-decoration:line-through}.fpn{margin-top:6px;font-size:11.5px;color:var(--t3)}.fpi{display:flex;justify-content:space-between;gap:10px;padding:5px 0 0;font-size:12px;color:var(--t2)}.fpi span:last-child{white-space:nowrap}
 .fwsum{margin-left:auto;font-size:13px;font-weight:700;color:var(--t2)}.fwc{display:flex;justify-content:center;padding:4px 0 8px}.fwt1{font-size:13px;fill:var(--t3)}.fwt2{font-size:20px;font-weight:800;fill:var(--t1)}.fwg{padding:2px 20px 18px;display:flex;flex-direction:column;gap:9px}.fwl{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--t1)}.fwl i{width:10px;height:10px;border-radius:50%}.fwl span{flex:1}.fwl em{font-style:normal;font-size:12.5px;color:var(--t3)}.fwl b{min-width:42px;text-align:right}.fwl b{font-weight:700}.fwr{display:flex;align-items:center;gap:12px;padding:4px 20px 18px}.fwr .fwc{padding:0;flex:none;width:42%;display:flex;justify-content:center}.fwr svg{width:clamp(108px,33vw,136px);height:auto;aspect-ratio:1;display:block}.fwa{stroke-opacity:1}.fwd{opacity:1}@media(prefers-color-scheme:dark){.fwa{stroke-opacity:var(--o)}.fwd{opacity:var(--o)}}.fwr .fwt1{font-size:18px}.fwr .fwt2{font-size:21px}.fwr .fwg{padding:0;flex:1;min-width:0;gap:10px}.fwr .fwl b{min-width:0;padding-left:8px;font-size:15.5px}@media(max-width:380px){.fwr .fwc{width:38%}.fwr .fwl em{font-size:11.5px}}.fwr .fwl{align-items:center}.fwr .fwn{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.fwr .fwn span,.fwr .fwn em{flex:none;white-space:nowrap}
 .ftw{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:6px 36px 22px}.ftl{min-width:0}.ftv{font-size:24px;font-weight:700;color:var(--t1);line-height:1.15;white-space:nowrap}.fth{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--t3)}.ftp{display:flex;flex-direction:column;gap:6px;width:104px;flex:none}.ftp span{font-size:12px;color:var(--t3);padding-left:2px}.ftp select{appearance:none;-webkit-appearance:none;border:0;border-radius:10px;background:var(--seg);color:var(--t1);font:inherit;font-weight:700;font-size:14px;padding:9px 12px;text-align:center;width:100%}
 @media(max-width:360px){.ftw{padding:6px 28px 22px;gap:10px}.ftv{font-size:22px}.ftp{width:104px}}
 .fpsh{width:100%;text-align:left;border-radius:20px;gap:8px}.fpsh>b{flex:1}.fpsum{font-size:11px;font-weight:400;color:var(--t3);white-space:nowrap}.fpsh[aria-expanded="true"] .fpsum{display:none}.fpsh svg{width:16px;height:16px;fill:none;stroke:var(--t3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;flex:none}.fpsh[aria-expanded="true"] svg{transform:rotate(180deg)}.fpbd[hidden]{display:none}.fpwb[hidden]{display:none}.fwbd[hidden]{display:none}.fnbd[hidden]{display:none}.fpsh .fnx{font-size:11px;font-weight:400;color:var(--t3);white-space:nowrap}.fnb{padding:4px 20px 20px}#fn2w .fnb{padding:2px 16px 16px}#fn2w .a2top{padding-left:0;padding-right:0}#fn2w .a2fs .fst{padding:14px 0 12px}@media(max-width:360px){#fn2w .fnb{padding-left:8px;padding-right:8px}}.axl{display:inline-block;font-size:11.5px;line-height:1.3;white-space:normal;color:var(--t3)}.a2bb{display:flex;gap:8px;margin-top:12px}.a2bb .a2db{margin:0;flex:1;width:auto}.a2db{display:block;width:100%;margin:12px 0 0;padding:11px 0;border:0;border-radius:12px;background:var(--seg);color:var(--t1);font:inherit;font-size:13px;font-weight:600;cursor:pointer;-webkit-appearance:none}.a2d{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)}.a2dp{display:flex;flex-direction:column;width:100%;max-width:760px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);background:var(--card);border-radius:16px;overflow:hidden}.a2dh{position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 44px 10px 16px;border-bottom:1px solid var(--line)}.a2dh b{font-size:16px;color:var(--t1)}.a2dh span{font-size:11px;color:var(--t3)}.a2dx{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:var(--seg);color:var(--t2);font-size:13px;cursor:pointer;-webkit-appearance:none}.a2ds{overflow:auto;-webkit-overflow-scrolling:touch;flex:1}.a2dt{border-collapse:separate;border-spacing:0;font-size:11px;font-variant-numeric:tabular-nums}.a2dt th,.a2dt td{padding:6px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);background:var(--card)}.a2dt th{position:sticky;z-index:1;color:var(--t3);font-weight:500}.a2dt thead tr:first-child th{top:0;color:var(--t2);font-weight:700;text-align:center;border-left:1px solid var(--line)}.a2dt thead tr:nth-child(2) th{top:27px}.a2dt .y{position:sticky;left:0;z-index:2;text-align:left;font-weight:700;color:var(--t1)}.a2dt thead .y{z-index:3}.a2dt td{color:var(--t2)}.a2dt td.m{text-align:left;color:var(--t1)}.a2dt tr.ev td.y{color:var(--blue)}.a2dt tr.yr{cursor:pointer}.a2df td.y small{display:block;font-size:10px;font-weight:400;color:var(--t3)}.a2dt tr.yr.op td{background:var(--bg)}.a2dt .fn{font-weight:700;color:var(--t1)}.a2dt thead th.fn{color:var(--t1)}.a2df thead th{top:0!important;text-align:center!important;border-left:0!important;font-weight:600!important;color:var(--t2)!important}.a2df thead th.y{text-align:center!important}.a2dd td{padding:0;background:var(--bg);text-align:left;white-space:normal}.a2dd td>div{position:sticky;left:0;box-sizing:border-box;width:var(--dw,300px);padding:8px 12px 10px;display:flex;flex-direction:column;gap:6px;font-size:11px;color:var(--t2)}.a2dd td>div>div{display:flex;flex-wrap:wrap;gap:2px 12px}.a2dd b{flex:0 0 100%;font-weight:700;color:var(--t1)}.a2dd em{font-style:normal;color:var(--t3);margin-right:4px}.a2dn{margin:0;padding:10px 16px 14px;font-size:11px;line-height:1.5;color:var(--t3);border-top:1px solid var(--line)}.a2fs{margin:0 0 4px;border-top:1px solid var(--line)}.a2fs .fst{padding:14px 2px 12px}.a2fs .fsb[aria-expanded="false"]{padding-bottom:14px}.a2fs{margin-bottom:0}.a2fs .fbd{padding-bottom:14px}.a2fs+.axh{margin-top:0}.a2hb{display:flex;align-items:center;justify-content:space-between;gap:8px}.a2cb{flex:none;padding:4px 10px;border:0;border-radius:8px;background:var(--seg);color:var(--blue);font:inherit;font-size:11px;font-weight:700;cursor:pointer;-webkit-appearance:none}.a2cw{padding:0 0 4px!important;align-items:flex-start}.a2cw>.ftl{flex:1 1 0}.a2cn{margin:4px 0 0;font-size:11px;color:var(--t3)}.a2cg{padding:0!important}.axh small{font-size:11px;font-weight:400;color:var(--t3);margin-left:4px}.a2dp .axh:first-of-type{border-top:0}#fn2Hd[aria-expanded="false"] .fnx{display:none}#fn2Hd>b{font-size:14px}#fn2Hd{flex-wrap:wrap;row-gap:4px}.a2rt{display:flex;align-items:center;gap:8px;margin-left:auto}.a2sm{font-size:12px;font-weight:700}.a2sm.ok{color:var(--up)}.a2sm.ng{color:var(--blue)}#fwHd[aria-expanded="false"] .fwx{display:none}.a2nm{display:inline-flex;align-self:flex-start;margin-top:6px;padding:2px;border-radius:8px;background:var(--seg)}.a2nm button{padding:4px 10px;border:0;border-radius:6px;background:none;color:var(--t2);font:inherit;font-size:11px;font-weight:600;cursor:pointer;-webkit-appearance:none}.a2nm button.on{background:var(--card);color:var(--t1);box-shadow:0 1px 2px rgba(0,0,0,.08)}.a2t tr.axsub th{padding-left:14px;white-space:nowrap;font-size:12px;color:var(--t3)}.a2t tr.axsub th::before{content:"ㄴ ";color:var(--t3)}.a2t tr.axsub td{font-size:12px;font-weight:500;color:var(--t2)}.a2t tr.axsub>*{border-top:0;padding-top:0}.a2top{padding:2px 2px 14px;align-items:center}.a2r{text-align:left;padding:10px 14px;border-radius:12px;background:var(--bg);min-width:0}.a2s.ok{color:var(--up)}.a2top>.ftl{flex:1 1 0}.a2top>.ftl:not(.a2r){text-align:left;padding-left:6px}.a2s{font-size:15px;font-weight:700}.a2s.ok{color:var(--up)}.a2s.ng{color:var(--blue)}.a2top .wrl{display:flex;align-items:center}.a2top .ftv{font-size:22px;display:flex;align-items:center}.axm{flex-wrap:wrap;row-gap:2px}.axm>span,.axm small,.axm b{white-space:nowrap}.a2ap{white-space:nowrap;flex:none;margin-left:6px;padding:3px 9px;border-radius:8px;border:0;background:var(--seg);color:var(--blue);font:inherit;font-size:11px;font-weight:700;align-self:center;cursor:pointer;-webkit-appearance:none}.a2ap.on{color:var(--t3);cursor:default}.axm{display:flex;align-items:baseline;gap:8px;margin:0 2px 12px;font-size:12px;color:var(--t2)}.axm>span{display:flex;align-items:center}.axm b{font-size:15px;color:var(--t1)}.axm small{margin-left:auto;font-size:11.5px;color:var(--t3)}.axup{color:var(--up,#f04452)}.axdn{color:var(--blue)}.a2v{display:flex;flex-direction:column;gap:3px;margin:0 0 12px;padding:12px 14px;border-radius:12px;background:var(--bg)}.a2v b{font-size:15px}.a2v span{font-size:12px;color:var(--t2)}.a2v.ok b{color:var(--up)}.a2v.ng b{color:var(--blue)}.axt.a2t th:first-child{width:50%}#totalChart,#compChart{touch-action:pan-y}.axg{position:relative}.axg svg,.asg svg{touch-action:pan-y;-webkit-user-select:none;user-select:none}.axtb{cursor:pointer}.axg.dim .axtb:not(.sel) rect{opacity:.35}.axtip{position:absolute;top:-6px;display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:9px;background:var(--t1);color:var(--card);font-size:11px;line-height:1.35;white-space:nowrap;pointer-events:none;z-index:3;box-shadow:0 4px 12px rgba(0,0,0,.18)}.axtip b{font-weight:600;opacity:.75}.axtip .axtt{font-size:12.5px;font-weight:700}.axtip i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:0}.axbh{cursor:pointer}.axbsel line{stroke:var(--t1);stroke-width:1;stroke-dasharray:2 2}.axbsel circle{stroke:var(--card);stroke-width:1.2}.axt{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}.axt th,.axt td{padding:7px 2px;text-align:right;font-weight:500;white-space:nowrap}.axt th:first-child{text-align:left;color:var(--t3);font-weight:500;width:34%;white-space:normal}.axt thead th{color:var(--t3);font-size:12px}.axt thead th.on,.axt td.on{color:var(--t1);font-weight:700}.axt td{color:var(--t3)}.axt tr+tr th,.axt tr+tr td{border-top:1px solid var(--line)}.axt tr.axk td{font-size:13.5px}.axt tr.axk td.on{color:var(--t1)}.axn{margin:12px 2px 0;font-size:11px;color:var(--t3);line-height:1.5}.axs{padding:0 2px;margin:2px 0 14px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;color:var(--t2);line-height:1.4}.axs em{font-style:normal;color:var(--t3);display:inline-block;width:50px;flex:none}.axs div{display:flex}.axs b{color:var(--t1);font-weight:700}.axh{margin:20px 0 8px;padding:16px 2px 0;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--t1)}.axh small{font-size:11px;font-weight:400;color:var(--t3);margin-left:4px}.axa th:first-child{width:46%}.axg svg{display:block;width:100%;height:auto}.axbar{fill:var(--t3);opacity:.7}.axgl{stroke:var(--line);stroke-width:1}.axhl{stroke:var(--t2);stroke-width:1.2;stroke-dasharray:4 3}.axar{opacity:.75}.axli::after{background:var(--c)!important}.axg .asl{margin-top:4px}.fpsh .fpx{font-size:11px;color:var(--t3)}.fpsh[aria-expanded="false"] .fpx{display:none}.fpsh .inf{font-size:9px;line-height:9px}.fpsh .fpsm2,.fpsh .fpsum{font-size:11px;font-weight:400;color:var(--t3);white-space:nowrap}#fpPh,#fwHd{flex-wrap:nowrap}#fpPh>b,#fwHd>b{flex:1 0 auto}@media(max-width:380px){#fpPh,#fwHd{gap:5px}.fpsh .fpsm2,#fwHd .fpsum{letter-spacing:-.3px}}.fpsh[aria-expanded="false"]{padding-bottom:12px}
 .wrs{display:flex;align-items:center;justify-content:space-between;background:var(--seg);border-radius:10px;padding:3px}.wrs b{font-size:14px;font-weight:700;color:var(--t1)}.wrl{font-size:12px;color:var(--t3);margin-bottom:4px}#fwr .ftp,#fterm .ftp,#fsm .ftp,#fmx .ftp{width:124px}#fsm .ftv,#fmx .ftv{font-size:21px}.fsub .fcw{padding-top:2px}#fwr .ftw{padding-bottom:12px}#fwr .fcw{padding-bottom:22px}.fcs{font-size:12.5px;color:var(--t2);line-height:1.3}.fcw .wrl{margin-bottom:1px;line-height:1.3}.fst span{font-size:11px;font-weight:400;color:var(--t3)}.srp{margin-top:2px;font-size:12.5px;font-weight:500;color:var(--t2)}.srp[hidden]{display:none}.wrx{display:block;font-style:normal;font-size:11px}.wrs b{padding:0 4px}.wrs button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;width:28px;height:30px;border-radius:8px;font-size:18px;line-height:1;color:var(--t2);background:var(--card)}
-#fsm .ftw,#fmx .ftw{padding-bottom:4px}.sra2{stroke:var(--t3);stroke-width:1}.sra3{fill:var(--t3)}.asg{position:relative;padding:0 16px 22px}#vbN .vbh{color:var(--blue)}.slr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 16px 2px;font-size:12px;color:var(--t3)}.hyr{display:flex;align-items:center;gap:8px}.slr b{font-size:13px;font-weight:700;color:var(--t1);white-space:nowrap}.slr .hys{width:auto;flex:none;gap:3px;padding:2px;border-radius:8px}.slr .hys button{width:30px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0}.slr .hys svg{width:11px;height:11px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;pointer-events:none}.slh{padding:6px 16px 4px;font-size:12px;color:var(--t3)}.slb{display:flex;gap:4px;padding:0 16px 8px}.slo{flex:1;min-width:0;height:38px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;border-radius:8px;background:var(--seg);border:1.5px solid transparent;font:inherit;font-size:11px;font-weight:600;color:var(--t2);white-space:nowrap;cursor:pointer;-webkit-appearance:none}.slo b{font-size:12px;font-weight:700;color:var(--t1)}.slo.dn b{color:var(--up)}.slo.on{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.slo.on b{color:var(--blue)}@media(max-width:360px){.slr{padding-left:8px;padding-right:8px}.slh{padding-left:8px;padding-right:8px}.slb{padding:0 8px 8px;gap:3px}.slo{font-size:10.5px}.slo b{font-size:11.5px}}.asg svg{display:block;width:100%;height:auto}.srt{font-size:10px;fill:var(--t3)}.srs{font-size:10px;font-weight:700;fill:var(--t3)}.srb{fill:var(--seg);opacity:.55}.ssb{fill:#f5a524;opacity:.22}.ssd{stroke:#f5a524;stroke-width:1.4;stroke-dasharray:3 2}.ssl2{fill:#f5a524;font-size:9px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:2.5px;stroke-linejoin:round}.slq{fill:#f04452;opacity:.75}.slv{fill:#ff8ab4;opacity:.75}.asl{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11px;color:var(--t3)}.asl em{font-style:normal;color:var(--t2);font-weight:600}.asl span{display:flex;align-items:center;gap:4px}.asl i{position:relative;overflow:hidden;width:10px;height:10px;border-radius:3px;--c:#12b76a}.asl i::before,.asl i::after{content:"";position:absolute;inset:0}.asl i::before{background:var(--seg);opacity:.55}.asl i::after{background:var(--c)}.slc{fill:#12b76a;opacity:.7}#fst .gfg,#fsx .gfg{grid-template-columns:1fr 1fr;gap:4px;padding:0;width:100%}#fst .gfg .sso,#fsx .gfg .sso{padding:9px 2px;font-size:12.5px}.sll{opacity:.75}#srG .srb{opacity:.28}#srG .srs{opacity:.55;font-weight:600}#fsm .asg{padding-bottom:10px}.nsbb{padding:0 16px 18px}.asl .lc::after{opacity:.7}.asl .lv::after{--c:#ff8ab4;opacity:1}.asl .lq::after{--c:#f04452;opacity:1}.sra{font-size:9px;fill:var(--t3);opacity:.75}.sro{fill:var(--card);stroke-width:1.6}.srv{font-size:9.5px;font-weight:700;fill:var(--t2)}.srd{stroke:var(--t4,var(--t3));stroke-width:1;stroke-dasharray:3 3;opacity:.6}.srx{stroke:var(--line);stroke-width:1}@media(max-width:360px){.asg{padding:0 8px 22px}}#srH{width:auto;min-width:126px;font-size:12px;color:var(--t3);white-space:nowrap}#srH .wrl{margin-bottom:6px;line-height:1.3}#srH .srk:last-child{margin-bottom:0}@media(max-width:360px){#srH{min-width:0}#srH .srk{gap:4px}#srH .srk span{width:38px;gap:3px;font-size:12.5px}#srH .srk b{min-width:38px;font-size:12px}#srH .srk em{font-size:10.5px}}.srk em{font-style:normal;font-size:11px;color:var(--t3)}.srk{display:flex;align-items:baseline;gap:8px;line-height:1.35;margin-bottom:5px}#srH .srk{gap:6px}.srk span{display:flex;align-items:baseline;gap:5px;width:41px;flex:none;font-size:13px;color:var(--t2)}.srk span i{width:6px;height:6px;border-radius:50%;flex:none;align-self:center}#srH .srk b{font-size:12.5px;font-weight:700;color:var(--t1);line-height:1.35;min-width:0}#fsm .ftp:has(#srH){width:auto;align-self:flex-start}#srP{white-space:nowrap;overflow:visible;position:relative;z-index:1}.srh b{font-size:14px;font-weight:700;color:var(--t1)}#fst .ftw{align-items:center;padding-top:6px}#fst .ftv{font-size:17px}#fst .fgh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px 0}#fst .fgh b{font-size:13px;font-weight:700;color:var(--t2)}#fst .fgh span{font-size:11px;color:var(--t3)}#fst .fgh.g2{border-top:1px dashed var(--line);margin:4px 16px 0;padding:14px 0 0}@media(max-width:360px){#fst .fgh{padding-left:8px;padding-right:8px}#fst .fgh.g2{margin-left:8px;margin-right:8px;padding-left:0;padding-right:0}}#fst .ftp{width:146px}#fst .wrs button{width:25px}#fst .wrs b{font-size:13px;padding:0;white-space:nowrap}#fst .ftv{font-size:16px}
+#fsm .ftw,#fmx .ftw{padding-bottom:4px}.sra2{stroke:var(--t3);stroke-width:1}.sra3{fill:var(--t3)}.asg{position:relative;padding:0 16px 22px}#vbN .vbh{color:var(--blue)}.slr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 16px 2px;font-size:12px;color:var(--t3)}.hyr{display:flex;align-items:center;gap:8px}.slr b{font-size:13px;font-weight:700;color:var(--t1);white-space:nowrap}.slr .hys{width:auto;flex:none;gap:3px;padding:2px;border-radius:8px}.slr .hys button{width:30px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;padding:0}.slr .hys svg{width:11px;height:11px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;pointer-events:none}.slh{padding:6px 16px 4px;font-size:12px;color:var(--t3)}.slb{display:flex;gap:4px;padding:0 16px 8px}.slo{flex:1;min-width:0;height:38px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;border-radius:8px;background:var(--seg);border:1.5px solid transparent;font:inherit;font-size:11px;font-weight:600;color:var(--t2);white-space:nowrap;cursor:pointer;-webkit-appearance:none}.slo b{font-size:12px;font-weight:700;color:var(--t1)}.slo.dn b{color:var(--up)}.slo.on{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.slo.on b{color:var(--blue)}@media(max-width:360px){.slr{padding-left:8px;padding-right:8px}.slh{padding-left:8px;padding-right:8px}.slb{padding:0 8px 8px;gap:3px}.slo{font-size:10.5px}.slo b{font-size:11.5px}}.asg svg{display:block;width:100%;height:auto}.srt{font-size:10px;fill:var(--t3)}.srs{font-size:10px;font-weight:700;fill:var(--t3)}.srb{fill:var(--seg);opacity:.55}.ssb{fill:#f5a524;opacity:.22}.ssd{stroke:#f5a524;stroke-width:1.4;stroke-dasharray:3 2}.ssl2{fill:#f5a524;font-size:8px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:2.5px;stroke-linejoin:round}.slq{fill:#f04452;opacity:.75}.slv{fill:#ff8ab4;opacity:.75}.asl{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:4px 12px;margin-top:4px;font-size:11px;color:var(--t3)}.asl em{font-style:normal;color:var(--t2);font-weight:600}.asl span{display:flex;align-items:center;gap:4px}.asl i{position:relative;overflow:hidden;width:10px;height:10px;border-radius:3px;--c:#12b76a}.asl i::before,.asl i::after{content:"";position:absolute;inset:0}.asl i::before{background:var(--seg);opacity:.55}.asl i::after{background:var(--c)}.slc{fill:#12b76a;opacity:.7}#fst .gfg,#fsx .gfg{grid-template-columns:1fr 1fr;gap:4px;padding:0;width:100%}#fst .gfg .sso,#fsx .gfg .sso{padding:9px 2px;font-size:12.5px}.sll{opacity:.75;stroke:#e6e9ec;stroke-width:.7;stroke-linejoin:round}@media(prefers-color-scheme:dark){.sll{stroke:#c9cdd3;stroke-opacity:.55}}#fsm .asg{padding-bottom:10px}.nsbb{padding:0 16px 18px}.asl .lc::after{opacity:.7}.asl .lv::after{--c:#ff8ab4;opacity:1}.asl .lq::after{--c:#f04452;opacity:1}.sra{font-size:9px;fill:var(--t3);opacity:.75}.sro{fill:var(--card);stroke-width:1.6}.srv{font-size:9.5px;font-weight:700;fill:var(--t2)}.srvb{font-size:8.5px;paint-order:stroke;stroke:var(--card);stroke-width:2.5px;stroke-linejoin:round}.srd{stroke:var(--t4,var(--t3));stroke-width:1;stroke-dasharray:3 3;opacity:.6}.srx{stroke:var(--line);stroke-width:1}@media(max-width:360px){.asg{padding:0 8px 22px}}#srH{width:auto;min-width:126px;font-size:12px;color:var(--t3);white-space:nowrap}#srH .wrl{margin-bottom:6px;line-height:1.3}#srH .srk:last-child{margin-bottom:0}@media(max-width:360px){#srH{min-width:0}#srH .srk{gap:4px}#srH .srk span{width:38px;gap:3px;font-size:12.5px}#srH .srk b{min-width:38px;font-size:12px}#srH .srk em{font-size:10.5px}}.srk em{font-style:normal;font-size:11px;color:var(--t3)}.srk{display:flex;align-items:baseline;gap:8px;line-height:1.35;margin-bottom:5px}#srH .srk{gap:6px}.srk span{display:flex;align-items:baseline;gap:5px;width:41px;flex:none;font-size:13px;color:var(--t2)}.srk span i{width:6px;height:6px;border-radius:50%;flex:none;align-self:center}#srH .srk b{font-size:12.5px;font-weight:700;color:var(--t1);line-height:1.35;min-width:0}#fsm .ftp:has(#srH){width:auto;align-self:flex-start}#srP{white-space:nowrap;overflow:visible;position:relative;z-index:1}.srh b{font-size:14px;font-weight:700;color:var(--t1)}#fst .ftw{align-items:center;padding-top:6px}#fst .ftv{font-size:17px}#fst .fgh{display:flex;justify-content:space-between;align-items:baseline;padding:12px 16px 0}#fst .fgh b{font-size:13px;font-weight:700;color:var(--t2)}#fst .fgh span{font-size:11px;color:var(--t3)}#fst .fgh.g2{border-top:1px dashed var(--line);margin:4px 16px 0;padding:14px 0 0}@media(max-width:360px){#fst .fgh{padding-left:8px;padding-right:8px}#fst .fgh.g2{margin-left:8px;margin-right:8px;padding-left:0;padding-right:0}}#fst .ftp{width:146px}#fst .wrs button{width:25px}#fst .wrs b{font-size:13px;padding:0;white-space:nowrap}#fst .ftv{font-size:16px}
 @media(max-width:360px){#fwr .ftp,#fterm .ftp,#fsm .ftp,#fmx .ftp{width:116px}#fst .ftp{width:136px}#fst .wrs button{width:22px}#fst .wrs b{font-size:12px}#fwr .ftv,#fterm .ftv{font-size:20px}#fsm .ftv,#fmx .ftv{font-size:19px}}
 .fsub:not(.fs1){border-top:1px solid var(--line);margin:0 20px}.fsub:not(.fs1) .ftw{padding-left:16px;padding-right:16px}.fst{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 36px 0;font-size:14px;font-weight:700;color:var(--t1)}.fsub:not(.fs1) .fst{padding:16px 16px 0}button.fsb{width:100%;align-items:center;text-align:left;background:none;border:0;font-family:inherit;cursor:pointer;-webkit-appearance:none}.fsb>b{flex:1;font-size:14px;font-weight:700;color:var(--t1);white-space:nowrap}.fsb .fss{text-align:right;line-height:1.35}.fss{display:none;font-size:12px;font-weight:600;color:var(--t2)}.fsb[aria-expanded="false"] .fss{display:block}.fsb svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--t3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}.fsb[aria-expanded="true"] svg{transform:rotate(180deg)}.fsub .fsb[aria-expanded="false"]{padding-bottom:16px}.fbd[hidden]{display:none}#ssW[hidden]{display:none}.ssh{padding:12px 16px 6px;font-size:12px;color:var(--t3)}.ssg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 16px}.sso{padding:8px 4px;border-radius:10px;background:var(--seg);border:1.5px solid transparent;font:inherit;font-size:12.5px;font-weight:600;color:var(--t2);white-space:nowrap;cursor:pointer;-webkit-appearance:none}.sso.on{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.ssr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 0}.ssr[hidden]{display:none}.ssr>span{font-size:12px;color:var(--t3)}.mxtb td.mxb1{font-weight:700}@media(max-width:360px){.ssh,.ssr{padding-left:8px;padding-right:8px}.ssg{padding:0 8px;gap:4px}.sso{font-size:11.5px}}#fmx .mxap{margin-left:8px;padding:3px 9px;border-radius:8px;border:0;background:var(--seg);color:var(--blue);font:inherit;font-size:11px;font-weight:700;vertical-align:middle;cursor:pointer;-webkit-appearance:none}#fmx .mxap.on{color:var(--t3)}#fmx .mxap:disabled{opacity:.4;cursor:default}#fmx .mxap:active{filter:brightness(.8)}.mxb{transition:background-color .03s linear;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.mxb:active,.mxb.pr{background:#1b64da;transition-duration:0s}.mxtb td small{display:block;font-size:10px;line-height:1.2;color:var(--t3);font-weight:400;margin-top:1px}#fmx .ftw>.ftl{flex:1 1 0;min-width:0}#fmx .mxr2{text-align:left}#fmx .mxr2 .wrl{white-space:normal;line-height:1.3}#fmx .mxr2 .ftv,#fmx .mxr2 .srp{white-space:nowrap}@media(max-width:360px){#fmx .ftw{gap:6px}}#fmx .mxr{justify-content:space-between;gap:12px}#fmx .fbd{padding-bottom:20px}.mxg{display:flex;gap:6px}.mxr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px 0}.mxr>span{font-size:12px;color:var(--t3);white-space:nowrap}.mxo{white-space:nowrap;padding:6px 10px;border-radius:9px;background:var(--seg);border:1.5px solid transparent;font:inherit;font-size:12px;font-weight:600;color:var(--t2);cursor:pointer;-webkit-appearance:none}.mxo.on{border-color:var(--blue);color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.mxb{display:block;width:calc(100% - 32px);margin:12px 16px 8px;padding:11px 0;border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;-webkit-appearance:none}.mxe{margin:0;padding:8px 16px 0;font-size:12px;color:var(--t3);text-align:center}.mxe[hidden]{display:none}#fmx .srp .up{color:var(--up)}#fmx .srp .dn{color:var(--down)}.mxtb{width:calc(100% - 32px);margin:4px 16px 0;border-collapse:collapse;font-size:12px}.mxtb th{font-weight:500;color:var(--t3);text-align:right;padding:6px 2px;border-bottom:1px solid var(--line)}.mxtb td{text-align:right;padding:7px 2px;color:var(--t1);font-variant-numeric:tabular-nums;white-space:nowrap}.mxtb th:first-child,.mxtb td:first-child{text-align:left}.mxtb tr.on td:first-child{font-weight:700}.mxtb td.up{color:var(--up)}.mxtb td.dn{color:var(--down)}@media(max-width:360px){.mxr,.mxe{padding-left:8px;padding-right:8px}.mxr>span{font-size:11px}.mxb{width:calc(100% - 16px);margin-left:8px;margin-right:8px}.mxtb{width:calc(100% - 16px);margin-left:8px;margin-right:8px;font-size:11px}.mxo{padding:6px 6px;font-size:11.5px}.mxg{gap:3px}.mxr>span{font-size:11px}}.sxg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px 4px}.sxo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px;border-radius:12px;background:var(--seg);border:1.5px solid transparent;font-family:inherit;color:var(--t1);cursor:pointer;-webkit-appearance:none}.sxo b{font-size:14px;font-weight:700}.sxo span{font-size:11px;color:var(--t3)}.sxo.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}.sxo.on b{color:var(--blue)}.sxn{margin:0;padding:4px 16px 14px;font-size:11px;color:var(--t3)}#sxN:has(+#vbW:not([hidden])){padding-bottom:0}#vbW .ssh{padding-top:10px}@media(max-width:360px){.sxg{padding-left:8px;padding-right:8px;gap:6px}.sxo{padding:9px 10px}.sxo span{font-size:10.5px}.sxn{padding-left:8px;padding-right:8px}}.ftp small{font-size:9.5px;color:var(--t3);opacity:.9;margin-left:3px;letter-spacing:-.3px}.ftp small.rtn{display:inline-block;white-space:nowrap}#frt .fth b{color:var(--t1);font-weight:700}#fst .ftp>span:first-child,#frt .ftp>span:first-child{white-space:nowrap;letter-spacing:-.3px}#fst .ftp>span.rtl,#frt .ftp>span.rtl{white-space:normal}@media(max-width:360px){.ftp small{font-size:9px;margin-left:2px}}.fsub .ftw{align-items:flex-start;padding-top:9px}#fsm .ftp,#fmx .ftp{align-self:center}
 @media(max-width:360px){.fst{padding-left:28px}.fsub:not(.fs1) .fst{padding-left:8px}.fsub:not(.fs1) .ftw{padding-left:8px;padding-right:8px}#fwr .ftv{font-size:19px}}
@@ -66,7 +67,7 @@ header h1{font-size:20px;margin:0;font-weight:700}
 #track.drag{transition:none}
 .pane{flex:0 0 100%;min-width:0;height:0;overflow:hidden}
 .pane.on,.pane.near{height:auto;overflow:visible}
-.cbox.short{height:90px}
+.cbox.short{height:140px}.cbox.stj{height:236px;margin:6px 16px 4px}
 .rct{display:flex;align-items:center;gap:6px}.rct b{font-size:15px}.rct .pill{font-style:normal;font-size:12px;padding:2px 8px}
 .rcb{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:2px 20px 8px;background:var(--line)}.rcb i{display:block;height:100%}
 .rcs{display:grid;gap:6px;padding:0 16px}.rcs>div{background:var(--line);border-radius:10px;padding:7px 8px;min-width:0}
@@ -152,7 +153,7 @@ header h1{font-size:20px;margin:0;font-weight:700}
 .pli-r{display:flex;align-items:center;gap:8px;flex:none}
 .pli-v{color:var(--t3);font-size:12px}
 .pli-p{font-weight:700;min-width:44px;text-align:right}
-.total{font-size:28px;font-weight:800;margin:0 0 2px;line-height:1.2}
+.total{font-size:28px;font-weight:800;margin:0 0 2px;line-height:1.2}.total.mk{letter-spacing:.16em}
 .pl{font-size:15px;font-weight:600}
 .up{color:var(--up)}.dn{color:var(--down)}.fl{color:var(--t3)}
 .alloc{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:14px 20px 0;gap:2px}
@@ -221,6 +222,7 @@ button.sh{width:100%;text-align:left;cursor:pointer;border-radius:20px 20px 0 0}
 .sp3{grid-template-columns:104px 1fr 100px}@media(max-width:360px){.sp3{grid-template-columns:96px 1fr 88px}}
 .pc .cap,.pc .cap.cr span,.pc .cap.cr b{letter-spacing:-.8px}.pc .cap.cr{flex-wrap:nowrap;gap:2px}.tile.pc:has(.cr){padding-left:7px;padding-right:7px}.pc .cap.cr b{margin-left:auto}
 html,body{height:100%;overflow:hidden}
+.pcl,.pcr{display:contents}
 #sc,#side,#app>.lt{scrollbar-width:none;-ms-overflow-style:none}#sc::-webkit-scrollbar,#side::-webkit-scrollbar,#app>.lt::-webkit-scrollbar{display:none}
 #app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;padding-bottom:0}
 .top{position:sticky;top:0;z-index:5;flex:none} /* iOS 26+ 홈화면 앱 상단 블러 방지: 상단 중앙에 꽉 찬 불투명 sticky 요소가 있어야 함 */.lt{flex:none}
@@ -479,8 +481,8 @@ html,body{height:100%;overflow:hidden}
 #side{display:none}
 @media(min-width:1024px){
  #app{max-width:none;display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);--side:clamp(390px,25vw,480px)}
- #app>.top{grid-column:1/-1;border-bottom:1px solid var(--line)}
- #app>.lt{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px 12px;border-right:1px solid var(--line);overflow-y:auto}
+ #app>.top{grid-column:1/-1;border-bottom:1px solid var(--pcl,#d1d6db)}
+ #app>.lt{grid-column:1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:16px 12px;border-right:1px solid var(--pcl,#d1d6db);overflow-y:auto}
  #lview{display:flex;flex-direction:column;gap:4px;background:none;padding:0}
  #lview>i{display:none}
  #lview button{justify-content:flex-start;gap:10px;padding:11px 12px;border-radius:10px;font-size:14px;min-width:0}
@@ -490,16 +492,26 @@ html,body{height:100%;overflow:hidden}
  #app>.lt .cpb{margin:auto 0 0;padding:8px 12px;text-align:left}
  #sc{grid-column:2;grid-row:2;display:grid;grid-template-columns:minmax(0,1fr) var(--side);align-items:start;container-type:size}
  #app>#sc{padding-bottom:0}
+ #pnlp>.pcl,#pnlp>.pcr{display:block;min-width:0}
  #pager{grid-column:1;grid-row:1;overflow:visible;touch-action:auto;padding-bottom:32px}
  .pane:not(#list){padding-bottom:0}#side>#note{padding-bottom:16px}
  #side{padding-bottom:16px;box-sizing:border-box}
  #track{display:block;transform:none!important;transition:none}
  #track>.pane{display:none;height:auto;overflow:visible}
  #app[data-tab="chart"] #charts,#app[data-tab="pnl"] #pnlp,#app[data-tab="fire"] #firep{display:block}
- #side{display:block;grid-column:2;grid-row:1;position:sticky;top:0;height:100cqh;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--line)}
+ #side{display:block;grid-column:2;grid-row:1;position:sticky;top:0;height:100cqh;overflow-y:auto;overscroll-behavior:contain;border-left:1px solid var(--pcl,#d1d6db)}
  #side>#list{display:block;height:auto;overflow:visible}
  #side>#note[hidden]{display:block}
+ .asg .srt,.asg .srs{font-size:calc(10px*var(--ssc,1))}.asg .sra{font-size:calc(9px*var(--ssc,1))}.asg .ssl2{font-size:calc(8px*var(--ssc,1))}.asg .srvb{font-size:calc(8.5px*var(--ssc,1))}.asg .srv{font-size:calc(9.5px*var(--ssc,1))}
 }
+/* 태블릿: 상단 접기/펼치기는 상단과 본문 사이 구분선 가운데 작은 탭으로 */
+.cpt{display:none}
+@media(min-width:1024px){#app>.top{position:relative;z-index:3}#app>.lt .cpb{display:none}.cpt{display:flex;align-items:center;justify-content:center;position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);width:44px;height:22px;padding:0;border-radius:11px;background:var(--card);border:1px solid var(--pcl,#d1d6db);color:var(--t3);-webkit-tap-highlight-color:transparent}.cpt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#app.cp .cpt svg{transform:rotate(180deg)}}
+@media(min-width:1024px){#firep .fptop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}#firep .fptop>.sec{min-width:0}#firep .fptop>.sec:first-child{margin-right:0}#firep .fptop>.sec:last-child{margin-left:0}#firep .fptop .fwr .fwc{width:38%}#firep .fptop .fwr .fwl b{padding-left:14px}}
+/* 태블릿: 인출 계획 카드 안을 좌우로 — 왼쪽 설정들, 오른쪽 자산 수명, 초기화 줄은 맨 아래 */
+@media(min-width:1024px){#firep .fpcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}#firep .fpcL,#firep .fpcR{min-width:0}#firep .fpcR{border-left:1px solid var(--pcl,#d1d6db)}#firep .fpcR>.fsub{border-top:0}}
+/* 메인이 충분히 넓을 때(1280px~): 분석 탭은 왼쪽에 카드 2개, 나머지는 오른쪽에 쌓아요 */
+@media(min-width:1280px){#app[data-tab="pnl"] #track>#pnlp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}#pnlp .pcl>.sec{margin-right:0}#pnlp .pcr>.sec{margin-left:0}}
 #fst .ftw:has(#haUp){position:relative;padding-top:16px}
 #fst .ftw:has(#haUp)::before{content:"";position:absolute;top:0;left:8px;right:8px;height:1px;background:var(--line)}
 .fpn.fpnt{margin:10px 0 0;padding:0 20px 16px}
@@ -521,6 +533,8 @@ html,body{height:100%;overflow:hidden}
 .g3 .uxt.off>:not(.nm){opacity:.35}.g3 .uxt.off .nm small{opacity:.5}
 .row .nm b{font-size:14px}
 .sec.tl0{background:none;box-shadow:none;border-radius:0;padding:0}.tl0 .tiles{padding:0;gap:8px}.tl0 .tile{background:var(--card);border-radius:18px;padding:12px 6px}.tl0 .tile b{margin-top:3px}
+.tiles.t4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tiles.t4 .tile{padding:10px 2px}.tiles.t4 .tile span{font-size:10px;letter-spacing:-.4px}.tiles.t4 .tile b{font-size:13px;letter-spacing:-.4px}.tiles.t4 .tile em{font-size:11px}
+@media(min-width:1024px){.tiles.t4 .tile{padding:12px 6px}.tiles.t4 .tile span{font-size:11px;letter-spacing:0}.tiles.t4 .tile b{font-size:15px;letter-spacing:0}.tiles.t4 .tile em{font-size:12px}}
 #scb2 .scw,#scb2 .scl{display:none}
 .scst{display:flex;gap:6px;margin-top:10px}.scst button{flex:1;height:30px;border-radius:10px;background:var(--seg);color:var(--t2);font-size:12.5px;font-weight:600;-webkit-tap-highlight-color:transparent}.scst button:active{opacity:.6}
 .scfw{display:inline-flex;align-items:center;gap:6px;min-width:0}.scrs.fxr3{position:static;transform:none;width:22px;height:22px;border-radius:50%;padding:0;display:grid;place-items:center;flex:none}.scrs.fxr3[hidden]{display:none}.scrs.fxr3{background:none;color:var(--t2);width:26px;height:26px;margin-left:-2px}.scrs.fxr3 svg{width:15px;height:15px;stroke-width:2.6}.scrs.fxr3:active{opacity:.5}
@@ -616,7 +630,7 @@ html,body{height:100%;overflow:hidden}
 </div>
 
 <div id="app">
-  <div class="top">
+  <div class="top"><button type="button" class="cpt" id="cpTab" aria-label="상단 정보 접기" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 15 12 9 18 15"/></svg></button>
   <header>
     <div><h1>우리집 주식</h1><div class="sub" id="upd">불러오는 중</div></div>
     <div class="hb"><button class="rf" data-shimg id="shBtn" aria-label="이미지 공유"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
@@ -695,14 +709,14 @@ const SNAPSHOT_CHART=`,필터 일시,필터 날짜별 금액,전고점,일(day),
 const SNAPSHOT_OTHER=`오늘의 섹터별 자산변동,,,주식 순입금액,비밀번호,섹터구분코드,,,주요 지표,,오늘의 총 평가금액 변동,,지표가 되는 해외주식종목의 하루 변동 및 고점/저점 ($),,,,,,파이어 자산금액
 ,,,,,,,,,,,,,,,,,,
 섹터구분,값,퍼센티지,,,코드,이름,정렬,이름,값,값,퍼센티지,티커,이름,값,퍼센티지,고점,저점,
-A+B,"2,627,676.19",1.44%,"₩295,615,604",1122,A,나스닥100,1,달러/원 환율,1326.08,"1,987,235.94",0.67%,VOO,S&P500,679.33,6.49,718.47,578.46,"₩1,408,000,000"
-C,"-499,476.62",-0.61%,,,B,S&P500,2,달러/원 환율-변동퍼센티지,-0.17,,,QQQ,나스닥100,670.01,11.86,762.86,555.6,
-D,"8,677.13",0.09%,,,C,가치주,3,나스닥100,24800.047,,,SCHD,미국배당주,35.33,-0.11,36.38,27.21,
-E,"-149,640.76",-0.62%,,,D,소액 투자,4,나스닥100-변동퍼센티지,1.31,,,VTV,가치주,223.84,0.54,231.07,188.27,
-,,,,,E,현금성 자산,5,나스닥100선물,27264.75,,,QLD,나스닥100 2x,75.98,2.63,101.62,56.6,
-,,,,,,,,나스닥100선물-변동퍼센티지,-1.08,,,BRK.B,버크셔 헤서웨이,573.72,-0.4,596.92,464.01,
-,,,,,,,,,,,,WMT,월마트,127.35,-2.68,135.16,102.15,
-,,,,,,,,,,,,GOOGL,알파벳,299.98,4.82,408.61,262.73,`;
+A+B,"-1,044,570.62",-0.56%,"₩295,615,604",1122,A,나스닥100,1,달러/원 환율,1323.08,"-1,685,831.20",-0.56%,VOO,S&P500,679.17,-0.16,718.47,578.46,"₩1,408,000,000"
+C,"-564,558.39",-0.69%,,,B,S&P500,2,달러/원 환율-변동퍼센티지,-0.24,,,QQQ,나스닥100,666.26,-3.86,762.86,555.6,
+D,"29,223.09",0.31%,,,C,가치주,3,S&P500,7401.26,,,SCHD,미국배당주,35.6,0.27,36.38,27.21,
+E,"-105,925.28",-0.44%,,,D,소액 투자,4,S&P500-변동퍼센티지,-0.04,,,VTV,가치주,225.14,1.3,231.07,188.87,
+,,,,,E,현금성 자산,5,나스닥100,24689.012,,,QLD,나스닥100 2x,75.11,-0.87,101.62,56.6,
+,,,,,,,,나스닥100-변동퍼센티지,-0.45,,,BRK.B,버크셔 헤서웨이,575.96,1.63,596.92,464.01,
+,,,,,,,,나스닥100선물,27330.25,,,WMT,월마트,126.64,-0.71,135.16,102.15,
+,,,,,,,,나스닥100선물-변동퍼센티지,-0.31,,,GOOGL,알파벳,291.63,-8.35,408.61,262.73,`;
 
 const $=id=>document.getElementById(id);
 const COLORS=["#3182f6","#6b5cf6","#13b5a3","#f59f00","#f04452","#4e5968"];
@@ -830,8 +844,8 @@ function parseOtherInfo(text,noSave){
 const won=v=>Math.round(v).toLocaleString("ko-KR")+"원";
 const dol=v=>"$"+v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 // 금액 숨김: 통화 표기(원, $)는 유지. 평가금액은 원화 기준 규모로 개수 결정(천만원 미만 2개, 천만원대 3개, 1억 이상 4개), 평가손익은 항상 2개
-const mkV=k=>"🤫".repeat(Math.abs(k)>=1e8?4:Math.abs(k)>=1e7?3:2);
-const mkP="🤫🤫";
+const mkV=k=>"▢".repeat(Math.abs(k)>=1e8?4:Math.abs(k)>=1e7?3:2);
+const mkP="▢▢";
 const swV=v=>showAmt?won(v):mkV(v)+"원";
 const money=v=>showAmt?(cur==="KRW"?won(v):dol(v)):(cur==="KRW"?mkV(v)+"원":"$"+mkV(v));
 const moneyP=v=>showAmt?money(v):(cur==="KRW"?mkP+"원":"$"+mkP);
@@ -918,7 +932,7 @@ function drawTotalChart(){
    animation:false,
    layout:{padding:{right:6,top:6}},
    interaction:{mode:"index",intersect:false},
-   events:["mousemove","mouseout","click","touchstart","touchmove"],
+   events:CH_EV,
    plugins:{
     legend:{display:false},
     tooltip:{
@@ -1008,7 +1022,7 @@ function drawCompChart(){
    maintainAspectRatio:false,
    animation:false,
    interaction:{mode:"index",intersect:false},
-   events:["mousemove","mouseout","click","touchstart","touchmove"],
+   events:CH_EV,
    plugins:{
     legend:{
      display:true,
@@ -1127,6 +1141,8 @@ function drawPieChart(){
  });
 }
 
+// 차트 이벤트: 터치 기기에서는 mouseout을 받지 않아 툴팁이 누른 자리에 남아요 (바깥을 누르거나 스크롤하면 닫힘)
+var CH_EV=matchMedia("(hover: none)").matches?["click","touchstart","touchmove"]:["mousemove","mouseout","click","touchstart","touchmove"];
 function syncL(){const l=$("lview");l.classList.toggle("p1",lview==="chart");l.classList.toggle("p2",lview==="pnl");l.classList.toggle("p3",lview==="fire");[...l.querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x.dataset.l===lview))}
 function syncEye(){const e=$("eyeBtn");e.classList.toggle("on",!showAmt);e.setAttribute("aria-pressed",!showAmt);$("hideLbl").classList.toggle("on",!showAmt)}
 function syncNet(){$("swl").classList.toggle("on",useNet);$("netBtn").classList.toggle("on",useNet);$("netBtn").setAttribute("aria-pressed",useNet)}
@@ -1137,7 +1153,7 @@ function overviewHTML(chartHTML){
  const o=OTHER||{total:null,sectors:[],ind:[]};
  const fail=t=>`<section class="sec ov"><div class="sh"><b>${t}</b></div><div style="padding:6px 16px 16px;font-size:13px;color:var(--t3)">표시할 데이터가 없어요</div></section>`;
  let h="";
- if(o.ind.length)h+=`<section class="sec ov tl0"><div class="tiles">`+o.ind.map(x=>{
+ if(o.ind.length)h+=`<section class="sec ov tl0"><div class="tiles${o.ind.length>3?" t4":""}">`+o.ind.map(x=>{
   const unit=/환율/.test(x.label)&&!x.solo?"원":"";
   const val=x.v===null?`<b>${esc(x.t||"–")}</b>`:x.solo?`<b class="${cls(x.v)}">${sign(x.v)}${fmtN(Math.abs(x.v))}%</b>`:`<b>${fmtN(x.v)}${unit}</b>`;
   const sub=x.ct?`<em>${esc(x.ct)}</em>`:x.chg!==null?`<em class="${cls(x.chg)}">${sign(x.chg)}${Math.abs(x.chg).toFixed(2)}%</em>`:"";
@@ -1371,7 +1387,7 @@ function render(){
  if(useNet&&!NET){useNet=false;syncNet()}
  const sum=(a,k)=>a.reduce((s,x)=>s+x[k][cur],0);
  const tv=sum(items,"v"),tc=sum(items,"c"),base=useNet?NET:tc,tp=tv-base;
- $("total").textContent=money(tv);
+ $("total").textContent=money(tv);$("total").classList.toggle("mk",!showAmt);
  $("pl").className="pl "+cls(tp);
  $("pl").textContent=sign(tp)+moneyP(Math.abs(tp))+" ("+pct(base?tp/base*100:0)+")";
  const secs=[...new Set(items.map(x=>x.sector))].sort((a,b)=>secOrd(a)-secOrd(b));
@@ -1433,7 +1449,7 @@ const modeSel=`<div class="seg lmv" id="lmv" data-i="${["stock","sector","pie"].
  $("charts").innerHTML=ov[0]+
   `<section class="sec"><div class="sh"><b>우리집 주식 vs 미국지수</b><span style="font-size:11px">환율 반영${cr0?` · ${cr0.x} 기준`:""}</span></div>`+
   (hasComp?`<div class="cbox tall"><canvas id="compChart"></canvas></div>`:`<div class="ph">${loaded?"표시할 추이 데이터가 없어요":"불러오는 중이에요"}</div>`)+`</section>`+ov[1];
- {const oldX=keepFc?$("xtc"):null;$("pnlp").innerHTML=splitHTML()+xtHTML();if(oldX&&$("xtc"))$("xtc").replaceWith(oldX);scUpd();xtUpd()}
+ {const oldX=keepFc?$("xtc"):null;$("pnlp").innerHTML=`<div class="pcl">${splitHTML()}</div><div class="pcr">${xtHTML()}</div>`;if(oldX&&$("xtc"))$("xtc").replaceWith(oldX);scUpd();xtUpd()}
  $("note").hidden=lview!=="list";
  $("note").textContent=mode==="usd"?"달러 종목은 환율을 적용하지 않은 달러 금액이에요.\n수익률에는 환차익이 포함되지 않아요":"달러 종목은 시트의 기준환율로 원화 환산했어요.\n수익률에는 환차익이 포함돼요"+(useNet?"\n투자수익은 순입금액 "+swV(NET)+" 대비 값이에요":"");
  $("upd").textContent=src;
@@ -1686,7 +1702,7 @@ const axTipFn=e=>{const g=e.target.closest&&e.target.closest(".axtb");document.q
  const cx=gr.left+gr.width/2-wr.left,tw=tp.offsetWidth;tp.style.left=Math.min(Math.max(cx-tw/2,0),wr.width-tw)+"px";g.classList.add("sel");w.classList.add("dim")};
 document.addEventListener("click",e=>{if(Date.now()-axDrag<450){axDrag=0;return}axTipFn(e)});
 // 차트를 좌우로 끌면 툴팁이 따라다님 (세로로 끌면 페이지 스크롤)
-document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest(".axbh,.axtb");axAct=t?{id:e.pointerId,x:e.clientX,y:e.clientY,mv:0}:null});
+document.addEventListener("pointerdown",e=>{const t=e.target.closest&&e.target.closest(".axbh,.axtb");axAct=t?{id:e.pointerId,x:e.clientX,y:e.clientY,mv:0}:null;if(t&&e.pointerType==="touch"){axDrag=Date.now();axTipFn({target:t,clientX:e.clientX,clientY:e.clientY})}});
 document.addEventListener("pointermove",e=>{if(!axAct||e.pointerId!==axAct.id)return;if(!axAct.mv&&Math.abs(e.clientX-axAct.x)<6)return;axAct.mv=1;axDrag=Date.now();const el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.closest&&el.closest(".axbh,.axtb"))axTipFn({target:el,clientX:e.clientX,clientY:e.clientY})});
 for(const ev of ["pointerup","pointercancel"])document.addEventListener(ev,()=>{axAct=null});
 document.addEventListener("click",e=>{const yr=e.target.closest&&e.target.closest("#a2d tr.yr");if(yr){const y=+yr.dataset.ny,d=yr.nextElementSibling;if(nsOpen.has(y))nsOpen.delete(y);else nsOpen.add(y);yr.classList.toggle("op");if(d)d.hidden=!d.hidden;return}const nb=e.target.closest&&e.target.closest("[data-a2n]");if(nb){if(nb.classList.contains("on"))return;LS.set("a2n",nb.dataset.a2n);const sl=document.querySelector("#a2d .a2ds"),sx=sl?sl.scrollLeft:0,sy=sl?sl.scrollTop:0;$("a2d").remove();document.body.insertAdjacentHTML("beforeend",nsDetail());nsDW();const n2=document.querySelector("#a2d .a2ds");if(n2){n2.scrollLeft=sx;n2.scrollTop=sy}return}const d=$("a2d");if(!d)return;if(e.target.closest("#a2dx")||e.target===d){d.remove();document.body.style.overflow=""}});
@@ -1800,7 +1816,7 @@ function nsSim(o={}){
  const pth=sxPath(o.sx==null?sxGet():o.sx,o.ss==null?ssGet():o.ss,o.rb==null?rbGet():o.rb,nv,k.rv,k.rq);
  const mk=b=>({b,cma:0,isa:{v:0,p:0,s:-1},pen:{v:0,q:0,p:0},dv:{v:0,b:0},dq:{v:0,b:0},g:0,pt:0,pw:0,L:Infinity});
  const P=[mk(FIRE_BIRTH),mk(AX_SB)],[N,S]=P,nm=p=>p===N?"Naem":"Su";
- const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,cm=0,cyr=y0;
+ const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,im=-1,cm=0,cyr=y0;
  // o.log: 연도별 상세용 기록 (r: 현재 가치, m: 명목)
  const LG=o.log?{}:null,yl=y=>LG[y]||(LG[y]={r:{},m:{},ev:[]}),lgA=(key,v)=>{if(!LG||!(v>0))return;const Y=yl(cyr);Y.r[key]=(Y.r[key]||0)+v/df;Y.m[key]=(Y.m[key]||0)+v},evA=(y,t)=>{ev.push([y,t]);if(LG)yl(y).ev.push(t)};
  const addT=(key,v)=>{if(v>0){tx[key]+=v/df;lgA("x"+key,v)}};
@@ -1820,9 +1836,9 @@ function nsSim(o={}){
    if(!lo&&need>0&&cap>0){const g=Math.min(need/(1-0.165*T),cap);penTake(p,g,vf);need-=g*(1-0.165*T);addT("pen",g*0.165*T);p.pw+=g;lgA("ph",g)}}
   return need};
  const fromIsa=(need,t,y)=>{for(const p of P){if(need<=0)break;const w=p.isa;if(w.v<=0)continue;
-   if(w.p>0&&w.v>w.p){const a=Math.min(need,w.p);w.v-=a;w.p-=a;need-=a;lgA("ia",a);if(need<=0)continue}
+   if(w.p>0&&w.v>w.p){const a=Math.min(need,w.p);w.v-=a;w.p-=a;need-=a;(im<0&&(im=cm)),lgA("ia",a);if(need<=0)continue}
    const gn=Math.max(w.v-w.p,0),tt=t-w.s>=36?Math.max(gn-2000000,0)*0.099*T:gn*0.154*T,net=w.v-tt,a=Math.min(need,net);addT("isa",tt);
-   put(p.dv,net-a);need-=a;w.v=0;w.p=0;lgA("ia",a);lgA("io",net-a);evA(y,`${nm(p)} ISA 해지`)}
+   put(p.dv,net-a);need-=a;w.v=0;w.p=0;(im<0&&(im=cm)),lgA("ia",a);lgA("io",net-a);evA(y,`${nm(p)} ISA 해지`)}
   return need};
  const draw=(need,i,y,t)=>{
   need=fromCash(need);if(need<=0)return 0;
@@ -1854,7 +1870,7 @@ function nsSim(o={}){
   if(short>1){ex=i;break}}
  // 끝 잔액(세후): 남은 자산을 모두 정리했다고 보고 세금(직투 양도세, ISA 9.9%, 연금 이익 3.3%)을 뺀 금액
  const fin=ex?0:ser[n-1];
- return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,isaSum,ser,L5,yb,ev,LG}}
+ return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,im,isaSum,ser,L5,yb,ev,LG}}
 // 자산 수명 화면용: 엔진 결과를 그래프·표 형태로. b = 기준 나이 세후 잔액(현재 가치)
 function fireSim(o={}){
  const r=nsSim(o),k=r.k,n=k.sp.n,sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=sm.y*12;
@@ -1904,45 +1920,54 @@ const fireSt=()=>{const k=fireCore();
  gRow("증여","QQQ","gfS",gfSub(k),`<span>후반기 1년 전</span><div class="ssg gfg">${[1,0].map(v=>`<button type="button" class="sso${v===gfGet()?" on":""}" data-gf="${v}" aria-pressed="${v===gfGet()}">${v?"증여함":"증여안함"}</button>`).join("")}</div>`)+
  `</div></div>`};
 // 자산 잔액 추이 (현재 가치): 전반기(VOO)·후반기(QQQ) 구간 표시
-const stGraph=x=>{
+let sgC=0;
+const stGraph=x=>{const sgU=++sgC;
  // 색: 최종 잔액이 원금(파이어 시점 합산 금액)보다 적으면 파랑, 아니면 빨강 (그래프 전체 한 색)
- const {ser,ly,k}=x,n=k.sp.n,W=300,L=4,R=296,T=32,B=80,mx=Math.max(...ser,1),X=i=>L+(R-L)*i/n,Y=v=>B-(B-T)*Math.max(v,0)/mx;
+ const {ser,ly,k}=x,n=k.sp.n,W=300,L=4,R=296,T=44,B=80,mx=Math.max(...ser,1),X=i=>L+(R-L)*i/n,Y=v=>B-(B-T)*Math.max(v,0)/mx;
  const P=ser[0],col=ser[ser.length-1]<P-1?"var(--down)":"var(--up)";
  const pts=ser.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1)),last=ser.length-1;
  const ln=`M${pts.join("L")}`,ar=`${ln}L${X(last).toFixed(1)},${B}L${L},${B}Z`;
  const bx=k.nv>0&&k.nv<n?X(k.nv):null,y0=+k.fy.slice(0,4),yr=mo=>{const t=(y0*12+(+k.fy.slice(5))-1)+mo-1;return Math.floor(t/12)},ag=mo=>{const [yy,mm2]=calYM(k.fy,mo);return manAge(yy,mm2)};
- const tx=(xx,t,a,g)=>`<text x="${xx}" y="94" text-anchor="${a}" class="srt">${t}년</text><text x="${xx}" y="107" text-anchor="${a}" class="sra">${g}세</text>`;
+ const tx=(xx,t,a,g)=>`<text x="${xx}" y="92.5" text-anchor="${a}" class="srt">${t}년</text><text x="${xx}" y="104.5" text-anchor="${a}" class="sra">${g}세</text>`;
  const gr=(id,c)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${c};stop-opacity:.22"/><stop offset="1" style="stop-color:${c};stop-opacity:0"/></linearGradient>`;
- let o=`<svg viewBox="0 0 ${W} 112" role="img" aria-label="자산 잔액 추이"><defs>${gr("srgd",col)}</defs>`;
+ let o=`<svg viewBox="0 0 ${W} 110" role="img" aria-label="자산 잔액 추이"><defs>${gr("srgd",col)}</defs>`;
  // 구간 배경: 전반기 | 후반기 | 전환 후 (있는 구간만)
  const cxv=k.on&&k.ci<n?X(k.ci):null,segs=[];
  {const cuts=[[k.nv>0?(bx===null?R:bx):L,"전반기"]];if(k.nv<n){if(cxv!==null){cuts.push([cxv,"후반기"]);cuts.push([R,"후반기"])}else cuts.push([R,"후반기"])}
   let a=L;for(const [b,t] of cuts){if(b-a>0.5)segs.push([a,b,t]);a=b}}
  const sec=(a,b,t)=>b-a>46?`<text x="${((a+b)/2).toFixed(1)}" y="26" text-anchor="middle" class="srs">${t}</text>`:"";
- segs.forEach(([a,b,t],i)=>{const a2=i?a+1.5:a,b2=i<segs.length-1?b-1.5:b;o+=`<rect x="${a2.toFixed(1)}" y="8" width="${(b2-a2).toFixed(1)}" height="${B-8}" rx="6" class="srb"/>`+(i?`<line x1="${a.toFixed(1)}" y1="8" x2="${a.toFixed(1)}" y2="${B}" class="srd"/>`:"")+sec(a,b,t)});
+ segs.forEach(([a,b,t],i)=>{const a2=i?a+1.5:a,b2=i<segs.length-1?b-1.5:b;o+=`<rect x="${a2.toFixed(1)}" y="8" width="${(b2-a2).toFixed(1)}" height="${B-8}" rx="6" class="srb"/>`+sec(a,b,t)});const sdl=segs.slice(1).map(([a])=>`<line x1="${a.toFixed(1)}" y1="8" x2="${a.toFixed(1)}" y2="${B}" class="srd"/>`).join("");
  // 계좌별 세후 잔액 층 (아래 → 위)
  const cum=[];{let b=ser.map(()=>0);for(const [, ,a] of ly){const t=a.map((v,i)=>b[i]+Math.max(v,0));cum.push([b,t]);b=t}}
  const pp=a=>a.map((v,i)=>X(i).toFixed(1)+","+Y(v).toFixed(1));
  ly.forEach(([,c],j)=>{const [b,t]=cum[j];if(!t.some((v,i)=>v-b[i]>=1))return;o+=`<path d="M${pp(t).join("L")}L${pp(b).reverse().join("L")}Z" style="fill:${c}" class="sll"/>`});
- o+=`<path d="${ln}" fill="none" style="stroke:${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+ o+=sdl+`<path d="${ln}" fill="none" style="stroke:${col}" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>`;
  // 점 옆 잔액: 위쪽 구간 이름과 겹치면 점 아래에 표시
- const lab=(xx,v)=>{const y=Y(v),up=y-7>=36;return `<text x="${(xx+5).toFixed(1)}" y="${(up?y-7:y+13).toFixed(1)}" class="srv">${fWon(v)}</text>`};
+ const lab=(xx,v)=>{const y=Y(v);return `<text x="${(xx+5).toFixed(1)}" y="${Math.min(y+13,B-3).toFixed(1)}" class="srv srvb">${fWon(v)}</text>`};
  const dot=(xx,v)=>`<circle cx="${xx}" cy="${Y(v).toFixed(1)}" r="2.6" class="sro" style="stroke:${col}"/>`;
- if(bx!==null&&k.nv<ser.length)o+=dot(bx.toFixed(1),ser[k.nv])+lab(bx,ser[k.nv]);
+ 
  if(cxv!==null&&k.ci>0&&k.ci!==k.nv&&k.ci<ser.length)o+=dot(cxv.toFixed(1),ser[k.ci])+lab(cxv,ser[k.ci]);
  const gm0=x.r&&x.r.gm,gxx=gm0>0&&gm0<n&&gm0<ser.length?X(gm0):null;let vOx=null;
- // VOO 소진 시점: VOO 층 위 경계에 점 + "VOO 소진 연도"
- {const sv=ly[3][2],sb=cum[3][0];let vi=-1;for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}
-  if(vi>0&&vi<n){const vx=X(vi),vy=Y(Math.max(sb[vi],0)),ty=Math.max(vy-44,35),lx0=Math.min(Math.max(vx,L+22),R-22),nr=gxx!==null&&Math.abs(vx-gxx)<42,lx=nr?(vx>gxx?vx+2:vx-2):lx0,an=nr?(vx>gxx?"start":"end"):"middle",y2=vy-4.5;vOx=vx;o+=`<circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="2.6" class="sro" style="stroke:#ff8ab4"/>`+(y2-ty>8?`<line x1="${vx.toFixed(1)}" y1="${(ty+4).toFixed(1)}" x2="${vx.toFixed(1)}" y2="${y2.toFixed(1)}" class="sra2"/><polygon points="${(vx-2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${(vx+2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${vx.toFixed(1)},${y2.toFixed(1)}" class="sra3"/>`:"")+`<text x="${lx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}" class="srv">VOO 소진</text>`}}
- // 증여 시점: QQQ 층(합계선) 위의 점 + 화살표 + "증여"
- {const gm=gm0;if(gxx!==null){const gx=gxx,gy=Y(ser[gm]),ty=Math.max(gy-44,35),y2=gy-4.5,nr=vOx!==null&&Math.abs(vOx-gx)<42,lx=nr?(gx<=vOx?gx-2:gx+2):Math.min(Math.max(gx,L+12),R-12),an=nr?(gx<=vOx?"end":"start"):"middle";o+=`<circle cx="${gx.toFixed(1)}" cy="${gy.toFixed(1)}" r="2.6" class="sro" style="stroke:#f04452"/>`+(y2-ty>8?`<line x1="${gx.toFixed(1)}" y1="${(ty+4).toFixed(1)}" x2="${gx.toFixed(1)}" y2="${y2.toFixed(1)}" class="sra2"/><polygon points="${(gx-2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${(gx+2.6).toFixed(1)},${(y2-4.5).toFixed(1)} ${gx.toFixed(1)},${y2.toFixed(1)}" class="sra3"/>`:"")+`<text x="${lx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${an}" class="srv"${x.r.gs>0?' style="fill:var(--up)"':""}>${x.r.gs>0?"증여 · 1년 내 매도":"증여"}</text>`}}
+ // 화살표 표시(연금 소진 → 증여 → VOO 소진 → ISA 매도 순): 앞서 놓인 문구와 가로로 겹치면 한 단씩 위로
+ {const fst=a=>{for(let i=1;i<a.length&&i<n;i++)if(a[i-1]>=1&&a[i]<1)return i;return -1};
+  const vi=fst(ly[3][2]),pi=fst(ly[0][2]),im=x.r&&x.r.im>0&&x.r.im<n?x.r.im:-1,am=[];
+  if(pi>0)am.push({x:X(pi),y:Y(Math.max(cum[0][1][pi],0)),s:"#f59f00",t:"연금 소진",hw:21});
+  if(gxx!==null)am.push({x:gxx,y:Y(ser[gm0]),s:"#f04452",t:x.r.gs>0?"증여 · 1년 내 매도":"증여",hw:x.r.gs>0?40:11,red:x.r.gs>0});
+  if(vi>0)am.push({x:X(vi),y:Y(Math.max(cum[3][0][vi],0)),s:"#ff8ab4",t:"VOO 소진",hw:21});
+  if(im>0)am.push({x:X(im),y:Y(Math.max(cum[1][1][im],0)),s:"#3182f6",t:"ISA 매도",hw:20});
+  const same=(a,b)=>Math.abs(a.x-b.x)<5,gw=q=>Math.max(...am.filter(u=>same(u,q)).map(u=>u.hw));
+  const ST=11,TOP=37;am.forEach((q,k)=>{const h=gw(q);q.c=Math.min(Math.max(q.x,L+h),R-h);q.ty=q.y-20;am.slice(0,k).forEach(u=>{if(Math.abs(u.c-q.c)<u.hw+q.hw+4)q.ty=Math.min(q.ty,u.ty-ST)})});
+  if(am.length){const lo=Math.min(...am.map(q=>q.ty));if(lo<TOP)am.forEach(q=>{q.ty+=TOP-lo})}
+  // 아래 문구가 위쪽 화살표 줄에 걸리면 옆으로 비켜 줌
+  am.forEach(q=>{let c=q.c;am.forEach(u=>{if(u!==q&&!same(u,q)&&u.ty<q.ty&&Math.abs(u.x-c)<q.hw+3)c=u.x<c?u.x+q.hw+4:u.x-q.hw-4});q.lx=Math.min(Math.max(c,L+gw(q)),R-gw(q))});am.forEach(q=>{const g=am.filter(u=>same(u,q));if(g.length>1)q.lx=g.reduce((t,u)=>Math.max(t,u.ty),-1e9)===q.ty?q.lx:g.find(u=>u.ty===Math.max(...g.map(v=>v.ty))).lx});
+  am.forEach(q=>{const y2=q.y-4.5,lx=q.lx,f=v=>v.toFixed(1);const up=am.some(u=>u!==q&&same(u,q)&&u.ty>q.ty);o+=`<circle cx="${f(q.x)}" cy="${f(q.y)}" r="2.6" class="sro" style="stroke:${q.s}"/>`+(!up&&y2-q.ty>8?`<line x1="${f(q.x)}" y1="${f(q.ty+3)}" x2="${f(q.x)}" y2="${f(y2)}" class="sra2"/><polygon points="${f(q.x-2.6)},${f(y2-4.5)} ${f(q.x+2.6)},${f(y2-4.5)} ${f(q.x)},${f(y2)}" class="sra3"/>`:"")+`<text x="${f(lx)}" y="${f(q.ty)}" text-anchor="middle" class="srv srvb"${q.red?' style="fill:var(--up)"':""}>${q.t}</text>`})}
  // 스트레스 발생 구간: 시작 점선 + 반투명 띠 + 이름
  if(x.sk&&x.sk.on&&x.sk.a<n){const a=X(x.sk.a),b=X(Math.max(x.sk.b,x.sk.a+1)),w=Math.max(b-a,1.5);
   o+=`<rect x="${a.toFixed(1)}" y="8" width="${w.toFixed(1)}" height="${B-8}" class="ssb"/><line x1="${a.toFixed(1)}" y1="8" x2="${a.toFixed(1)}" y2="${B}" class="ssd"/>`;
   const nr=a>R-44;o+=`<text x="${(nr?a-3:a+4).toFixed(1)}" y="72" text-anchor="${nr?"end":"start"}" class="ssl2">${x.sk.n}</text>`}
  const ce=col;
  o+=`<circle cx="${X(last).toFixed(1)}" cy="${Y(ser[last]).toFixed(1)}" r="5.5" style="fill:${ce}" opacity=".2"/><circle cx="${X(last).toFixed(1)}" cy="${Y(ser[last]).toFixed(1)}" r="3.2" style="fill:${ce}"/><line x1="${L}" y1="${B}" x2="${R}" y2="${B}" class="srx"/>`;
- {const xl=X(last),nr=xl>R-40;o+=`<text x="${(nr?R:xl+8).toFixed(1)}" y="${(Y(ser[last])+(nr?-9:3.5)).toFixed(1)}" text-anchor="${nr?"end":"start"}" class="srv">${x.ok&&x.b>=0?fWon(x.b):ser[last]>0?fWon(ser[last]):"0원"}</text>`}
+ {const xl=X(last),nr=xl>R-40;o+=`<text x="${(nr?R:xl+8).toFixed(1)}" y="${(nr?Math.min(Y(ser[last])+14,B-3):Y(ser[last])+3.5).toFixed(1)}" text-anchor="${nr?"end":"start"}" class="srv srvb">${x.ok&&x.b>=0?fWon(x.b):ser[last]>0?fWon(ser[last]):"0원"}</text>`}
  o+=tx(L,y0,"start",ag(1))+tx(R,yr(n),"end",ag(n));
  if(bx!==null&&bx>46&&R-bx>46)o+=tx(bx.toFixed(1),yr(k.nv+1),"middle",ag(k.nv+1));
  if(cxv!==null&&k.ci>0&&cxv-(bx===null?L:bx)>46&&R-cxv>46)o+=tx(cxv.toFixed(1),yr(k.ci+1),"middle",ag(k.ci+1));
@@ -1952,7 +1977,83 @@ const stGraph=x=>{
   const D=bt.map(i=>{const yy=yr(Math.max(i,1));return [`${yy}년 · ${ag(Math.max(i,1))}세`,+X(i).toFixed(1),fWon(ser[i]),ly.map(([l,c,a],j)=>{const v=Math.max(a[i],0);return [c,l,v>=5e5?fWon(v):"",+Y(cum[j][1][i]).toFixed(1)]})]});
   o+=`<rect class="axbh" x="${L}" y="8" width="${R-L}" height="${B-8}" fill="transparent" data-bt="${esc(JSON.stringify({T:8,B,p:D}))}"/>`}
  return o+`</svg><div class="asl">${[...ly].reverse().map(([l,c])=>`<span><i style="--c:${c}"></i>${l}</span>`).join("")}</div>`};
-const fireSimUpd=()=>{if(!$("srT"))return;const x=slSim();if($("hyV"))$("hyV").textContent=ymT(fireCore().nv);if($("slB"))$("slB").innerHTML=slBtns();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;if($("srC")){$("srC").innerHTML=srCmp(x);$("srC").className=srCls(x)}$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;$("srG").innerHTML=stGraph(x);if($("fsL"))$("fsL").textContent=slSum(x);stUpd();fsUpd();fwUpd();axUpd();mxStale()};
+// 자산 수명 차트(Chart.js): 계좌별 세후 잔액 누적. 구간 배경·스트레스 띠·화살표·잔액 글자는 플러그인으로 캔버스에 직접 그림 (비교 팝업은 SVG stGraph 사용)
+let stjInst=null,stLastX=null;
+function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy()}catch(e){}stjInst=null}if(!cv||!x||typeof Chart==="undefined")return;
+ const {ser,ly,k}=x,n=k.sp.n,last=ser.length-1,dark=matchMedia("(prefers-color-scheme: dark)").matches,cs=getComputedStyle(document.documentElement),cv_=v=>cs.getPropertyValue(v).trim();
+ const C={t2:cv_("--t2")||"#4e5968",t3:cv_("--t3")||"#8b95a1",card:cv_("--card")||"#fff",seg:cv_("--seg")||"#e5e8eb",up:"#f04452"};
+ const stp=Math.max(1,Math.round(last/240)),idx=[];for(let i=0;i<=last;i+=stp)idx.push(i);if(idx[idx.length-1]!==last)idx.push(last);
+ const qOf=i=>i>=last?idx.length-1:Math.min(i/stp,idx.length-1),near=i=>Math.round(qOf(i)),mOf=q=>q>=idx.length-1?last:Math.round(q*stp);
+ const ym=i=>calYM(k.fy,Math.max(i,1)),lab=idx.map(i=>{const [y,m]=ym(i);return `${y}년 ${m}월 · ${manAge(y,m)}세`});
+ const col=ser[last]<ser[0]-1?"#3182f6":"#f04452",sep=dark?"rgba(201,205,211,.55)":"#e6e9ec";
+ let vi=-1;{const sv=ly[3][2];for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}}if(!(vi>0&&vi<n))vi=-1;
+ const gm=x.r&&x.r.gm>0&&x.r.gm<n&&x.r.gm<=last?x.r.gm:-1,gtx=x.r&&x.r.gs>0?"증여 · 1년 내 매도":"증여";
+ const ci=k.on&&k.ci>0&&k.ci<n&&k.ci!==k.nv?k.ci:-1,nv=k.nv>0&&k.nv<n?k.nv:-1,sk=x.sk&&x.sk.on&&x.sk.a<n?x.sk:null;
+ const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 매도");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
+ const half=i=>nv<0?(k.nv>=n?"전반기":"후반기"):i<=nv?"전반기":"후반기",ySum=i=>ser[Math.min(i,last)];
+ const m65=((FIRE_BIRTH+65)*12+FIRE_BM-1)-(+k.fy.slice(0,4)*12+(+k.fy.slice(5))-1)+1;
+ const font=(s,w)=>`${w||600} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
+ const halo=(c,t,xx,yy)=>{c.lineWidth=3;c.strokeStyle=C.card;c.lineJoin="round";c.strokeText(t,xx,yy);c.fillText(t,xx,yy)};
+ const deco={id:"stjDeco",
+  beforeDatasetsDraw(ch){const c=ch.ctx,a=ch.chartArea,X=ch.scales.x,px=i=>X.getPixelForValue(qOf(i));c.save();
+   // 구간 배경: 전반기 | 후반기 (| 연금 전환 후)
+   const cuts=[[a.left,nv>0?px(nv):(k.nv>=n?a.right:a.left),"전반기"]];if(k.nv<n){const b0=nv>0?px(nv):a.left;if(ci>0){cuts.push([b0,px(ci),"후반기"]);cuts.push([px(ci),a.right,"후반기"])}else cuts.push([b0,a.right,"후반기"])}
+   cuts.filter(([l,r])=>r-l>1).forEach(([l,r,t],j,arr)=>{const l2=j?l+2:l,r2=j<arr.length-1?r-2:r;c.globalAlpha=dark?.28:.55;c.fillStyle=C.seg;c.beginPath();c.roundRect?c.roundRect(l2,a.top,r2-l2,a.bottom-a.top,8):c.rect(l2,a.top,r2-l2,a.bottom-a.top);c.fill();c.globalAlpha=1;
+    if(r-l>56){c.font=font(11,600);c.fillStyle=C.t3;c.globalAlpha=.55;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(t,(l+r)/2,a.top+15);c.globalAlpha=1}});
+   // 스트레스 구간: 반투명 띠 + 시작 점선
+   if(sk){const l=px(sk.a),r=Math.max(px(Math.max(sk.b,sk.a+1)),l+2);c.globalAlpha=.22;c.fillStyle="#f5a524";c.fillRect(l,a.top,r-l,a.bottom-a.top);c.globalAlpha=1;c.setLineDash([3,2]);c.strokeStyle="#f5a524";c.lineWidth=1.6;c.beginPath();c.moveTo(l,a.top);c.lineTo(l,a.bottom);c.stroke();c.setLineDash([])}
+   c.restore()},
+  afterDatasetsDraw(ch){const c=ch.ctx,a=ch.chartArea,X=ch.scales.x,Y=ch.scales.y,px=i=>X.getPixelForValue(qOf(i)),py=v=>Y.getPixelForValue(Math.max(v,0));c.save();c.textBaseline="alphabetic";
+   // 전·후반기(·연금 전환) 경계 점선: 면 위에 그려 흐려지지 않게
+   [nv>0?px(nv):null,ci>0?px(ci):null].forEach(xx=>{if(xx===null)return;c.save();c.setLineDash([3,3]);c.strokeStyle=C.t3;c.globalAlpha=.7;c.lineWidth=1;c.beginPath();c.moveTo(xx,a.top);c.lineTo(xx,a.bottom);c.stroke();c.restore()});
+   // 보고 있는 툴팁 위치에 세로 점선
+   {const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(ae.length){const xx=ae[0].element.x;c.save();c.setLineDash([3,3]);c.strokeStyle=C.t3;c.globalAlpha=.8;c.lineWidth=1;c.beginPath();c.moveTo(xx,a.top);c.lineTo(xx,a.bottom);c.stroke();c.restore()}}
+   const dot=(xx,yy,s)=>{c.beginPath();c.arc(xx,yy,3.2,0,Math.PI*2);c.fillStyle=C.card;c.fill();c.lineWidth=2;c.strokeStyle=s;c.stroke()};
+   const val=(xx,yy,t,al)=>{c.font=font(10.5,700);c.fillStyle=C.t2;c.textAlign=al;halo(c,t,xx,Math.min(yy+16,a.bottom-4))};
+   // 후반기 시작·연금 전환 점 + 잔액(선 아래)
+   
+   if(ci>0){const xx=px(ci),yy=py(ySum(ci));dot(xx,yy,col);val(xx+6,yy,fWon(ySum(ci)),"left")}
+   // 끝 점 + 잔액
+   {const xx=px(last),yy=py(ser[last]);c.beginPath();c.arc(xx,yy,6.5,0,Math.PI*2);c.fillStyle=col;c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.beginPath();c.arc(xx,yy,3.8,0,Math.PI*2);c.fill();
+    val(a.right,yy,x.ok&&x.b>=0?fWon(x.b):ser[last]>0?fWon(ser[last]):"0원","right")}
+   // 화살표: VOO 소진(VOO 층 위 경계) · 증여(합계선). 가까우면 문구를 한 줄로 합침
+   const fst=v=>{for(let i=1;i<v.length&&i<n;i++)if(v[i-1]>=1&&v[i]<1)return i;return -1},lyS=(j,i)=>ly.slice(0,j+1).reduce((t,l)=>t+Math.max(l[2][i],0),0);
+   const pi=fst(ly[0][2]),im=x.r&&x.r.im>0&&x.r.im<n?x.r.im:-1,ord=[];
+   if(pi>0)ord.push({x:px(pi),y:py(lyS(0,pi)),s:"#f59f00",t:"연금 소진"});
+   if(gm>0)ord.push({x:px(gm),y:py(ySum(gm)),s:C.up,t:gtx,red:x.r.gs>0});
+   if(vi>0)ord.push({x:px(vi),y:py(lyS(2,vi)),s:"#ff8ab4",t:"VOO 소진"});
+   if(im>0)ord.push({x:px(im),y:py(lyS(1,im)),s:"#3182f6",t:"ISA 매도"});
+   const arrow=(o,ty)=>{dot(o.x,o.y,o.s);const y2=o.y-6;if(y2-ty>12){c.strokeStyle=C.t3;c.lineWidth=1.2;c.beginPath();c.moveTo(o.x,ty+4);c.lineTo(o.x,y2-5);c.stroke();c.fillStyle=C.t3;c.beginPath();c.moveTo(o.x-3.5,y2-6);c.lineTo(o.x+3.5,y2-6);c.lineTo(o.x,y2);c.closePath();c.fill()}};
+   // 순서대로 놓되, 앞서 놓인 문구와 가로로 겹치면 한 단씩 위로
+   c.font=font(11,700);const ST=16,TOP=a.top+32,cl=(v,w)=>Math.min(Math.max(v,a.left+2),a.right-w-2),same=(p,q)=>Math.abs(p.x-q.x)<5;
+   ord.forEach(o=>{o.w=c.measureText(o.t).width});
+   ord.forEach((o,k)=>{const gw=Math.max(...ord.filter(u=>same(u,o)).map(u=>u.w)),cx=Math.min(Math.max(o.x,a.left+2+gw/2),a.right-2-gw/2);o.l=cx-o.w/2;o.ty=o.y-28;ord.slice(0,k).forEach(u=>{if(o.l<u.l+u.w+6&&u.l<o.l+o.w+6)o.ty=Math.min(o.ty,u.ty-ST)})});
+   if(ord.length){const lo=Math.min(...ord.map(o=>o.ty));if(lo<TOP)ord.forEach(o=>{o.ty+=TOP-lo})}
+   ord.forEach(o=>{let l=o.l;ord.forEach(u=>{if(u!==o&&!same(u,o)&&u.ty<o.ty&&u.x>l-4&&u.x<l+o.w+4)l=u.x<l+o.w/2?u.x+6:u.x-6-o.w});o.l2=cl(l,o.w)});
+   ord.forEach(o=>{const g=ord.filter(u=>same(u,o));if(g.length>1){const b=g.reduce((p,q)=>q.ty>p.ty?q:p);o.l2=b.l2+b.w/2-o.w/2}});
+   c.textAlign="left";ord.forEach(o=>{if(ord.some(u=>u!==o&&same(u,o)&&u.ty>o.ty))dot(o.x,o.y,o.s);else arrow(o,o.ty);const l=o.l2;c.fillStyle=o.red?C.up:C.t2;halo(c,o.t,l,o.ty)});
+   // 스트레스 이름
+   if(sk){const l=px(sk.a);c.font=font(10,700);c.fillStyle="#f5a524";const nr=l>a.right-60;c.textAlign=nr?"right":"left";halo(c,sk.n,nr?l-4:l+5,a.bottom-8)}
+   c.restore()}};
+ // x축: 시작 · 후반기 시작 · 연금 전환 · 65세 · 끝 (가까우면 생략), 두 줄(연도/나이)
+ const tickM=[1,nv>0?nv+1:-1,ci>0?ci+1:-1,m65>1&&m65<n?m65:-1,last].filter(v=>v>0);
+ const ds=ly.map(([l,c,a],j)=>({label:l,data:idx.map(i=>Math.max(a[i],0)),backgroundColor:c+"bf",borderColor:sep,borderWidth:.7,pointRadius:0,pointHoverRadius:0,fill:j===0?"origin":"-1",stack:"a",order:2}));
+ ds.push({label:"합계",data:idx.map(i=>ser[i]),borderColor:col,borderWidth:1.7,fill:false,stack:"t",order:1,pointRadius:0,pointHoverRadius:4,pointBackgroundColor:col,pointBorderColor:C.card,pointBorderWidth:1.5});
+ const mxV=Math.max(...ser,1);
+ stjInst=new Chart(cv.getContext("2d"),{type:"line",plugins:[deco],data:{labels:lab,datasets:ds},options:{responsive:true,maintainAspectRatio:false,animation:false,
+  interaction:{mode:"index",intersect:false},events:CH_EV,layout:{padding:{top:4,right:2,left:2}},
+  plugins:{legend:{display:true,position:"bottom",reverse:true,labels:{filter:it=>it.text!=="합계",boxWidth:8,boxHeight:8,usePointStyle:true,pointStyle:"rectRounded",color:C.t3,font:{size:11},padding:10}},
+   tooltip:{backgroundColor:dark?"rgba(44,44,46,0.95)":"rgba(25,31,40,0.92)",titleColor:"#aeb6bf",bodyColor:"#fff",footerColor:"#ffd166",padding:10,cornerRadius:10,boxWidth:8,boxHeight:8,usePointStyle:true,
+    itemSort:(a,b)=>b.datasetIndex-a.datasetIndex,filter:it=>it.dataset.label==="합계"||it.parsed.y>=5e5,
+    callbacks:{title:it=>it[0]?`${it[0].label} · ${half(idx[it[0].dataIndex])}`:"",label:c=>`${c.dataset.label} ${fWon(c.parsed.y)}`,
+     labelColor:c=>({borderColor:"transparent",backgroundColor:c.dataset.label==="합계"?col:ly[c.datasetIndex][1]}),
+     footer:it=>{if(!it[0])return"";const q=it[0].dataIndex,i=idx[q],f=[];if(ev[q])f.push(ev[q]);if(sk&&i>sk.a&&i<=Math.max(sk.b,sk.a+1))f.push(sk.n+" 구간");return f.join(" · ")}}}},
+  scales:{x:{grid:{display:false},border:{display:false},
+    afterBuildTicks(s){const w=s.width||300,pick=[];tickM.forEach((m,j)=>{const q=qOf(m),p=q/(idx.length-1)*w;if(j===tickM.length-1){while(pick.length&&p-pick[pick.length-1].p<46)pick.pop();pick.push({q,p})}else if(!pick.length||p-pick[pick.length-1].p>=46)pick.push({q,p})});s.ticks=pick.map(o=>({value:o.q}))},
+    ticks:{color:C.t3,font:{size:10.5,lineHeight:1.15},padding:0,maxRotation:0,autoSkip:false,align:"inner",callback:v=>{const i=mOf(v),[y,m]=ym(i);return [`${y}년`,`${manAge(y,m)}세`]}}},
+   y:{stacked:true,position:"right",beginAtZero:true,suggestedMax:mxV*1.12,grid:{color:dark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)"},border:{display:false},
+    ticks:{color:C.t3,font:{size:10},maxTicksLimit:8,callback:v=>v===0?"0":`${+(v/1e8).toFixed(1)}억`}}}}})}
+const fireSimUpd=()=>{if(!$("srT"))return;const x=slSim();if($("hyV"))$("hyV").textContent=ymT(fireCore().nv);if($("slB"))$("slB").innerHTML=slBtns();$("srL").textContent=x.l;$("srP").textContent=x.p||"";$("srP").hidden=!x.ok;$("srT").textContent=x.t;if($("srC")){$("srC").innerHTML=srCmp(x);$("srC").className=srCls(x)}$("srT").style.color=x.ok?"":"var(--up)";$("srH").innerHTML=x.h;stLastX=x;stjDraw();if($("fsL"))$("fsL").textContent=slSum(x);stUpd();fsUpd();fwUpd();axUpd();mxStale()};
 // ── 최대 인출률 역산: 다른 설정은 고정, 기준 나이 잔액(현재가치)이 목표 이상인 최대 연 인출률 (0~10%, 0.01%p)
 const MX_T=[{n:"0%",f:0},{n:"25%",f:0.25},{n:"50%",f:0.5},{n:"75%",f:0.75},{n:"100%",f:1},{n:"125%",f:1.25},{n:"150%",f:1.5}]; // 기준 나이 목표 잔액 = 시작 자산 × f
 const mtMT=()=>fWon(FIRE_BASE*MX_T[mtGet()].f),mtST=()=>{if(!mtGet())return "남기지 않아도 돼요";const n=new Date(),y=FIRE_END+1-(n.getFullYear()+n.getMonth()/12);return `명목 ${fWon(FIRE_BASE*MX_T[mtGet()].f*Math.pow(1+FIRE_INFL,y))}`};
@@ -2031,19 +2132,19 @@ const slBtns=()=>[["급락",1],["횡보",3],["약세5년",2],["약세10년",4]].
 const ssBtns=()=>[0,1,2].map(m=>`<button type="button" class="sso${m===ssGet()?" on":""}" data-ss="${m}" aria-pressed="${m===ssGet()}">${ssT(m,snGet())}</button>`).join("");
 const fireSm=()=>{
  const x=slSim();
- const so=LS.get("fl","1")==="1";return `<div class="fsub" id="fsm"><button type="button" class="fst fsb" data-k="fl" aria-expanded="${so}"><b>자산 수명</b><span class="fss" id="fsL">${slSum(x)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fbd"${so?"":" hidden"}><div class="ftw"><div class="ftl"><div class="wrl" id="srL">${x.l}</div><div class="srt"><div class="ftv" id="srT"${x.ok?"":' style="color:var(--up)"'}>${x.t}</div><span class="${srCls(x)}" id="srC" title="목표 잔액 대비">${srCmp(x)}</span></div><div class="srp" id="srP"${x.ok?"":" hidden"}>${x.p||""}</div></div><div class="ftp"><div class="srh" id="srH">${x.h}</div></div></div><div class="slh">스트레스 모드</div><div class="slb" id="slB">${slBtns()}</div><div class="slh">충격 시점</div><div class="ssg" id="ssB">${ssBtns()}</div><div class="slh">계좌별 잔액 (세후)</div><div class="asg" id="srG">${stGraph(x)}</div><div class="nsbb"><button type="button" class="a2db" id="nsdb">연도별 상세</button></div></div></div>`};
+ const so=LS.get("fl","1")==="1";return `<div class="fsub" id="fsm"><button type="button" class="fst fsb" data-k="fl" aria-expanded="${so}"><b>자산 수명</b><span class="fss" id="fsL">${slSum(x)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fbd"${so?"":" hidden"}><div class="ftw"><div class="ftl"><div class="wrl" id="srL">${x.l}</div><div class="srt"><div class="ftv" id="srT"${x.ok?"":' style="color:var(--up)"'}>${x.t}</div><span class="${srCls(x)}" id="srC" title="목표 잔액 대비">${srCmp(x)}</span></div><div class="srp" id="srP"${x.ok?"":" hidden"}>${x.p||""}</div></div><div class="ftp"><div class="srh" id="srH">${x.h}</div></div></div><div class="slh">스트레스 모드</div><div class="slb" id="slB">${slBtns()}</div><div class="slh">충격 시점</div><div class="ssg" id="ssB">${ssBtns()}</div><div class="slh">계좌별 잔액 (세후)</div><div class="cbox stj"><canvas id="stjC" role="img" aria-label="계좌별 잔액 추이"></canvas></div>${(stLastX=x,"")}<div class="nsbb"><button type="button" class="a2db" id="nsdb">연도별 상세</button></div></div></div>`};
 // 자산 잔액이 목표 잔액보다 큰지/작은지 꺾쇠로 표기 (정확히 같을 때만 표기 없음)
 const srCmp=x=>{if(!x.ok)return "";const tg=axTgt();if(!(tg>0))return "";const d=x.b-tg;if(Math.abs(d)<5000)return "";const up=d>0;return `<svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="${up?"2.5,8 6,4.5 9.5,8":"2.5,4 6,7.5 9.5,4"}"/></svg>${fWon(Math.abs(d))}`};
 const srCls=x=>{const h=srCmp(x);return h?(x.b>axTgt()?"src up":"src dn"):"src"};
 const slSum=x=>x.ok?`현재가치 ${x.t}`:`${x.t} 소진`;
 const fpOpen=()=>LS.get("fp","1")==="1";
 const fpSum=()=>{const [y,m]=fyGet().split("-");return `개시일 ${y.slice(2)}/${m} · 인출률 ${(wrGet()/10).toFixed(2)}% · 월${Math.round(wrCalc(wrGet()).m/1e4)}만`};
-const fireHTML=()=>{const D=fpData(),W=n=>n.toLocaleString("en-US")+"원",L=a=>a.map(x=>`<div class="fpi"><span>${x[0]}</span><span>${W(x[1])}</span></div>`).join("");return `<section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">${W(FIRE_BASE)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
-<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb${fvGet()?"":" fpoff"}" id="fpVb"><div class="fph"><span>가치주 종목</span><div class="fvr"><b>${W(D.sv)}</b><button type="button" class="sw${fvGet()?" on":""}" id="fpVt" aria-pressed="${!!fvGet()}" aria-label="가치주 합산 포함"><b></b></button></div></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div><p class="fpn fpnt">소액투자와 현금성자산은 파이어 전 생활비 사용으로 제외되었어요</p></div></section><section class="sec ov"><button type="button" class="sh fpsh" id="fpPh" aria-expanded="${fpOpen()}"><b>인출 계획<span class="inf" role="button" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</span></b><span class="fpsum fpsm2" id="fpPs">${fpSum()}</span><span class="fpx">파이어 자산 합산금액 기준</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpwb"${fpOpen()?"":" hidden"}>${fpCmp?`<div class="fpcb">기본값 기준으로 보는 중이에요 · 수정은 “내 설정 보기”로 돌아간 뒤에 할 수 있어요</div>`:""}${fireTerm()}${fireRt()}${fireSt()}${fireSx()}${fireMx()}${fireSm()}<div class="fprs"><span class="fpic"><button type="button" id="fpCopy" aria-label="설정 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="12.4" height="12.4" rx="3.4"/><rect class="f" x="8.8" y="8.8" width="12.4" height="12.4" rx="3.4"/></svg></button><button type="button" id="fpEdit" aria-label="설정 붙여넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button type="button" id="fpCmpBtn" class="fpcmp${fpCmp?" on":""}${fpIsDef()?" dis":""}" aria-pressed="${!!fpCmp}">${fpCmp?"내 설정 보기":"기본값과 비교"}</button></span><button type="button" id="fpReset">초기화</button></div></div></section>${fireWt()}${fireMemo()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
+const fireHTML=()=>{const D=fpData(),W=n=>n.toLocaleString("en-US")+"원",L=a=>a.map(x=>`<div class="fpi"><span>${x[0]}</span><span>${W(x[1])}</span></div>`).join("");return `<div class="fptop"><section class="sec ov"><button type="button" class="sh fpsh" id="fpHd" aria-expanded="${LS.get("fo","0")==="1"}"><b>파이어 자산</b><span class="fpsum">${W(FIRE_BASE)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpbd"${LS.get("fo","0")==="1"?"":" hidden"}>
+<div class="fpm"><div class="fpt"><span>합산 금액</span><b>${W(FIRE_BASE)}</b></div><div class="fpb"><div class="fph"><span>기타 자산금액</span><b>1,408,000,000원</b></div><div class="fpn">토지보상금 · 결혼지원금 · 아파트 지분 · 임대보증금</div></div><div class="fpb"><div class="fph"><span>미국지수 종목</span><b>${W(D.su)}</b></div>${L(D.us)}</div><div class="fpb${fvGet()?"":" fpoff"}" id="fpVb"><div class="fph"><span>가치주 종목</span><div class="fvr"><b>${W(D.sv)}</b><button type="button" class="sw${fvGet()?" on":""}" id="fpVt" aria-pressed="${!!fvGet()}" aria-label="가치주 합산 포함"><b></b></button></div></div>${L(D.vl)}</div><div class="fpb"><div class="fph"><span>주거 예상 비용</span><b style="color:var(--down)">-600,000,000원</b></div><div class="fpi"><span>아파트</span><span>540,000,000원</span></div><div class="fpi"><span>인테리어</span><span>50,000,000원</span></div><div class="fpi"><span>가전·가구</span><span>10,000,000원</span></div></div></div><p class="fpn fpnt">소액투자와 현금성자산은 파이어 전 생활비 사용으로 제외되었어요</p></div></section>${fireWt()}</div><section class="sec ov"><button type="button" class="sh fpsh" id="fpPh" aria-expanded="${fpOpen()}"><b>인출 계획<span class="inf" role="button" data-pnl="인출 계획" aria-label="인출 계획 설명" style="margin-left:5px">!</span></b><span class="fpsum fpsm2" id="fpPs">${fpSum()}</span><span class="fpx">파이어 자산 합산금액 기준</span><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button><div class="fpwb"${fpOpen()?"":" hidden"}>${fpCmp?`<div class="fpcb">기본값 기준으로 보는 중이에요 · 수정은 “내 설정 보기”로 돌아간 뒤에 할 수 있어요</div>`:""}<div class="fpcols"><div class="fpcL">${fireTerm()}${fireRt()}${fireSt()}${fireSx()}${fireMx()}</div><div class="fpcR">${fireSm()}</div></div><div class="fprs"><span class="fpic"><button type="button" id="fpCopy" aria-label="설정 복사"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="12.4" height="12.4" rx="3.4"/><rect class="f" x="8.8" y="8.8" width="12.4" height="12.4" rx="3.4"/></svg></button><button type="button" id="fpEdit" aria-label="설정 붙여넣기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button type="button" id="fpCmpBtn" class="fpcmp${fpCmp?" on":""}${fpIsDef()?" dis":""}" aria-pressed="${!!fpCmp}">${fpCmp?"내 설정 보기":"기본값과 비교"}</button></span><button type="button" id="fpReset">초기화</button></div></div></section>${fireMemo()}<div class="fpf"><p>파이어 탭을 벗어나면 ${FIRE_KEEP>=60000?FIRE_KEEP/60000+"분":FIRE_KEEP/1000+"초"} 뒤 잠겨요</p><div class="fpr"><button id="fpLock" type="button">바로 잠그기</button></div></div>`};
 // 파이어 탭 잠금: 탭엔 들어가되 카드는 숨기고 중앙 비밀번호 입력만 보여줘요 (금액 숨김 팝업과 별개)
 function fireRender(){
  const f=$("firep");if(!fireOk)fpCmp=0;
- f.classList.toggle("cmp",!!fpCmp);if(fireOk){const ae=document.activeElement,mf=ae&&ae.id==="mmT"?[ae.selectionStart,ae.selectionEnd]:null;f.innerHTML=fireHTML();const mt=$("mmT");if(mt){if(mf){mt.focus({preventScroll:true});mt.setSelectionRange(mf[0],mf[1])}}return}
+ f.classList.toggle("cmp",!!fpCmp);if(fireOk){const ae=document.activeElement,mf=ae&&ae.id==="mmT"?[ae.selectionStart,ae.selectionEnd]:null;f.innerHTML=fireHTML();stjDraw();const mt=$("mmT");if(mt){if(mf){mt.focus({preventScroll:true});mt.setSelectionRange(mf[0],mf[1])}}return}
  f.innerHTML=`<div class="fpg"><p>파이어 탭을 보려면<br>비밀번호를 입력해 주세요.</p><input class="pwin" id="fpIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호"><div class="pwerr" id="fpErr"></div></div>`;
  const i=$("fpIn"),err=$("fpErr");
  const go=()=>{
@@ -2149,10 +2250,13 @@ function wideApply(){const sc=$("sc"),l=$("list"),nt=$("note");let sd=$("side");
  if(isWide()){if(!sd){sd=document.createElement("aside");sd.id="side";sd.setAttribute("aria-label","종목");sc.appendChild(sd)}if(l.parentNode!==sd){sd.appendChild(l);sd.appendChild(nt)}if(lview==="list")goTab("chart")}
  else if(sd){track.prepend(l);sc.appendChild(nt);sd.remove();applyTab(true)}}
 wideMQ.addEventListener("change",wideApply);wideApply();
+// 넓은 화면: 자산 수명 차트가 가로로 커지면 글자만 모바일 크기로 유지
+{const ssc=()=>{document.querySelectorAll(".asg").forEach(e=>{const w=e.clientWidth-32;e.style.setProperty("--ssc",isWide()&&w>360?(360/w).toFixed(3):"1")})};
+ window.stScale=ssc;addEventListener("resize",ssc);new MutationObserver(()=>ssc()).observe(document.body,{childList:true,subtree:true})}
 // 좌우 드래그: 손가락을 따라 화면이 움직이고, 손을 떼면 가까운 탭으로 자리 잡음
 let tx0=0,ty0=0,tt0=0,tdrag=0,ttrack=false;
 pager.addEventListener("touchstart",e=>{
- ttrack=!isWide()&&e.touches.length===1&&!(e.target.closest&&e.target.closest("select,input,.axg svg,.asg svg,#totalChart,#compChart")); // 차트 위 좌우 드래그는 툴팁용(탭 넘김 제외)
+ ttrack=!isWide()&&e.touches.length===1&&!(e.target.closest&&e.target.closest("select,input,.axg svg,.asg svg,#totalChart,#compChart,#stjC")); // 차트 위 좌우 드래그는 툴팁용(탭 넘김 제외)
  if(!ttrack)return;
  const t=e.touches[0];tx0=t.clientX;ty0=t.clientY;tt0=Date.now();tdrag=0;
 },{passive:true});
@@ -2371,10 +2475,14 @@ setTimeout(closeIntro,6000);
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 
+// 터치 후 손을 떼면 브라우저가 mouseout을 보내 툴팁이 사라지는 것을 막음 (바깥을 누르거나 스크롤하면 닫힘)
+let lastTouch=0;["touchstart","touchmove","touchend"].forEach(t=>document.addEventListener(t,()=>{lastTouch=Date.now()},{passive:true,capture:true}));
+// PC: 클릭하면 그 자리에 툴팁 고정(마우스를 움직여도 유지). 차트의 다른 곳을 클릭하면 그 자리로 옮기고, 바깥을 누르거나 스크롤하면 닫힘
+try{Chart.register({id:"touchKeep",beforeEvent(c,a){const t=a.event&&a.event.type;if(t==="click"){c.$pin=1;return}if(c.$pin&&(t==="mousemove"||t==="mouseout"))return false;if((t==="mouseout"||t==="pointerleave")&&Date.now()-lastTouch<800)return false}})}catch(e){}
 // 툴팁 닫기: 차트 바깥을 누르거나, 스크롤하면 닫힘 (스크롤 중에는 툴팁을 보이지 않음)
 function hideTips(except){
- [chartInst,compInst,pieInst].forEach(c=>{
-  if(!c||c.canvas===except)return;
+ [chartInst,compInst,pieInst,stjInst].forEach(c=>{
+  if(!c||c.canvas===except)return;c.$pin=0;
   try{
    if(!c.tooltip||!c.tooltip.getActiveElements().length)return;
    c.setActiveElements([]);
@@ -2390,8 +2498,8 @@ setMode(mode);syncNet();syncL();syncEye();items=build(SNAPSHOT);
 try{chartRows=buildChart(SNAPSHOT_CHART);const n0=parseOtherNet(SNAPSHOT_OTHER);if(n0)NET=n0;PW=parseOtherPw(SNAPSHOT_OTHER);OTHER=parseOtherInfo(SNAPSHOT_OTHER,true)}catch(e){}
 syncNet();render();if(fireOk)fireRender();applyTab(true);load(false); // 스냅샷 종목값으로 파이어 합산 금액 다시 계산 (첫 렌더는 종목 로드 전)
 
-(function(){const ap=$("app"),b=$("cpBtn");function ap_(){const c=LS.get("cp","0")==="1";ap.classList.toggle("cp",c);b.textContent=c?"펼치기":"접기";b.setAttribute("aria-expanded",!c)}
-b.onclick=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};ap_()})();
+(function(){const ap=$("app"),b=$("cpBtn"),t=$("cpTab");function ap_(){const c=LS.get("cp","0")==="1";ap.classList.toggle("cp",c);b.textContent=c?"펼치기":"접기";b.setAttribute("aria-expanded",!c);t.setAttribute("aria-expanded",!c);t.setAttribute("aria-label",c?"상단 정보 펼치기":"상단 정보 접기")}
+const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.onclick=tg;ap_()})();
 
 (function(){const m=$("fpPm"),cl=()=>{m.hidden=true};$("fpPc").onclick=cl;m.onclick=e=>{if(e.target===m)cl()};
  $("fpPa").onclick=()=>{const {out,err}=fpParse($("fpPt").value),n=Object.keys(out).length,pe=$("fpPe");
