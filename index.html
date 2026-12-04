@@ -1730,7 +1730,7 @@ function wfDlg(){const ha=haGet(),W=360,X0=52,BW=W-X0-8,G=26;let y=8,o="",pc=0;
   sub.forEach((l,j)=>o+=`<text class="t3" x="${X0+16}" y="${y+40+j*16}">${l}</text>`);
   pc=cy;y+=h+G});
  const a=y-G;o+=`<line class="ln" x1="22" y1="${pc+16}" x2="22" y2="${y-4}"/><path class="ar" d="M17 ${y-6}l5 6 5-6z"/><text class="t3" x="${X0}" y="${a+G/2+4}">모두 써도 부족하면</text><rect class="ex" x="6" y="${y+1}" width="${W-14}" height="34" rx="17"/><text class="ext" x="${(W-8)/2+4}" y="${y+23}" text-anchor="middle">자산 소진</text>`;y+=42;
- const nt=[`매달 생활비(+전년도 양도세)를 1번부터 채워요`,`55세 판정은 사람별이에요 (Naem·Su)`,`연금 안에서는 VOO(전환분)를 QQQ보다 먼저 써요`,ha>55?`Naem ${ha}세(후반기) 전에는 2번 없이 연금을 3번 다음에 꺼내요`:`Naem ${ha}세(후반기 시작) 전에는 2번을 건너뛰어요`];
+ const nt=[`매달 생활비(+전년도 양도세)를 1번부터 채워요`,`55세 판정은 사람별이에요 (Naem·Su)`,`연금 안에서는 VOO(전환분)를 QQQ보다 먼저 써요`,`ISA 해지 후 남은 돈은 직투 VOO로 옮겨요`,ha>55?`Naem ${ha}세(후반기) 전에는 2번 없이 연금을 3번 다음에 꺼내요`:`Naem ${ha}세(후반기 시작) 전에는 2번을 건너뛰어요`];
  return `<div class="a2d" id="a2d" role="dialog" aria-modal="true" aria-label="인출 순서"><div class="a2dp" style="max-width:420px"><div class="a2dh"><b>인출 순서</b><span>생활비를 어디서부터 꺼내는지</span><button type="button" class="a2dx" id="a2dx" aria-label="닫기">✕</button></div><div class="wfb"><svg class="wfs" viewBox="0 0 ${W} ${y}" role="img" aria-label="현금, 연금 한도 안, 직투, ISA, 연금 나머지 순서로 인출">${o}</svg></div><p class="a2dn">${nt.join("<br>")}</p></div></div>`}
 const nsDW=()=>{const d=$("a2d"),t=d&&d.querySelector(".a2df"),sc=d&&d.querySelector(".a2ds");if(!t)return;const o=[...t.querySelectorAll("tr.a2dd:not([hidden])")];o.forEach(r=>r.hidden=true);t.style.setProperty("--dw",Math.min(t.offsetWidth,sc.clientWidth)+"px");o.forEach(r=>r.hidden=false)};
 function nsDetail(){const r=nsSim({log:1,sx:slV}),A=a2Amt,nm=LS.get("a2n","0")==="1",k=r.k;
@@ -2037,13 +2037,13 @@ const stGraph=x=>{const sgU=++sgC;
  
  if(cxv!==null&&k.ci>0&&k.ci!==k.nv&&k.ci<ser.length)o+=dot(cxv.toFixed(1),ser[k.ci])+lab(cxv,ser[k.ci]);
  const gm0=x.r&&x.r.gm,gxx=gm0>0&&gm0<n&&gm0<ser.length?X(gm0):null;let vOx=null;
- // 화살표 표시(연금 소진 → 증여 → VOO 소진 → ISA 매도 순): 앞서 놓인 문구와 가로로 겹치면 한 단씩 위로
+ // 화살표 표시(연금 소진 → 증여 → VOO 소진 → ISA 원금 인출 순): 앞서 놓인 문구와 가로로 겹치면 한 단씩 위로
  {const fst=a=>{for(let i=1;i<a.length&&i<n;i++)if(a[i-1]>=1&&a[i]<1)return i;return -1};
   const vi=fst(ly[3][2]),pi=fst(ly[0][2]),im=x.r&&x.r.im>0&&x.r.im<n?x.r.im:-1,am=[];
   if(pi>0)am.push({x:X(pi),y:Y(Math.max(cum[0][1][pi],0)),s:"#f59f00",t:"연금 소진",hw:21});
   if(gxx!==null)am.push({x:gxx,y:Y(ser[gm0]),s:"#f04452",t:x.r.gs>0?"증여 · 1년 내 매도":"증여",hw:x.r.gs>0?40:11,red:x.r.gs>0});
   if(vi>0)am.push({x:X(vi),y:Y(Math.max(cum[3][0][vi],0)),s:"#ff8ab4",t:"VOO 소진",hw:21});
-  if(im>0)am.push({x:X(im),y:Y(Math.max(cum[1][1][im],0)),s:"#3182f6",t:"ISA 매도",hw:20});
+  if(im>0)am.push({x:X(im),y:Y(Math.max(cum[1][1][im],0)),s:"#3182f6",t:"ISA 원금 인출",hw:30});
   const same=(a,b)=>Math.abs(a.x-b.x)<5,gw=q=>Math.max(...am.filter(u=>same(u,q)).map(u=>u.hw));
   const ST=11,TOP=37;am.forEach((q,k)=>{const h=gw(q);q.c=Math.min(Math.max(q.x,L+h),R-h);q.ty=q.y-20;am.slice(0,k).forEach(u=>{if(Math.abs(u.c-q.c)<u.hw+q.hw+4)q.ty=Math.min(q.ty,u.ty-ST)})});
   if(am.length){const lo=Math.min(...am.map(q=>q.ty));if(lo<TOP)am.forEach(q=>{q.ty+=TOP-lo})}
@@ -2119,7 +2119,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    if(pi>0)ord.push({x:px(pi),y:py(lyS(0,pi)),s:"#f59f00",t:"연금 소진"});
    if(gm>0)ord.push({x:px(gm),y:py(lyS(2,gm)),s:C.up,t:gtx,red:x.r.gs>0});
    if(vi>0)ord.push({x:px(vi),y:py(lyS(2,vi)),s:"#ff8ab4",t:"VOO 소진"});
-   if(im>0)ord.push({x:px(im),y:py(lyS(1,im)),s:"#3182f6",t:"ISA 매도"});
+   if(im>0)ord.push({x:px(im),y:py(lyS(1,im)),s:"#3182f6",t:"ISA 원금 인출"});
    const arrow=(o,ty)=>{dot(o.x,o.y,o.s);const y2=o.y-6;if(y2-ty>12){c.strokeStyle=C.t3;c.lineWidth=1.2;c.beginPath();c.moveTo(o.x,ty+4);c.lineTo(o.x,y2-5);c.stroke();c.fillStyle=C.t3;c.beginPath();c.moveTo(o.x-3.5,y2-6);c.lineTo(o.x+3.5,y2-6);c.lineTo(o.x,y2);c.closePath();c.fill()}};
    // 순서대로 놓되, 앞서 놓인 문구와 가로로 겹치면 한 단씩 위로
    c.font=font(11,700);const ST=16,TOP=a.top+32,cl=(v,w)=>Math.min(Math.max(v,a.left+2),a.right-w-2),same=(p,q)=>Math.abs(p.x-q.x)<5;
