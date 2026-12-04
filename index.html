@@ -1887,12 +1887,12 @@ function nsSim(o={}){
  const k=fireCore(o),n=k.sp.n,nv=k.nv,[y0,m0]=k.fy.split("-").map(Number),T=o.notax?0:1,inf=Math.pow(1+FIRE_INFL,1/12);
  const qcV=qcGet(),isA=iaGet()*1e7,isY=iyGet(),gi=gfGet()&&nv<n?Math.max(nv+1-12,1):-1,isI=isA>0?1+isY*12:-1;
  const cal=i=>{const t=y0*12+m0-1+i-1;return [Math.floor(t/12),t%12+1,t]};
- const pth=sxPath(o.sx==null?sxGet():o.sx,o.ss==null?ssGet():o.ss,o.rb==null?rbGet():o.rb,nv,k.rv,k.rq);
+ const sxI=o.sx==null?sxGet():o.sx,pth=sxPath(o.sx==null?sxGet():o.sx,o.ss==null?ssGet():o.ss,o.rb==null?rbGet():o.rb,nv,k.rv,k.rq);
  const mk=b=>({b,cma:0,isa:{v:0,p:0,s:-1},pen:{v:0,q:0,p:0},dv:{v:0,b:0},dq:{v:0,b:0},g:0,pt:0,pw:0,L:Infinity});
  const P=[mk(FIRE_BIRTH),mk(AX_SB)],[N,S]=P,nm=p=>p===N?"Naem":"Su";
- const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,qm=-1,im=-1,imN=[],cm=0,cyr=y0;
+ const tx={cg:0,dv:0,isa:0,pen:0},ev=[];let df=1,due=0,ex=0,isaSum=0,isaStop=0,gift=0,gm=-1,gs=-1,qm=-1,im=-1,imN=[],hm=-1,hmN=[],wm=-1,cm=0,cyr=y0;const evO=new Set(),pS=p=>{if(!evO.has("r"+nm(p))){evO.add("r"+nm(p));evA(cyr,`연금 수령 시작 (${nm(p)})`)}}; // 사람별 첫 1회 메모
  // o.log: 연도별 상세용 기록 (r: 현재 가치, m: 명목)
- const LG=o.log?{}:null,yl=y=>LG[y]||(LG[y]={r:{},m:{},ev:[]}),lgA=(key,v)=>{if(!LG||!(v>0))return;const Y=yl(cyr);Y.r[key]=(Y.r[key]||0)+v/df;Y.m[key]=(Y.m[key]||0)+v},evA=(y,t)=>{ev.push([y,t]);if(LG)yl(y).ev.push(t)};
+ const LG=o.log?{}:null,yl=y=>LG[y]||(LG[y]={r:{},m:{},ev:[]}),lgA=(key,v)=>{if(!LG||!(v>0))return;const Y=yl(cyr);Y.r[key]=(Y.r[key]||0)+v/df;Y.m[key]=(Y.m[key]||0)+v},evA=(y,t,mo)=>{ev.push([y,t]);if(LG){const Y=yl(y);Y.ev.push(t);(Y.em||(Y.em=[])).push(mo==null?cm:mo)}};
  const addT=(key,v)=>{if(v>0){tx[key]+=v/df;lgA("x"+key,v)}};
  const put=(x,a)=>{x.v+=a;x.b+=a};
  const sell=(x,a)=>{if(a<=0||x.v<=0)return 0;a=Math.min(a,x.v);const g=a*(1-x.b/x.v);x.b-=x.b*a/x.v;x.v-=a;return g};
@@ -1902,29 +1902,32 @@ function nsSim(o={}){
  const fromD=(need,key)=>{for(const p of [S,N]){if(need<=0)break;const x=p[key],a=Math.min(need,x.v);if(a<=0)continue;p.g+=sell(x,a);need-=a;lgA(key,a);if(key==="dq"&&p===S&&gm>0&&gs<0&&cm<=gm+12){gs=cm;evA(cyr,"증여 1년 안에 Su가 매도 (이월과세 확인)")}}return need}; // 증여받은 Su 몫(취득가 높음) 먼저
  const penTake=(p,a,vf)=>{const w=p.pen;if(vf){const x=Math.min(a,w.v);w.v-=x;a-=x;w.q-=Math.min(a,w.q)}else{const x=Math.min(a,w.q);w.q-=x;a-=x;w.v-=Math.min(a,w.v)}};
  // 연금: 원금(비과세) → 연 1,500만원·연금수령한도 안에서 저율 → (lo가 아니면) 나머지 16.5%. vf=VOO 먼저
+ // lo: 1=수령한도 안만 · 2=원금·저율만(16.5% 없음, 두 사람 모두 먼저) · 0=16.5%까지
  const fromPen=(need,y,vf,lo)=>{
   for(const p of P){if(need<=0)break;if(age(p,y)<55)continue;const w=p.pen;let cap=vf?w.v:w.q;if(cap<=0)continue;
-   const pr=Math.min(need,w.p,cap,lo?Math.max(p.L-p.pw,0):Infinity);if(pr>0){penTake(p,pr,vf);w.p-=pr;need-=pr;cap-=pr;p.pw+=pr;lgA("pp",pr)}
+   const pr=Math.min(need,w.p,cap,lo===1?Math.max(p.L-p.pw,0):Infinity);if(pr>0){penTake(p,pr,vf);w.p-=pr;need-=pr;cap-=pr;p.pw+=pr;lgA("pp",pr);pS(p)}
    const a=age(p,y),r=a<70?0.055:a<80?0.044:0.033,lim=Math.max(Math.min(15000000-p.pt,p.L-p.pw),0);
-   if(need>0&&cap>0&&lim>0){const g=Math.min(need/(1-r*T),lim,cap);penTake(p,g,vf);need-=g*(1-r*T);cap-=g;addT("pen",g*r*T);p.pt+=g;p.pw+=g;lgA("pl",g)}
-   if(!lo&&need>0&&cap>0){const g=Math.min(need/(1-0.165*T),cap);penTake(p,g,vf);need-=g*(1-0.165*T);addT("pen",g*0.165*T);p.pw+=g;lgA("ph",g)}}
+   if(need>0&&cap>0&&lim>0){const g=Math.min(need/(1-r*T),lim,cap);penTake(p,g,vf);need-=g*(1-r*T);cap-=g;addT("pen",g*r*T);p.pt+=g;p.pw+=g;lgA("pl",g);pS(p)}
+   if(!lo&&need>0&&cap>0){const g=Math.min(need/(1-0.165*T),cap);penTake(p,g,vf);need-=g*(1-0.165*T);addT("pen",g*0.165*T);p.pw+=g;lgA("ph",g);pS(p);(hm<0&&(hm=cm)),(hm===cm&&!hmN.includes(nm(p))&&hmN.push(nm(p)));if(!evO.has("h"+nm(p))){evO.add("h"+nm(p));evA(cyr,`연금 16.5% 인출 (${nm(p)})`)}}}
   return need};
  const fromIsa=(need,t,y)=>{for(const p of P){if(need<=0)break;const w=p.isa;if(w.v<=0)continue;
-   if(w.p>0&&w.v>w.p){const a=Math.min(need,w.p);w.v-=a;w.p-=a;need-=a;(im<0&&(im=cm)),(im===cm&&!imN.includes(nm(p))&&imN.push(nm(p))),lgA("ia",a);if(need<=0)continue}
+   if(w.p>0&&w.v>w.p){const a=Math.min(need,w.p);w.v-=a;w.p-=a;need-=a;(im<0&&(im=cm)),(im===cm&&!imN.includes(nm(p))&&imN.push(nm(p))),lgA("ia",a);if(!evO.has("i"+nm(p))){evO.add("i"+nm(p));evA(cyr,`ISA 원금 인출 (${nm(p)})`)}}}
+  for(const p of P){if(need<=0)break;const w=p.isa;if(w.v<=0)continue; // 두 사람 원금을 다 쓴 뒤에 해지
    const gn=Math.max(w.v-w.p,0),tt=t-w.s>=36?Math.max(gn-2000000,0)*0.099*T:gn*0.154*T,net=w.v-tt,a=Math.min(need,net);addT("isa",tt);
-   put(p.dv,net-a);need-=a;w.v=0;w.p=0;(im<0&&(im=cm)),(im===cm&&!imN.includes(nm(p))&&imN.push(nm(p))),lgA("ia",a);lgA("io",net-a);evA(y,`${nm(p)} ISA 해지`)}
+   put(p.dv,net-a);need-=a;w.v=0;w.p=0;(im<0&&(im=cm)),(im===cm&&!imN.includes(nm(p))&&imN.push(nm(p))),lgA("ia",a);lgA("io",net-a);evA(y,`ISA 해지 (${nm(p)})`)}
   return need};
  // 55세 전 연금 중도인출(마지막 수단, ISA까지 다 쓴 뒤): 원금(비과세) → 나머지 16.5%. VOO 먼저
  const peN=new Set(),fromPenE=(need,y)=>{
   for(const p of P){if(need<=0)break;if(age(p,y)>=55)continue;const w=p.pen;let cap=w.v+w.q;if(cap<=0)continue;
-   if(!peN.has(p)){peN.add(p);evA(y,`${nm(p)} 연금 중도인출 (55세 전)`)}
-   const pr=Math.min(need,w.p,cap);if(pr>0){penTake(p,pr,1);w.p-=pr;need-=pr;cap-=pr;lgA("pp",pr)}
-   if(need>0&&cap>0){const g=Math.min(need/(1-0.165*T),cap);penTake(p,g,1);need-=g*(1-0.165*T);addT("pen",g*0.165*T);lgA("ph",g)}}
+   if(!peN.has(p)){peN.add(p);evA(y,`연금 중도인출 (${nm(p)})`)}if(wm<0)wm=cm;
+   const pr=Math.min(need,w.p,cap);if(pr>0){penTake(p,pr,1);w.p-=pr;need-=pr;lgA("pp",pr)}}
+  for(const p of P){if(need<=0)break;if(age(p,y)>=55)continue;const w=p.pen,cap=w.v+w.q; // 두 사람 원금을 다 쓴 뒤에 16.5%
+   if(cap>0){const g=Math.min(need/(1-0.165*T),cap);penTake(p,g,1);need-=g*(1-0.165*T);addT("pen",g*0.165*T);lgA("ph",g);(hm<0&&(hm=cm)),(hm===cm&&!hmN.includes(nm(p))&&hmN.push(nm(p)));if(!evO.has("h"+nm(p))){evO.add("h"+nm(p));evA(cyr,`연금 16.5% 인출 (${nm(p)})`)}}}
   return need};
  const draw=(need,i,y,t)=>{
   need=fromCash(need);if(need<=0)return 0;
-  if(i>nv){need=fromPen(need,y,1,1);need=fromPen(need,y,0,1);need=fromD(need,"dv");need=fromD(need,"dq");need=fromIsa(need,t,y);need=fromPen(need,y,1);need=fromPen(need,y,0)} // 후반기: ISA를 연금 한도 초과(16.5%)보다 먼저
-  else{need=fromD(need,"dv");need=fromD(need,"dq");need=fromPen(need,y,1);need=fromPen(need,y,0);need=fromIsa(need,t,y)}
+  if(i>nv){need=fromPen(need,y,1,1);need=fromPen(need,y,0,1);need=fromD(need,"dv");need=fromD(need,"dq");need=fromIsa(need,t,y);need=fromPen(need,y,1,2);need=fromPen(need,y,0,2);need=fromPen(need,y,1);need=fromPen(need,y,0)} // 후반기: ISA를 연금 한도 초과(16.5%)보다 먼저
+  else{need=fromD(need,"dv");need=fromD(need,"dq");need=fromPen(need,y,1,2);need=fromPen(need,y,0,2);need=fromPen(need,y,1);need=fromPen(need,y,0);need=fromIsa(need,t,y)}
   return need>0?fromPenE(need,y):need};
  const ser=[],L5=[[],[],[],[],[]],yb=[];
  // 지금 모두 정리하면 받을 금액(세후, 현재 가치): 현금 · ISA · 연금 · 직투 VOO · 직투 QQQ. 직투 양도세는 그해 실현 이익까지 합쳐 계산, 아직 안 낸 세금(due)은 비율로 뺌
@@ -1939,13 +1942,15 @@ function nsSim(o={}){
    const d1=p.dv.v*AX_DY.v/12,d2=p.dq.v*AX_DY.q/12;p.dv.v*=1+tv-AX_DY.v/12;p.dq.v*=1+tq-AX_DY.q/12;
    put(p.dv,d1*(1-0.15*T));put(p.dq,d2*(1-0.15*T));addT("dv",(d1+d2)*0.15*T);
    p.isa.v*=1+tv;p.pen.v*=1+tv;p.pen.q*=1+tq}
+  if(i===nv+1&&nv>0)evA(y,"후반기 시작");
+  if(sxI>0){if(i===pth.s0+1)evA(y,`충격 시작 (${SX[sxI].n})`);if(i===pth.se+1)evA(y,pth.rn?"충격 끝 · 반등 시작":"충격 끝");if(pth.rn&&i===pth.se+pth.rn+1)evA(y,"반등 끝")}
   if(i===gi){const gv=Math.min(NS_GIFT,N.dq.v);if(gv>0){const f=gv/N.dq.v;N.dq.b-=N.dq.b*f;N.dq.v-=gv;put(S.dq,gv);gift=gv/df;gm=i;lgA("gf",gv);evA(y,"Su에게 QQQ 증여")}}
   // 증여 QQQ 전환: 증여 후 1년이 지난 다음 달부터(이월과세 피함) Su 직투 QQQ 전체를 팔아 Su 직투 VOO로 — 증여 뒤 오른 만큼만 다음 해 양도세
-  if(qcV>=0&&gm>0&&i===gm+13+qcV&&S.dq.v>0){const a=S.dq.v;S.g+=sell(S.dq,a);put(S.dv,a);qm=i;lgA("qv",a);evA(y,"Su QQQ → VOO 전환")}
-  if(k.on&&i===k.ci+1){for(const p of P){lgA("cv",p.pen.q);p.pen.v+=p.pen.q;p.pen.q=0}evA(y,"연금 S&P500 전환")}
+  if(qcV>=0&&gm>0&&i===gm+13+qcV&&S.dq.v>0){const a=S.dq.v;S.g+=sell(S.dq,a);put(S.dv,a);qm=i;lgA("qv",a);evA(y,"QQQ→VOO 전환 (Su)")}
+  if(k.on&&i===k.ci+1){for(const p of P){lgA("cv",p.pen.q);p.pen.v+=p.pen.q;p.pen.q=0}evA(y,"연금 QQQ→VOO 전환")}
   if(!isaStop&&isaSum<isA&&i>=isI&&(i-isI)%12===0){const c=Math.min(NS_ISA,isA-isaSum);
    if(N.dv.v<2*c){isaStop=1;evA(y,"ISA 납입 중단")}
-   else{isaSum+=c;for(const p of P){N.g+=sell(N.dv,c);if(p.isa.s<0)p.isa.s=t;p.isa.v+=c;p.isa.p+=c;lgA("in",c)}}}
+   else{const f0=isaSum===0;isaSum+=c;for(const p of P){N.g+=sell(N.dv,c);if(p.isa.s<0)p.isa.s=t;p.isa.v+=c;p.isa.p+=c;lgA("in",c)}const dn=isaSum>=isA;evA(y,f0&&dn?"ISA 납입":f0?"ISA 납입 시작":dn?"ISA 납입 완료":"")}}
   lgA("sp",k.W*df);lgA("tp",due);const short=draw(k.W*df+due,i,y,t);due=0;if(short>1)evA(y,"자산 소진");
   if(m===12||i===n)for(const p of P){const tt=Math.max(p.g-2500000,0)*0.22*T;due+=tt;addT("cg",tt);p.g=0}
   const z=f=>P.reduce((a,p)=>a+f(p),0)/df,na=netAcc();na.forEach((v,j)=>L5[j].push(v));ser.push(na[0]+na[1]+na[2]+na[3]+na[4]);
@@ -1953,7 +1958,12 @@ function nsSim(o={}){
   if(short>1){ex=i;break}}
  // 끝 잔액(세후): 남은 자산을 모두 정리했다고 보고 세금(직투 양도세, ISA 9.9%, 연금 이익 3.3%)을 뺀 금액
  const fin=ex?0:ser[n-1];
- return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,qm,im,imN,isaSum,ser,L5,yb,ev,LG}}
+ if(LG){const s0v=[k.c0,0,k.pen,k.voo,k.qqq],ln=r5=>r5.length;for(const [j,t] of [[0,"현금 소진"],[3,"VOO 소진"],[2,"연금 소진"]]){const a=L5[j],m=ln(a);for(let i=1;i<=m&&i<n;i++){const pv=i===1?s0v[j]:a[i-2],cv=ex&&i===m?0:a[i-1];if(pv>=1&&cv<1){evA(cal(i)[0],t,i);break}}}
+  // 메모 정리: 달 순서로 정렬, 같은 해 같은 이벤트는 (Naem, Su)로 합침
+  for(const y in LG){const Y=LG[y];if(!Y.ev.length)continue;const z=Y.ev.map((t,j)=>[Y.em?Y.em[j]:0,j,t]).filter(e=>e[2]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),o=[],ix={};
+   for(const [,,t] of z){const mt=t.match(/^(.*) \((Naem|Su)\)$/);if(mt){if(ix[mt[1]]!=null){const g=o[ix[mt[1]]];if(!g.n.includes(mt[2]))g.n.push(mt[2])}else{ix[mt[1]]=o.length;o.push({b:mt[1],n:[mt[2]]})}}else o.push({t})}
+   Y.ev=o.map(g=>g.t!=null?g.t:`${g.b} (${["Naem","Su"].filter(q=>g.n.includes(q)).join(", ")})`)}} // 차트 화살표와 같은 기준
+ return {k,ok:!ex,ex,n,fin,tx,sum:tx.cg+tx.dv+tx.isa+tx.pen,gift,gm,gs,qm,im,imN,hm,hmN,wm,isaSum,ser,L5,yb,ev,LG}}
 const nmOn=()=>LS.get("a2n","0")==="1",nmF=i=>nmOn()?Math.pow(1+FIRE_INFL,i/12):1; // 자산 수명 금액 기준: 현재 가치(파이어 시작 때 돈의 가치) / 명목 — 연도별 상세와 같은 설정
 const nmTg=()=>{const o=nmOn();return `<div class="a2nm srnm" role="group" aria-label="금액 기준"><button type="button" data-srn="0" class="${o?"":"on"}">현재 가치</button><button type="button" data-srn="1" class="${o?"on":""}">명목</button></div>`};
 // 자산 수명 화면용: 엔진 결과를 그래프·표 형태로. b = 기준 나이 세후 잔액(현재 가치)
@@ -2078,7 +2088,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  let vi=-1;{const sv=ly[3][2];for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}}if(!(vi>0&&vi<n))vi=-1;
  const gm=x.r&&x.r.gm>0&&x.r.gm<n&&x.r.gm<=last?x.r.gm:-1,gtx=x.r&&x.r.gs>0?"증여 · 1년 내 매도":"증여";
  const ci=k.on&&k.ci>0&&k.ci<n&&k.ci!==k.nv?k.ci:-1,nv=k.nv>0&&k.nv<n?k.nv:-1,sk=x.sk&&x.sk.on&&x.sk.a<n?x.sk:null;
- const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 원금 인출"+(x.r.imN&&x.r.imN.length?" ("+x.r.imN.join("·")+")":""));const pci=k.on&&k.ci+1>1&&k.ci+1<n?k.ci+1:-1;if(pci>0)evA(pci,"연금 QQQ→VOO 전환");const pqm=x.r&&x.r.qm>0&&x.r.qm<n?x.r.qm:-1;if(pqm>0)evA(pqm,"QQQ→VOO 전환 (Su)");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
+ const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 원금 인출 시작");if(x.r&&x.r.hm>0&&x.r.hm<n)evA(x.r.hm,"연금 16.5% 인출 시작");if(x.r&&x.r.wm>0&&x.r.wm<n)evA(x.r.wm,"연금 중도인출 시작");const pci=k.on&&k.ci+1>1&&k.ci+1<n?k.ci+1:-1;if(pci>0)evA(pci,"연금 QQQ→VOO 전환");const pqm=x.r&&x.r.qm>0&&x.r.qm<n?x.r.qm:-1;if(pqm>0)evA(pqm,"QQQ→VOO 전환 (Su)");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
  const half=i=>nv<0?(k.nv>=n?"전반기":"후반기"):i<=nv?"전반기":"후반기",ySum=i=>ser[Math.min(i,last)];
  const font=(s,w)=>`${w||600} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
  const halo=(c,t,xx,yy)=>{c.lineWidth=3;c.strokeStyle=C.card;c.lineJoin="round";c.strokeText(t,xx,yy);c.fillText(t,xx,yy)};
@@ -2120,6 +2130,8 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    if(gm>0)ord.push({x:px(gm),y:py(lyS(2,gm)),s:C.up,t:gtx,red:x.r.gs>0});
    if(vi>0)ord.push({x:px(vi),y:py(lyS(2,vi)),s:"#ff8ab4",t:"VOO 소진"});
    if(im>0)ord.push({x:px(im),y:py(lyS(1,im)),s:"#3182f6",t:"ISA 원금 인출"});
+   {const wm=x.r&&x.r.wm>0&&x.r.wm<n?x.r.wm:-1;if(wm>0)ord.push({x:px(wm),y:py(lyS(0,wm)),s:"#f59f00",t:"연금 중도인출"})}
+   {const hm=x.r&&x.r.hm>0&&x.r.hm<n?x.r.hm:-1;if(hm>0)ord.push({x:px(hm),y:py(lyS(0,hm)),s:"#f59f00",t:"연금 16.5% 인출"})}
    const arrow=(o,ty)=>{dot(o.x,o.y,o.s);const y2=o.y-6;if(y2-ty>12){c.strokeStyle=C.t3;c.lineWidth=1.2;c.beginPath();c.moveTo(o.x,ty+4);c.lineTo(o.x,y2-5);c.stroke();c.fillStyle=C.t3;c.beginPath();c.moveTo(o.x-3.5,y2-6);c.lineTo(o.x+3.5,y2-6);c.lineTo(o.x,y2);c.closePath();c.fill()}};
    // 순서대로 놓되, 앞서 놓인 문구와 가로로 겹치면 한 단씩 위로
    c.font=font(11,700);const ST=16,TOP=a.top+32,cl=(v,w)=>Math.min(Math.max(v,a.left+2),a.right-w-2),same=(p,q)=>Math.abs(p.x-q.x)<5;
