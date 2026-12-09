@@ -2577,7 +2577,7 @@ function shareImgOpen(){shareImgRender(true)}
 function tvOpen(sym,name){const m=$("tvModal"),b=$("tvBox");
  b.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
  const sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";sc.async=true;
- sc.textContent=JSON.stringify({autosize:true,symbol:sym,interval:"D",range:"12M",timezone:"Asia/Seoul",theme:"light",style:"1",locale:"kr",overrides:{"mainSeriesProperties.showPriceLine":true,"mainSeriesProperties.priceLineWidth":1},backgroundColor:"#ffffff",allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:true,hide_volume:true,withdateranges:true,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
+ sc.textContent=JSON.stringify({autosize:true,symbol:sym,interval:"D",range:"12M",timezone:"Asia/Seoul",theme:"light",style:"1",locale:"kr",overrides:{"mainSeriesProperties.showPriceLine":true,"mainSeriesProperties.priceLineWidth":1},backgroundColor:"#ffffff",allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:true,hide_volume:true,withdateranges:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
  b.firstChild.appendChild(sc);m.hidden=false;void m.offsetWidth;m.classList.add("show")}
 function closeSh(m){m=m||$("shModal");m.classList.remove("show");clearTimeout(closeSh.t);closeSh.t=setTimeout(()=>{if(!m.classList.contains("show"))m.hidden=true},340)}
 async function shareImgCopy(){
