@@ -636,6 +636,9 @@ html,body{height:100%;overflow:hidden}
 .shc button.on{background:rgba(49,130,246,.18);border-color:#3182f6;color:#fff}
 .shc button.on i{background:#3182f6;border-color:#3182f6}.shc button.on i::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .shr{display:flex;gap:8px;margin-top:14px}.shs{display:block;flex:1;min-width:0;padding:19px 0;border-radius:16px;background:#3182f6;color:#fff;font-size:18px;font-weight:700}.shs2{flex:none;width:84px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:rgba(255,255,255,.12);color:#fff}.shs2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tvModal{position:fixed;inset:0;z-index:17;background:rgba(0,0,0,0);display:flex;flex-direction:column;justify-content:flex-end;transition:background .3s ease}#tvModal[hidden]{display:none}#tvModal.show{background:rgba(0,0,0,.55)}
+.shs0{position:relative;display:flex;flex-direction:column;width:100%;max-width:520px;margin:0 auto;height:calc(100% - env(safe-area-inset-top,0px) - 28px);max-height:860px;background:#17181b;border-radius:26px 26px 0 0;transform:translateY(102%);transition:transform .34s cubic-bezier(.2,.8,.2,1);overflow:hidden}#tvModal.show .shs0{transform:translateY(0)}
+#tvModal .shs0{height:min(80%,680px)}.tvv{flex:1;min-height:0;padding:4px 12px calc(env(safe-area-inset-bottom,0px) + 14px)}.tvb{height:100%;border-radius:16px;overflow:hidden;background:#fff}.tvb .tradingview-widget-container,.tvb .tradingview-widget-container__widget{height:100%;width:100%}.dt .cvb{grid-column:1/-1;display:block;width:100%;padding:11px 0 2px;margin-top:2px;border-top:1px solid var(--seg);text-align:center;font-size:13px;font-weight:600;color:var(--blue)}
 .shg,.sht{touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}.shg{height:5px;box-sizing:content-box;padding:0}
 .lt{display:flex;align-items:center;gap:6px}.lt .lv{flex:0 1 auto;min-width:0}.cpb{flex:none;margin-left:auto;font-size:12px;font-weight:600;color:var(--t3);padding:8px 4px}
 #app.cp .top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top,0px) + 10px) 20px 8px}
@@ -701,6 +704,7 @@ html,body{height:100%;overflow:hidden}
 <div id="modal" hidden><div class="mb" role="dialog" aria-modal="true"><h3>투자수익</h3><p class="lead">투자수익은 순입금액을 기준으로 상승한 금액을 의미해요. 종목을 사고팔아도 오차 없이 보이는 내 전체 성과예요.</p><div class="sub2">순입금액</div><div class="amt" id="modalAmt">-</div><p>이 금액은 삼성증권(해외, ISA), 신한증권(국내, ISA, 연금), KB증권(국내, 연금, 금현물) 계좌의 순입금액을 모두 합한 금액이에요.</p><button class="ok" id="modalOk">확인</button></div></div>
 <div id="fpPm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="fpPmT"><h3 id="fpPmT">설정 붙여넣기</h3><p class="fpph">복사한 설정이나 Claude가 준 설정을 붙여넣으세요. 넣은 항목만 바뀌어요.</p><textarea id="fpPt" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="fy=2028-01&#10;wr=35&#10;cy=3 ..."></textarea><div class="fppe" id="fpPe" hidden></div><div class="fppb"><button type="button" id="fpPc">취소</button><button type="button" class="ok" id="fpPa">적용</button></div></div></div>
 <div id="pnlModal" hidden><div class="mb" role="dialog" aria-modal="true"><h3 id="pnlT">주가손익</h3><p class="lead" id="pnlP">매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요.</p><button class="ok" id="pnlOk">확인</button></div></div>
+<div id="tvModal" hidden><div class="shs0" role="dialog" aria-label="차트"><div class="shg"></div><div class="sht"><b id="tvT">차트</b><button data-tvclose type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="tvv"><div class="tvb" id="tvBox"></div></div></div></div>
 <div id="shModal" hidden><div class="shs0" role="dialog" aria-label="미리보기"><div class="shg"></div><div class="sht"><b>미리보기</b><button id="shClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="shv" id="shw"><img id="shImg" alt="미리보기 이미지"></div><div class="shp"><div class="shl">포함할 카드</div><div class="shc" id="shc"><button type="button" data-shk="t"><i></i>총 평가금액</button><button type="button" data-shk="p"><i></i>종목 비중</button><button type="button" data-shk="c"><i></i><span data-app>우리집주식</span> vs 미국지수</button><button type="button" data-shk="a"><i></i>자산 추이</button></div><div class="shr"><button class="shs" id="shCopy" type="button">클립보드 복사</button><button class="shs2" id="shSave" type="button" aria-label="공유"><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div></div></div></div>
 <div id="pwModal" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="pwTitle"><h3 id="pwTitle">비밀번호 확인</h3><p>금액 숨김을 해제하려면 비밀번호를 입력해 주세요.</p><input class="pwin" id="pwIn" type="password" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="비밀번호 4자리"><div class="pwerr" id="pwErr" role="alert"></div><div class="pwb"><button class="no" id="pwNo">취소</button></div></div></div>
 
@@ -1465,6 +1469,7 @@ function render(){
    <div class="dt" ${o?"":"hidden"}>
     <div><span>현재가</span><b>${native(it,it.price)}</b></div><div><span>매수단가</span><b>${native(it,it.cost)}</b></div>
     <div><span>평가손익</span><b class="${cls(p)}">${sign(p)}${pTxt}</b></div><div><span>섹터 내 비중</span><b>${(it.v[cur]/sv*100).toFixed(1)}%</b></div>${ex}
+    <button type="button" class="cvb" data-tvs="${/^\d{6}$/.test(it.ticker)?"KRX:"+it.ticker:it.ticker}" data-tvn="${esc(it.name)}">차트 보기</button>
    </div></div>`;
  };
  let pieBody="";
@@ -2543,10 +2548,10 @@ function shareImgRender(show){
 function shareImgOpen(){shareImgRender(true)}
 (function(){
  let d=null;
- const sh=()=>document.querySelector("#shModal .shs0"),md=()=>$("shModal");
+ let dm=$("shModal");const sh=()=>dm.querySelector(".shs0"),md=()=>dm;
  document.addEventListener("pointerdown",e=>{
-  const t=e.target.closest&&e.target.closest("#shModal .shg,#shModal .sht");
-  if(!t||e.target.closest("#shClose")||md().hidden)return;
+  const t=e.target.closest&&e.target.closest("#shModal .shg,#shModal .sht,#tvModal .shg,#tvModal .sht");
+  if(!t||e.target.closest("#shClose,[data-tvclose]"))return;dm=t.closest("#shModal,#tvModal");if(dm.hidden)return;
   d={y:e.clientY,t:performance.now(),dy:0,id:e.pointerId,el:t,cy:e.clientY,s:[[performance.now(),e.clientY]]};
   try{t.setPointerCapture(e.pointerId)}catch(x){}
   sh().style.transition="none";md().style.transition="none";
@@ -2563,12 +2568,18 @@ function shareImgOpen(){shareImgRender(true)}
   const now=performance.now(),dy=d.dy,cy=d.cy,rs=d.s.filter(q=>now-q[0]<=120),v=rs.length>1?(rs[rs.length-1][1]-rs[0][1])/Math.max(1,rs[rs.length-1][0]-rs[0][0]):0;d=null;
   const s0=sh(),m0=md();
   s0.style.transition="";m0.style.transition="";
-  if((dy>0&&cy>window.innerHeight/2)||(dy>24&&v>.5)){s0.style.transform="";m0.style.background="";closeSh()}
+  if((dy>0&&cy>window.innerHeight/2)||(dy>24&&v>.5)){s0.style.transform="";m0.style.background="";closeSh(m0)}
   else{s0.style.transform="";m0.style.background=""}
  };
  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
 })();
-function closeSh(){const m=$("shModal");m.classList.remove("show");clearTimeout(closeSh.t);closeSh.t=setTimeout(()=>{if(!m.classList.contains("show"))m.hidden=true},340)}
+// 트레이딩뷰 무료 차트 위젯을 아래에서 올라오는 팝업으로 (종목 상세의 "차트 보기")
+function tvOpen(sym,name){const m=$("tvModal"),b=$("tvBox");$("tvT").textContent=name||sym;
+ b.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+ const sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";sc.async=true;
+ sc.textContent=JSON.stringify({autosize:true,symbol:sym,interval:"D",timezone:"Asia/Seoul",theme:"light",style:"1",locale:"kr",backgroundColor:"#ffffff",allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
+ b.firstChild.appendChild(sc);m.hidden=false;void m.offsetWidth;m.classList.add("show")}
+function closeSh(m){m=m||$("shModal");m.classList.remove("show");clearTimeout(closeSh.t);closeSh.t=setTimeout(()=>{if(!m.classList.contains("show"))m.hidden=true},340)}
 async function shareImgCopy(){
  if(!shFile)return;
  try{await navigator.clipboard.write([new ClipboardItem({"image/png":shFile})]);toast("이미지를 클립보드에 복사했어요")}catch(e){toast("복사하지 못했어요. 공유 버튼을 이용해 주세요")}
@@ -2579,6 +2590,8 @@ function shareImgSave(){
  const a=document.createElement("a");a.href=shUrl;a.download=APP_NAME+".png";document.body.appendChild(a);a.click();a.remove();toast("이미지를 내려받았어요");
 }
 document.addEventListener("click",e=>{
+ if(e.target.closest&&e.target.closest("[data-tvclose]")||e.target.id==="tvModal"){closeSh($("tvModal"));return}
+ {const tv=e.target.closest&&e.target.closest("[data-tvs]");if(tv){tvOpen(tv.dataset.tvs,tv.dataset.tvn);return}}
  if(e.target.closest&&e.target.closest("[data-shimg]")){shareImgOpen();return}
  const ck=e.target.closest&&e.target.closest("[data-shk]");if(ck){const k=ck.dataset.shk;if(shSel.has(k)){if(shSel.size<2){toast("카드를 1개 이상 선택해 주세요");return}shSel.delete(k)}else shSel.add(k);LS.set("shsel",JSON.stringify([...shSel]));shareImgRender(false);return}
  if(e.target.closest("#shCopy")){shareImgCopy();return}
