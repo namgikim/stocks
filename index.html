@@ -1442,9 +1442,9 @@ document.addEventListener("input",e=>{if(e.target&&/^scSl2?$/.test(e.target.id))
 document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-scavg],.scrs");if(!t)return;const sc=t.closest("section"),sl=sc&&sc.querySelector("input[type=range]");if(!sl)return;
  sl.value=t.classList.contains("scrs")?sc.querySelector(".scb").dataset.fx:t.dataset.scavg;scUpd(sl);if(t.classList.contains("scrs")&&sl.id==="scSl2")LS.set("scv2","")});
 function setMode(m){mode=m}
-let keepFc=false;
+let keepFc=false,preMode=null;
 function render(){
- if(listMode==="pie"&&mode!=="avg"){mode="avg";LS.set("cu","avg");toast("종목 비중은 원화로만 볼 수 있어요")}
+ if(listMode==="pie"&&mode!=="avg"){preMode=mode;mode="avg";toast("종목 비중은 원화로만 볼 수 있어요")}else if(listMode!=="pie"&&preMode){mode=preMode;preMode=null}
  if(useNet&&!NET){useNet=false;syncNet()}
  const sum=(a,k)=>a.reduce((s,x)=>s+x[k][cur],0);
  const tv=sum(items,"v"),tc=sum(items,"c"),base=useNet?NET:tc,tp=tv-base;
