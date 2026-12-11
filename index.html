@@ -1444,7 +1444,7 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 function setMode(m){mode=m}
 let keepFc=false,preMode=null;
 function render(){
- if(listMode==="pie"&&mode!=="avg"){preMode=mode;mode="avg";toast("종목 비중은 원화로만 볼 수 있어요")}else if(listMode!=="pie"&&preMode){mode=preMode;preMode=null}
+ if(listMode==="pie"&&mode!=="avg"){preMode=mode;mode="avg"}else if(listMode!=="pie"&&preMode){mode=preMode;preMode=null}
  if(useNet&&!NET){useNet=false;syncNet()}
  const sum=(a,k)=>a.reduce((s,x)=>s+x[k][cur],0);
  const tv=sum(items,"v"),tc=sum(items,"c"),base=useNet?NET:tc,tp=tv-base;
