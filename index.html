@@ -1975,7 +1975,7 @@ const nmTg=()=>{const o=nmOn();return `<div class="a2nm srnm" role="group" aria-
 function fireSim(o={}){
  const r=nsSim(o),k=r.k,n=k.sp.n,sm=SX[o.sx==null?sxGet():o.sx],ssM=o.ss==null?ssGet():o.ss,s0=ssM===0?0:ssM===1?snGet()*12:k.nv,sn=sm.y*12;
  const ser=[FIRE_BASE,...r.ser],s0v=[k.c0,0,k.pen,k.voo,k.qqq],A=r.L5.map((a,j)=>[s0v[j],...a]);
- if(r.ex){const l=ser.length-1;ser[l]=0;A.forEach(a=>a[l]=0)}
+ let dz=-1;if(r.ex){const l=ser.length-1;ser[l]=0;A.forEach(a=>a[l]=0);dz=l;while(ser.length<=n)ser.push(0);A.forEach(a=>{while(a.length<=n)a.push(0)})} // 소진 뒤에도 기준 나이까지 0으로 그림
  // 그래프 층 (아래 → 위): 연금 · ISA · 직투 QQQ · 직투 VOO · 현금 — 모두 지금 정리하면 받을 금액(세후)
  const ly=[["연금","#f59f00",A[2]],["ISA","#3182f6",A[1]],["QQQ","#f04452",A[4]],["VOO","#ff8ab4",A[3]],["현금","#12b76a",A[0]]];
  const tot=k.c0+k.voo+k.qqq+k.pen||1,row=(c,l,v)=>`<div class="srk"><span><i style="background:${c}"></i>${l}</span><b>${fWon(v)}</b><em>${Math.round(v/tot*100)}%</em></div>`;
@@ -1984,7 +1984,7 @@ function fireSim(o={}){
  if(!r.ex){const b=r.fin,fE=Math.pow(1+FIRE_INFL,n/12),nmo=nmOn(); // 명목 = 파이어 시작부터 물가를 다시 곱한 그해 실제 금액
   return {ok:true,l:"세후 잔액",t:fWon(nmo?b*fE:b),p:`${nmo?"현재 가치 "+fWon(b):"명목 "+fWon(b*fE)}<br>물가 ${inflTxt()}`,fE,h,ser,ly,k,b,sk:sm.a!==0||sm.y?sk:null,r}}
  const left=n-r.ex;
- return {ok:false,l:"자산 소진 시점",t:`${left>=12?Math.floor(left/12)+"년":""}${left%12?(left>=12?" ":"")+left%12+"개월":""} 전`,h,ser,ly,k,b:-1,sk,r}}
+ return {ok:false,dz,l:"자산 소진 시점",t:`${left>=12?Math.floor(left/12)+"년":""}${left%12?(left>=12?" ":"")+left%12+"개월":""} 전`,h,ser,ly,k,b:-1,sk,r}}
 // 실질 수익률 = 앱 계산(월 복리)과 같은 방식으로 환산한 연 수익률에서 물가를 뺀 값
 const rrTxt=r=>(((1+r/1000)/(1+FIRE_INFL)-1)*100).toFixed(1)+"%";
 const vbOn=()=>vbGet()&&sxGet()>0?"<span style=\"white-space:nowrap\"> (재배분)</span>":"";
@@ -2092,8 +2092,8 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
  const col=ser[last]<ser[0]-1?"#3182f6":"#f04452",sep=dark?"rgba(201,205,211,.55)":"#e6e9ec";
  let vi=-1;{const sv=ly[3][2];for(let i=1;i<sv.length;i++)if(sv[i-1]>=1&&sv[i]<1){vi=i;break}}if(!(vi>0&&vi<n))vi=-1;
  const gm=x.r&&x.r.gm>0&&x.r.gm<n&&x.r.gm<=last?x.r.gm:-1,gtx=x.r&&x.r.gs>0?"증여 · 1년 내 매도":"증여";
- const ci=k.on&&k.ci>0&&k.ci<n&&k.ci!==k.nv?k.ci:-1,nv=k.nv>0&&k.nv<n?k.nv:-1,sk=x.sk&&x.sk.on&&x.sk.a<n?x.sk:null;
- const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 원금 인출 시작");if(x.r&&x.r.hm>0&&x.r.hm<n)evA(x.r.hm,"연금 16.5% 인출 시작");if(x.r&&x.r.wm>0&&x.r.wm<n)evA(x.r.wm,"연금 중도인출 시작");const pci=k.on&&k.ci+1>1&&k.ci+1<n?k.ci+1:-1;if(pci>0)evA(pci,"연금 QQQ→VOO 전환");const pqm=x.r&&x.r.qm>0&&x.r.qm<n?x.r.qm:-1;if(pqm>0)evA(pqm,"QQQ→VOO 전환 (Su)");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
+ const dz=x.dz>0&&x.dz<last?x.dz:-1,ep=dz>0?dz:last,ci=k.on&&k.ci>0&&k.ci<n&&k.ci!==k.nv?k.ci:-1,nv=k.nv>0&&k.nv<n?k.nv:-1,sk=x.sk&&x.sk.on&&x.sk.a<n?x.sk:null;
+ const ev={},evA=(i,t)=>{const q=near(i);ev[q]=(ev[q]?ev[q]+" · ":"")+t};if(vi>0)evA(vi,"VOO 소진");if(gm>0)evA(gm,gtx);if(x.r&&x.r.im>0&&x.r.im<n)evA(x.r.im,"ISA 원금 인출 시작");if(x.r&&x.r.hm>0&&x.r.hm<n)evA(x.r.hm,"연금 16.5% 인출 시작");if(x.r&&x.r.wm>0&&x.r.wm<n)evA(x.r.wm,"연금 중도인출 시작");const pci=k.on&&k.ci+1>1&&k.ci+1<n&&k.ci+1<=ep?k.ci+1:-1;if(pci>0)evA(pci,"연금 QQQ→VOO 전환");const pqm=x.r&&x.r.qm>0&&x.r.qm<n&&x.r.qm<=ep?x.r.qm:-1;if(pqm>0)evA(pqm,"QQQ→VOO 전환 (Su)");{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1){evA(i,"연금 소진");break}}
  const half=i=>nv<0?(k.nv>=n?"전반기":"후반기"):i<=nv?"전반기":"후반기",ySum=i=>ser[Math.min(i,last)];
  const font=(s,w)=>`${w||600} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
  const halo=(c,t,xx,yy)=>{c.lineWidth=3;c.strokeStyle=C.card;c.lineJoin="round";c.strokeText(t,xx,yy);c.fillText(t,xx,yy)};
@@ -2103,6 +2103,8 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    const cuts=[[a.left,nv>0?px(nv):(k.nv>=n?a.right:a.left),"전반기"]];if(k.nv<n){const b0=nv>0?px(nv):a.left;cuts.push([b0,a.right,"후반기"])}
    cuts.filter(([l,r])=>r-l>1).forEach(([l,r,t],j,arr)=>{const l2=j?l+2:l,r2=j<arr.length-1?r-2:r;c.globalAlpha=dark?.28:.55;c.fillStyle=C.seg;c.beginPath();c.roundRect?c.roundRect(l2,a.top,r2-l2,a.bottom-a.top,8):c.rect(l2,a.top,r2-l2,a.bottom-a.top);c.fill();c.globalAlpha=1;
     if(r-l>56){c.font=font(11,600);c.fillStyle=C.t3;c.globalAlpha=.55;c.textAlign="center";c.textBaseline="alphabetic";c.fillText(t,(l+r)/2,a.top+15);c.globalAlpha=1}});
+   // 소진 이후: 흐린 빗금 배경 + 이름
+   if(dz>0){const l=px(dz),w=a.right-l;if(w>1){c.save();c.beginPath();c.rect(l,a.top,w,a.bottom-a.top);c.clip();c.globalAlpha=dark?.2:.3;c.fillStyle=C.seg;c.fillRect(l,a.top,w,a.bottom-a.top);c.globalAlpha=dark?.12:.15;c.strokeStyle=C.t3;c.lineWidth=1;c.beginPath();for(let t=l-(a.bottom-a.top);t<a.right;t+=7){c.moveTo(t,a.bottom);c.lineTo(t+(a.bottom-a.top),a.top)}c.stroke();c.restore();if(w>40){c.font=font(11,600);c.fillStyle=C.t3;c.globalAlpha=.55;c.textAlign="center";c.textBaseline="alphabetic";c.fillText("소진 이후",l+w/2,a.bottom-10);c.globalAlpha=1}}}
    // 스트레스 구간: 반투명 띠 + 시작 점선
    if(sk){const l=px(sk.a),r=Math.max(px(Math.max(sk.b,sk.a+1)),l+2);c.globalAlpha=.22;c.fillStyle="#f5a524";c.fillRect(l,a.top,r-l,a.bottom-a.top);c.globalAlpha=1;c.setLineDash([3,2]);c.strokeStyle="#f5a524";c.lineWidth=1.6;c.beginPath();c.moveTo(l,a.top);c.lineTo(l,a.bottom);c.stroke();c.setLineDash([])}
    c.restore()},
@@ -2115,7 +2117,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    // 보고 있는 시점 정보: 차트 안쪽 맨 위에 좌우로 펼쳐서 (시점 / 합계·계좌별 / 변화)
    {const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(ae.length){const q=ae[0].index,i=idx[q],dT=ch.data.datasets[ch.data.datasets.length-1].data[q];
     const items=[];ly.forEach(([l,cc],j)=>{const v=ch.data.datasets[j].data[q];if(v>=5e5)items.unshift({l,v,c:cc})}); // 위층부터
-    const evs=[];if(ev[q])evs.push(ev[q]);if(sk&&i>sk.a&&i<=Math.max(sk.b,sk.a+1))evs.push(sk.n+" 구간");
+    const evs=[];if(ev[q])evs.push(ev[q]);if(sk&&i>sk.a&&i<=Math.max(sk.b,sk.a+1))evs.push(sk.n+" 구간");if(dz>0&&i>dz)evs.push("자산 소진 이후");
     const bx=a.left+2,bw=a.right-a.left-4,pad=9,lh=14,gap=7,maxW=bw-pad*2;c.font=font(10,700);
     const rows=[[]];let cur=0;items.forEach(o=>{o.t=o.l+" ";o.a=fWon(o.v).replace(/원$/,"");c.font=font(10,600);const w=8+c.measureText(o.t).width+(c.font=font(10,700),c.measureText(o.a).width);o.w=w;if(cur&&cur+gap+w>maxW){rows.push([]);cur=0}if(cur)cur+=gap;o.x=cur;cur+=w;rows[rows.length-1].push(o)});
     const lines=1+rows.length+(evs.length?1:0),bh=pad*2+lh*lines-4,by=a.top+2;
@@ -2126,8 +2128,8 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
 
    const val=(xx,yy,t,al)=>{c.font=font(10.5,700);c.fillStyle=C.t2;c.textAlign=al;halo(c,t,xx,Math.min(yy+16,a.bottom-4))};
    // 끝 점 + 잔액
-   {const xx=px(last),yy=py(ser[last]);c.beginPath();c.arc(xx,yy,6.5,0,Math.PI*2);c.fillStyle=col;c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.beginPath();c.arc(xx,yy,3.8,0,Math.PI*2);c.fill();
-    val(a.right,yy,x.ok&&x.b>=0?fWon(x.b*nmF(last)):ser[last]>0?fWon(ser[last]):"0원","right")}
+   {const xx=px(ep),yy=py(ser[ep]);c.beginPath();c.arc(xx,yy,6.5,0,Math.PI*2);c.fillStyle=col;c.globalAlpha=.2;c.fill();c.globalAlpha=1;c.beginPath();c.arc(xx,yy,3.8,0,Math.PI*2);c.fill();
+    val(dz>0?xx:a.right,yy,x.ok&&x.b>=0?fWon(x.b*nmF(last)):ser[ep]>0?fWon(ser[ep]):"0원",dz>0&&xx<a.right-50?"center":"right")}
    // 화살표: VOO 소진(VOO 층 위 경계) · 증여(QQQ 층 위). 가까우면 문구를 한 줄로 합침
    const fst=v=>{for(let i=1;i<v.length&&i<n;i++)if(v[i-1]>=1&&v[i]<1)return i;return -1},lyS=(j,i)=>ly.slice(0,j+1).reduce((t,l)=>t+Math.max(l[2][i],0),0);
    const pi=fst(ly[0][2]),im=x.r&&x.r.im>0&&x.r.im<n?x.r.im:-1,ord=[];
@@ -2154,7 +2156,7 @@ function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy(
    c.restore()}};
  // x축: 시작 · 후반기 시작 · 연금 소진 · 끝 (가까우면 생략), 두 줄(연도/나이)
  const pdm=(()=>{const a0=ly[0][2];for(let i=1;i<a0.length&&i<n;i++)if(a0[i-1]>=1&&a0[i]<1)return i;return -1})(); // 연금 소진 시점(화살표와 같은 달)
- const tickM=[1,nv>0?nv+1:-1,pdm,last].filter(v=>v>0);
+ const tickM=[1,nv>0?nv+1:-1,pdm,dz,last].filter(v=>v>0).sort((p,q)=>p-q);
  const ds=ly.map(([l,c,a],j)=>({label:l,data:idx.map(i=>Math.max(a[i],0)),backgroundColor:c+"bf",borderColor:sep,borderWidth:.7,pointRadius:0,pointHoverRadius:0,fill:j===0?"origin":"-1",stack:"a",order:2}));
  ds.push({label:"합계",data:idx.map(i=>ser[i]),borderColor:col,borderWidth:1.7,fill:false,stack:"t",order:1,pointRadius:0,pointHoverRadius:4,pointBackgroundColor:col,pointBorderColor:C.card,pointBorderWidth:1.5});
  const mxV=Math.max(...ser,1);
