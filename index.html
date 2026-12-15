@@ -674,15 +674,15 @@ html,body{height:100%;overflow:hidden}
 
 /* 폰: 하단 탭을 iOS 스타일로 띄우기 (플로팅 바) */
 @media(max-width:1023px){
- #app>.lt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:12;width:calc(100% - 52px);max-width:428px;padding:0;gap:10px;align-items:center;pointer-events:none}
+ #app>.lt{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:12;width:calc(100% - 28px);max-width:428px;padding:0;gap:10px;align-items:center;pointer-events:none}
  #app>.lt>*{pointer-events:auto}
  #app>.lt .lv{flex:1 1 auto;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:999px;background:var(--card);background:color-mix(in srgb,var(--card) 96%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.08)}
  #app>.lt .lv i{top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:999px;background:var(--seg);box-shadow:none}
  #app>.lt .lv button{flex-direction:column;gap:3px;padding:8px 2px 7px;border-radius:999px;font-size:11px;letter-spacing:-.02em}
  #app>.lt .lv svg{width:22px;height:22px}
  #app>.lt .cpb{flex:none;order:-1;width:56px;height:56px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center;font-size:12px;color:var(--t2);background:var(--card);background:color-mix(in srgb,var(--card) 96%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:0 10px 30px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.08)}
- #sc{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 108px)}
- #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 104px)}
+ #sc{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+ #toast{bottom:calc(env(safe-area-inset-bottom,0px) + 92px)}
 }
 
 /* 폰: 상단 정보와 본문 사이 구분선 + 본문 흰 배경, 카드 방식 해제(섹션 사이는 회색 띠로 구분) */
