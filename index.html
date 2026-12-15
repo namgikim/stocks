@@ -2660,7 +2660,7 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
  let M=null,auth=null,ref=null,user=null,unsub=null,pushT=0,started=null,got=0,tries=0;window.fbUser=()=>!!user;
  const ui=()=>{const t=$("mmLoginT");if(t)t.textContent=user?"로그아웃 · "+String(user.email||"").split("@")[0]:"계정 연동"};
  const push=async()=>{pushT=0;if(!user||!ref)return;if(!got){if(tries++<10)pushT=setTimeout(push,800);return}tries=0; // 클라우드 상태를 먼저 받은 뒤에만 올려요
-  const t=Date.now();const doc={v:{},t,by:String(user.email||""),at:t},ds=ls.get("fpd");if(ds){doc.ds=ds;doc.dt=+ls.get("fpdt")||t}
+  const doc={by:String(user.email||"")},ds=ls.get("fpd");if(ds){doc.ds=ds;doc.dt=+ls.get("fpdt")||Date.now()}
   try{await M.fs.setDoc(ref,doc)}catch(e){toast(e&&e.code==="permission-denied"?"이 계정은 클라우드를 쓸 수 없어요":"클라우드 저장에 실패했어요")}};
  window.fbPushD=()=>{if(user){clearTimeout(pushT);push()}}; // '기본값으로 저장'을 누르면 바로 올려요
  const onSnap=snap=>{
