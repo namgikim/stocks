@@ -2322,7 +2322,7 @@ $("firep").onclick=e=>{const sb=e.target.closest(".wrs button");if(sb&&STEP_IDS.
 // 해제 유지: 파이어 탭/앱을 벗어난 시각을 저장해 두고 돌아올 때 시계로 비교 (백그라운드에서 타이머가 멈춰도 정확)
 // 복사·선택·길게 눌러 메뉴·드래그 차단 (입력칸은 예외)
 ["copy","cut","selectstart","contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{const x=e.target&&e.target.closest?e.target:e.target&&e.target.parentElement;if(x&&x.closest("input,textarea"))return;e.preventDefault()},true));
-const FIRE_KEEP=60000;let fireLeft=0;
+const FIRE_KEEP=120000;let fireLeft=0;
 document.addEventListener("visibilitychange",()=>{
  if(lview!=="fire")return;
  if(document.hidden){fireLeft=Date.now();return}
@@ -2655,7 +2655,7 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
  window.fbPushD=()=>{if(user){clearTimeout(pushT);push()}}; // '기본값으로 저장'을 누르면 바로 올려요
  const onSnap=snap=>{
   const fst=first;first=0;got=1;const dd=snap.exists()?(snap.data()||{}):{},rdt=+dd.dt||0,ldt=+ls.get("fpdt")||0;
-  if(dd.ds&&(rdt>ldt||(fst&&dd.ds!==ls.get("fpd")))){try{window.fpdApply(JSON.parse(dd.ds),rdt);toast("저장해 둔 기본값을 불러왔어요")}catch(e){}} // 다른 기기에서 저장한 기본값
+  if(dd.ds&&(rdt>ldt||(fst&&dd.ds!==ls.get("fpd")))){try{window.fpdApply(JSON.parse(dd.ds),rdt);toast("인출 계획의 기본값이 변경되었어요")}catch(e){}} // 다른 기기에서 저장한 기본값
   else if(ls.get("fpd")&&ldt>rdt)push()}; // 이 기기의 기본값이 더 새로워요
  const listen=()=>{got=0;tries=0;first=1;if(unsub){try{unsub()}catch(e){}unsub=null}unsub=M.fs.onSnapshot(ref,onSnap,e=>{if(e&&e.code==="permission-denied"){toast("이 계정은 클라우드를 쓸 수 없어요");try{M.au.signOut(auth)}catch(_){}}else toast("클라우드에 연결하지 못했어요")})};
  const start=()=>started||(started=(async()=>{const [a,au,fs]=await Promise.all([import(URL_("app")),import(URL_("auth")),import(URL_("firestore"))]);
