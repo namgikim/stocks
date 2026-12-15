@@ -1898,9 +1898,9 @@ function fireCore(o={}){
  const qm=sp.n-nv,cm=cmGet(qm),on=cm>=0,ci=on?nv+cm:-1; // ci: 연금 QQQ → S&P500 전환하는 달(그 다음 달 초에 전환)
  return {fy,sp,W,cd,rv,rq,nv,c0,voo,qqq,pen,qm,cm,on,ci};
 }
-// 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (하락 구간 QQQ는 VOO의 1.5배)
-const SX_QB=1.5;
-const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"10년 횡보",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
+// 스트레스 모드: 파이어 시작부터 전반기 동안 VOO·QQQ 실질 수익률을 덮어써요 (스트레스 구간 QQQ는 VOO보다 연 2%p 낮게)
+const SX_QD=0.02;
+const SX=[{n:"없음",d:"기대 수익률 그대로",y:0,a:0,r:0},{n:"급락",d:"첫해 −30%",y:1,a:-0.30,r:4},{n:"약세 5년",d:"5년간 연 −5%",y:5,a:-0.05,r:0},{n:"횡보 10년",d:"10년간 연 +0.5%",y:10,a:0.005,r:0},{n:"약세 10년",d:"10년간 연 −3%",y:10,a:-0.03,r:4}]; // r: 역사적 반등 년수(0=반등 없음)
 const SX_ORD=[1,3,2,4,0]; // 화면·표 순서 (SX 인덱스는 저장값과 연결돼 있어 끝에만 추가)
 const sxGet=()=>0; // 기준 스트레스 모드 없음 (비교는 자산 수명에서)
 // 충격 시작 시점: 0 파이어 직후 / 1 파이어 후 N년째 / 2 후반기 시작 직후
@@ -1912,8 +1912,8 @@ const sxRb=i=>SX[i].r>0&&Math.pow(1+SX[i].a,SX[i].y)<1; // 역사적 반등이 �
 const rbT=()=>rbGet()?"역사적 반등":"반등 없음";
 const ssT=(m,n)=>m===0?"파이어 직후":m===1?`${n}년째`:"후반기 시작";
 const fSumX=()=>{const v=slV;return v===0?SX[0].n:`${SX[v].n} · ${ssT(ssGet(),snGet())}`};
-const sxNote=()=>`실질 수익률 · QQQ 하락 가중 ${SX_QB}`;
-const sxQ=a=>a<0?a*SX_QB:a;
+const sxNote=()=>`실질 수익률 · QQQ는 VOO −${+(SX_QD*100).toFixed(1)}%p`;
+const sxQ=a=>a-SX_QD; // 스트레스 구간 QQQ 연 실질 수익률 (횡보처럼 플러스인 구간에도 적용)
 // VOO 배분 기준: 0 기본 배분(기대 수익률) / 1 스트레스 반영(고른 스트레스에서도 전반기 끝까지 VOO가 버티게)
 const vbGet=()=>LS.get("vb","1")==="1"?1:0;
 // 스트레스 경로(월 실질 수익률): fireSim과 같은 규칙. v(i), q(i)는 i번째 달 수익률
@@ -2269,7 +2269,7 @@ document.addEventListener("touchstart",()=>{},{passive:true}); // iOS에서 :act
 function fpIsDef(){if(fpCmp)return false;const a=fpExport()+fvGet();fpCmp=1;let b;try{b=fpExport()+fvGet()}finally{fpCmp=0}return a===b}
 function fpCmpVis(){const b=$("fpCmpBtn");if(b)b.classList.toggle("dis",fpIsDef())}
 function fpExport(){const k=fireCore();return `fy=${fyGet()},wr=${wrGet()},cy=${cyGet()},pn=${pnGet()},sr=${srGet()},qr=${qrGet()},dq=${dqGet()},ia=${iaGet()},iy=${iyGet()},ha=${haGet()},xc=${k.on?k.cm:-1},gf=${gfGet()},qc=${qcGet()},sx=${sxGet()},ss=${ssGet()},sn=${snGet()},rb=${rbGet()},mt=${mtGet()}`}
-const FP_SX={"없음":0,"급락":1,"장기약세":2,"장기약세5년":2,"약세5년":2,"10년횡보":3,"횡보":3,"장기약세10년":4,"약세10년":4},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
+const FP_SX={"없음":0,"급락":1,"장기약세":2,"장기약세5년":2,"약세5년":2,"10년횡보":3,"횡보10년":3,"횡보":3,"장기약세10년":4,"약세10년":4},FP_SS={"파이어직후":0,"n년째":1,"년째":1,"후반기시작":2,"후반기":2};
 const fpYm=v=>{const m=v.match(/(\d+)\s*년(?:\s*(\d+)\s*개월)?|(\d+)\s*개월/);return m?(m[3]!=null?+m[3]:(+m[1])*12+(+(m[2]||0))):null};
 const fpI=(v,a,b)=>{const n=parseInt(v,10);return /^-?\d+/.test(v.trim())&&n>=a&&n<=b?String(n):null};
 const fpP=(v,a,b,d)=>{const n=parseFloat(v);if(isNaN(n))return null;const t=/%/.test(v)?n*10:n,r=Math.round(t*d)/d;return r>=a&&r<=b?String(r):null}; // "3.5%"는 35로
@@ -2298,7 +2298,7 @@ const mxStale=()=>{wrDUpd();const sl=mxSig()!==mxSigV,h=$("mxHd");if(h)h.classLi
 // 자산 수명 카드 위 스트레스 비교 버튼: 보기만 바꿔요 (설정은 그대로, 배분도 현재 설정 기준 하나)
 let slV=(v=>v>=0&&v<=4?v:4)(parseInt(LS.get("slm","4"),10)); // 자산 수명의 스트레스 모드: 기억함 (기본 약세 10년, 0=스트레스 없음)
 const slSim=()=>fireSim({sx:slV}); // slV: null=현재 모드, 0=선택 해제(스트레스 없음 기준), 1~4=해당 시나리오
-const slBtns=()=>[["급락",1],["횡보",3],["약세5년",2],["약세10년",4]].map(([l,i])=>{const x=fireSim({sx:i}),v=x.ok?fWon(x.b*(nmOn()?x.fE:1)).replace("원",""):"소진",on=i===slV;return `<button type="button" class="slo${on?" on":""}${x.ok?"":" dn"}" data-sl="${i}" aria-pressed="${on}"><span>${l}</span><b>${v}</b></button>`}).join("");
+const slBtns=()=>[["급락",1],["횡보 10년",3],["약세 5년",2],["약세 10년",4]].map(([l,i])=>{const x=fireSim({sx:i}),v=x.ok?fWon(x.b*(nmOn()?x.fE:1)).replace("원",""):"소진",on=i===slV;return `<button type="button" class="slo${on?" on":""}${x.ok?"":" dn"}" data-sl="${i}" aria-pressed="${on}"><span>${l}</span><b>${v}</b></button>`}).join("");
 const ssBtns=()=>[0,1,2].map(m=>`<button type="button" class="sso${m===ssGet()?" on":""}" data-ss="${m}" aria-pressed="${m===ssGet()}">${ssT(m,snGet())}</button>`).join("");
 const fireSm=()=>{
  const x=slSim();
