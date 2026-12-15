@@ -2605,7 +2605,7 @@ document.addEventListener("click",e=>{
 });
 
 let introMin=false,loaded=false,introOk=false;
-function closeIntro(){const e=$("intro");e.classList.add("out");setTimeout(()=>{e.style.display="none"},320)}
+function closeIntro(){const e=$("intro");e.classList.add("out");setTimeout(()=>{if(e.classList.contains("out"))e.style.display="none"},320)} // 닫는 중에 로그인 화면이 다시 뜨면 숨기지 않아요
 // 시트를 한 번이라도 불러와야 인트로를 넘겨요. 실패하면 인트로에서 다시 시도하게 해요 (저장된 데이터로 시작하는 로직은 그대로 두고 화면에서만 막아요)
 function tryClose(){if(introMin&&loaded&&introOk&&window.fbIn)closeIntro()}
 function introFail(){if(!$("introLg").hidden)return;$("introMsg").hidden=true;$("introRt").hidden=false;const b=$("introBtn");b.disabled=false;b.textContent="다시 시도"}
