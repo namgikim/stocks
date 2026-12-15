@@ -673,7 +673,7 @@ html,body{height:100%;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button></div>
+<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button><button type="button" role="menuitem" id="mmLogin"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg><span id="mmLoginT">구글 로그인</span></button></div>
 <div id="rfOv" hidden><div class="rfc"><div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div><p>시트에서 가져오는 중</p></div></div>
 <div id="intro">
   <img class="ilg xlg" alt="">
@@ -788,7 +788,7 @@ let SECORD={};
 const secOrd=s=>SECORD[s]!==undefined?SECORD[s]:999;
 const SN={A:"나스닥100",B:"S&P500",C:"가치주",D:"소액 투자",E:"현금성 자산"};
 let fpCmp=0; // 기본값과 비교 중이면 1: 파이어 설정값을 저장값 대신 기본값으로 읽음 (저장값은 그대로, 수정 차단)
-const LS={get(k,d){if(fpCmp&&FP_KEYS.includes(k))return d;try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}try{if(FP_KEYS.includes(k))queueMicrotask(fpCmpVis)}catch(_){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const LS={get(k,d){if(fpCmp&&FP_KEYS.includes(k))return d;try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){let ch=1;try{ch=localStorage.getItem(k)!==String(v);localStorage.setItem(k,v)}catch(e){}try{if(FP_KEYS.includes(k))queueMicrotask(fpCmpVis)}catch(_){}try{if(ch&&window.FB_KEYS&&window.FB_KEYS.includes(k))window.fbTouch()}catch(_){}},del(k){let ch=1;try{ch=localStorage.getItem(k)!==null;localStorage.removeItem(k)}catch(e){}try{if(ch&&window.FB_KEYS&&window.FB_KEYS.includes(k))window.fbTouch()}catch(_){}}};
 let lview=(()=>{const v=LS.get("tab","list");return["list","chart","pnl","fire"].includes(v)?v:"list"})(),listMode=(v=>v==="sector"||v==="pie"?v:"stock")(LS.get("lm","stock")),mode=LS.get("cu","usd")==="avg"?"avg":"usd",useNet=LS.get("net","0")==="1",showAmt=LS.get("amt","1")!=="0",sortHi=LS.get("sort","0")==="1"&&LS.get("cu","usd")==="avg",NET=295615604,items=[],cur="KRW",openKey=null,src="저장된 데이터";
 let PW="",OTHER=null,OTHERERR="";
 let collapsed=new Set((()=>{try{return JSON.parse(LS.get("sc","[]"))}catch(e){return[]}})());
@@ -2646,6 +2646,46 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
   if(!n){pe.textContent="인식한 설정이 없어요. key=value 형식인지 확인해 주세요.";pe.hidden=false;return}
   Object.entries(out).forEach(([k,v])=>LS.set(k,v));mxRes=null;cl();fireRender();toast(`설정 ${n}개를 적용했어요`)}})();
 
+// ── 클라우드 동기화(Firebase): 구글 로그인하면 파이어 설정 + 메모를 기기끼리 같이 써요 (로그인 안 하면 이 코드는 아무것도 안 해요) ──
+(function(){
+ const CFG={apiKey:"AIzaSyBb9F-2cYmiTWDe2jGhUhcWYQLU7p8Yb_g",authDomain:"our-home-stocks.firebaseapp.com",projectId:"our-home-stocks",storageBucket:"our-home-stocks.firebasestorage.app",messagingSenderId:"682855108801",appId:"1:682855108801:web:96d9e0ef1a10e133010440"};
+ const VER="11.0.2",URL_=n=>`https://www.gstatic.com/firebasejs/${VER}/firebase-${n}.js`;
+ const KEYS=[...FP_KEYS,"slm","ssm","memo"];window.FB_KEYS=KEYS; // 동기화 대상: 파이어 계산 설정 + 자산수명 선택 + 메모 (화면 상태는 기기마다 따로)
+ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+ let M=null,auth=null,ref=null,user=null,unsub=null,pushT=0,holdT=0,busy=0,started=null;
+ const tGet=()=>parseInt(ls.get("fbt")||"0",10)||0; // 이 기기 값의 마지막 변경 시각(클라우드와 비교용)
+ const snapV=()=>{const o={};KEYS.forEach(k=>{const v=ls.get(k);if(v!==null)o[k]=v});return o};
+ const sameV=(a,b)=>KEYS.every(k=>(a[k]==null?null:String(a[k]))===(b[k]==null?null:String(b[k])));
+ const ui=()=>{const t=$("mmLoginT");if(t)t.textContent=user?"로그아웃 · "+String(user.email||"").split("@")[0]:"구글 로그인"};
+ const apply=(v,t)=>{busy=1;try{KEYS.forEach(k=>{if(v&&v[k]!=null)ls.set(k,String(v[k]));else ls.del(k)});ls.set("fbt",String(t));
+   slV=(x=>x>=0&&x<=4?x:4)(parseInt(ls.get("slm")||"4",10));ssV=(x=>x>=0&&x<=2?x:0)(parseInt(ls.get("ssm")||"0",10));mxRes=null;
+   if(fireOk)fireRender()}catch(e){}finally{busy=0}}; // 파이어 탭이 잠겨 있으면 다시 그리지 않아요(열 때 새 값으로 그려져요)
+ const push=async()=>{pushT=0;if(!user||!ref)return;try{await M.fs.setDoc(ref,{v:snapV(),t:tGet()||Date.now(),by:String(user.email||""),at:Date.now()})}catch(e){toast(e&&e.code==="permission-denied"?"이 계정은 클라우드를 쓸 수 없어요":"클라우드 저장에 실패했어요")}};
+ window.fbTouch=()=>{if(busy)return;ls.set("fbt",String(Date.now()));if(!user)return;clearTimeout(pushT);pushT=setTimeout(push,1200)};
+ const onSnap=snap=>{
+  clearTimeout(holdT);const ae=document.activeElement;if(ae&&ae.id==="mmT"){holdT=setTimeout(()=>onSnap(snap),3000);return} // 메모 입력 중이면 잠깐 미뤄요
+  const lt=tGet(),mine=snapV(),has=Object.keys(mine).length>0;
+  if(!snap.exists()){if(has){if(!lt)ls.set("fbt",String(Date.now()));push()}return} // 클라우드가 비어 있으면 이 기기 값을 올려요
+  const d=snap.data()||{},rv=d.v||{},rt=+d.t||0;
+  if(rt===lt)return;
+  if(sameV(mine,rv)){ls.set("fbt",String(rt));return}
+  if(!lt&&has){ // 처음 연결인데 이 기기에도 값이 있고 클라우드와 달라요: 한 번만 물어봐요
+   if(confirm("이 기기의 값과 클라우드에 저장된 값이 달라요.\n\n[확인] 클라우드 값을 쓸게요\n[취소] 이 기기 값을 클라우드에 올릴게요")){apply(rv,rt);toast("클라우드 값을 불러왔어요")}
+   else{ls.set("fbt",String(Date.now()));push();toast("이 기기 값을 올렸어요")}
+   return}
+  if(rt>lt){apply(rv,rt);toast("다른 기기에서 바꾼 값을 불러왔어요")}else push()};
+ const listen=()=>{if(unsub){try{unsub()}catch(e){}unsub=null}unsub=M.fs.onSnapshot(ref,onSnap,e=>{if(e&&e.code==="permission-denied"){toast("이 계정은 클라우드를 쓸 수 없어요");try{M.au.signOut(auth)}catch(_){}}else toast("클라우드에 연결하지 못했어요")})};
+ const start=()=>started||(started=(async()=>{const [a,au,fs]=await Promise.all([import(URL_("app")),import(URL_("auth")),import(URL_("firestore"))]);
+   M={au,fs};const app=a.initializeApp(CFG);auth=au.getAuth(app);ref=fs.doc(fs.getFirestore(app),"settings","shared");
+   au.onAuthStateChanged(auth,u=>{user=u;ui();if(u){ls.set("fbl","1");listen()}else{if(unsub){try{unsub()}catch(e){}unsub=null}}})})().catch(e=>{started=null;throw e}));
+ const login=async()=>{try{toast("연결하는 중…");await start();const p=new M.au.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+   try{await M.au.signInWithPopup(auth,p)}catch(e){const c=e&&e.code;if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
+    if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){await M.au.signInWithRedirect(auth,p);return}throw e}
+   toast("로그인했어요")}catch(e){toast("로그인에 실패했어요")}};
+ const logout=async()=>{try{await M.au.signOut(auth);ls.del("fbl");toast("로그아웃했어요")}catch(e){toast("로그아웃에 실패했어요")}};
+ $("mmLogin").onclick=()=>{$("moreMenu").hidden=true;$("moreBtn").setAttribute("aria-expanded","false");if(user)logout();else login()};
+ ui();if(ls.get("fbl")==="1")setTimeout(()=>start().catch(()=>{}),600); // 전에 로그인했으면 자동으로 이어서
+})();
 </script>
 </body>
 </html>
