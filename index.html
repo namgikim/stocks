@@ -2663,35 +2663,14 @@ const HOLD={spx:{t:"S&amp;P500 구성",as:"2026년 9월 · Yahoo Finance VOO 기
 const SPX_TOP=[["NVDA","엔비디아",8.08],["AAPL","애플",7.03],["MSFT","마이크로소프트",5.70],["AMZN","아마존",3.84],["GOOGL","알파벳 A",3.01],["AVGO","브로드컴",2.65],["GOOG","알파벳 C",2.40],["META","메타",1.90],["MU","마이크론",1.63],["TSLA","테슬라",1.57]];
 const SPX_SEC=[["기술",38.72],["금융",12.02],["커뮤니케이션",9.50],["경기소비재",9.31],["헬스케어",9.29],["산업재",7.75],["필수소비재",4.46],["에너지",3.48],["유틸리티",1.99],["부동산",1.80],["소재",1.68]];
 HOLD.spx.top=SPX_TOP;HOLD.spx.sec=SPX_SEC;
-const HOLD_SYM={spx:"VOO",ndx:"QQQ"},HOLD_KO={NVDA:"엔비디아",AAPL:"애플",MSFT:"마이크로소프트",AMZN:"아마존",GOOGL:"알파벳 A",GOOG:"알파벳 C",AVGO:"브로드컴",META:"메타",MU:"마이크론",TSLA:"테슬라",AMD:"AMD",WMT:"월마트",NFLX:"넷플릭스",COST:"코스트코","BRK-B":"버크셔 B","BRK.B":"버크셔 B",JPM:"JP모건",LLY:"일라이릴리",V:"비자",ORCL:"오라클",PLTR:"팔란티어",CSCO:"시스코"},
- HOLD_SEC={technology:"기술",communication_services:"커뮤니케이션",consumer_cyclical:"경기소비재",consumer_defensive:"필수소비재",industrials:"산업재",healthcare:"헬스케어",utilities:"유틸리티",basic_materials:"소재",energy:"에너지",financial_services:"금융",realestate:"부동산"};
-let holdTok=0;
-// 팝업을 열 때 Yahoo에서 최신 구성을 불러와요. 막히거나(CORS 등) 형식이 다르면 저장된 값을 그대로 보여줘요
-async function holdFetch(sym){
- const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);
- try{
-  let j=null;
-  for(const h of ["query1","query2"]){try{const r=await fetch(`https://${h}.finance.yahoo.com/v10/finance/quoteSummary/${sym}?modules=topHoldings`,{signal:ac.signal,credentials:"omit"});if(r.ok){j=await r.json();break}}catch(e){if(ac.signal.aborted)break}}
-  const t=j&&j.quoteSummary&&j.quoteSummary.result&&j.quoteSummary.result[0]&&j.quoteSummary.result[0].topHoldings;if(!t)return null;
-  const raw=o=>o&&typeof o==="object"?o.raw:o,top=(t.holdings||[]).map(x=>{const w=raw(x.holdingPercent)*100,tk=String(x.symbol||"");return [tk,HOLD_KO[tk]||String(x.holdingName||tk).replace(/\s*(Inc\.?|Corporation|Corp\.?|Class [A-C]|Co\.?|Ltd\.?|plc)\s*$/ig,"").trim(),w]}).filter(x=>x[0]&&x[2]>0);
-  const sec=[];(t.sectorWeightings||[]).forEach(o=>Object.keys(o).forEach(k=>{const w=raw(o[k])*100;if(HOLD_SEC[k]&&w>0)sec.push([HOLD_SEC[k],w])}));sec.sort((a,b)=>b[1]-a[1]);
-  if(top.length<5||top.reduce((a,x)=>a+x[2],0)<5||sec.length<3||sec.reduce((a,x)=>a+x[1],0)<50)return null;
-  return {top:top.slice(0,10),sec}
- }catch(e){return null}finally{clearTimeout(tm)}
-}
-const holdLive=k=>{try{const o=JSON.parse(LS.get("hl_"+k,"null"));return o&&o.top&&o.sec&&o.d?o:null}catch(e){return null}};
-const holdBase=k=>{const H=HOLD[k]||HOLD.spx,l=holdLive(k);return l?{t:H.t,top:l.top,sec:l.sec,as:`${l.d} · Yahoo Finance ${HOLD_SYM[k]} 기준`}:H};
-function holdHtml(H){const tt=H.top.reduce((a,x)=>a+x[2],0),mx=Math.max(...H.top.map(x=>x[2])),ms=Math.max(...H.sec.map(x=>x[1]));
+function spxOpen(k){const H=HOLD[k]||HOLD.spx,m=$("tvModal"),b=$("tvBox"),tt=H.top.reduce((a,x)=>a+x[2],0),mx=Math.max(...H.top.map(x=>x[2])),ms=Math.max(...H.sec.map(x=>x[1]));
  const bar=(w,c)=>`<div class="spb"><div class="spf" style="width:${(w*100).toFixed(1)}%;background:${c}"></div></div>`;
- return `<div class="spx"><div class="spt"><b>${H.t}</b><span>${H.as}</span></div>`+
+ b.innerHTML=`<div class="spx"><div class="spt"><b>${H.t}</b><span>${H.as}</span></div>`+
   `<div class="sph"><b>상위 10개 종목</b><span>합계 ${tt.toFixed(2)}%</span></div>`+
-  H.top.map(([t,n,w],i)=>`<div class="spr"><em>${i+1}</em><span><b>${esc(n)}</b><small>${esc(t)}</small></span>${bar(w/mx,"var(--blue)")}<u>${w.toFixed(2)}%</u></div>`).join("")+
+  H.top.map(([t,n,w],i)=>`<div class="spr"><em>${i+1}</em><span><b>${n}</b><small>${t}</small></span>${bar(w/mx,"var(--blue)")}<u>${w.toFixed(2)}%</u></div>`).join("")+
   `<div class="sph"><b>섹터 비중</b></div>`+
-  H.sec.map(([n,w])=>`<div class="spr sps"><span><b>${n}</b></span>${bar(w/ms,"#6b7684")}<u>${w.toFixed(2)}%</u></div>`).join("")+`</div>`}
-function spxOpen(k){k=HOLD[k]?k:"spx";const m=$("tvModal"),b=$("tvBox"),tok=++holdTok;
- b.innerHTML=holdHtml(holdBase(k));m.classList.add("spm");b.scrollTop=0;m.hidden=false;void m.offsetWidth;m.classList.add("show");
- holdFetch(HOLD_SYM[k]).then(r=>{if(!r)return;const d=new Date(),ds=`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`;LS.set("hl_"+k,JSON.stringify({top:r.top,sec:r.sec,d:ds}));
-  if(tok===holdTok&&m.classList.contains("show")&&m.classList.contains("spm")){const y=b.scrollTop;b.innerHTML=holdHtml(holdBase(k));b.scrollTop=y}})}
+  H.sec.map(([n,w])=>`<div class="spr sps"><span><b>${n}</b></span>${bar(w/ms,"#6b7684")}<u>${w.toFixed(2)}%</u></div>`).join("")+`</div>`;
+ m.classList.add("spm");b.scrollTop=0;m.hidden=false;void m.offsetWidth;m.classList.add("show")}
 function tvOpen(sym,name){const m=$("tvModal"),b=$("tvBox");m.classList.remove("spm");
  b.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
  const sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";sc.async=true;
