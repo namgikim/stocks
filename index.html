@@ -2646,17 +2646,17 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
  const CFG={apiKey:"AIzaSyBb9F-2cYmiTWDe2jGhUhcWYQLU7p8Yb_g",authDomain:"our-home-stocks.firebaseapp.com",projectId:"our-home-stocks",storageBucket:"our-home-stocks.firebasestorage.app",messagingSenderId:"682855108801",appId:"1:682855108801:web:96d9e0ef1a10e133010440"};
  const VER="11.0.2",URL_=n=>`https://www.gstatic.com/firebasejs/${VER}/firebase-${n}.js`;
   const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
- let M=null,auth=null,ref=null,user=null,unsub=null,pushT=0,started=null,got=0,tries=0;window.fbUser=()=>!!user;
+ let M=null,auth=null,ref=null,user=null,unsub=null,pushT=0,started=null,got=0,tries=0,first=1;window.fbUser=()=>!!user;
  const ui=()=>{const t=$("mmLoginT");if(t)t.textContent=user?"로그아웃 · "+String(user.email||"").split("@")[0]:"계정 연동"};
  const push=async()=>{pushT=0;if(!user||!ref)return;if(!got){if(tries++<10)pushT=setTimeout(push,800);return}tries=0; // 클라우드 상태를 먼저 받은 뒤에만 올려요
   const doc={by:String(user.email||"")},ds=ls.get("fpd");if(ds){doc.ds=ds;doc.dt=+ls.get("fpdt")||Date.now()}
   try{await M.fs.setDoc(ref,doc)}catch(e){toast(e&&e.code==="permission-denied"?"이 계정은 클라우드를 쓸 수 없어요":"클라우드 저장에 실패했어요")}};
  window.fbPushD=()=>{if(user){clearTimeout(pushT);push()}}; // '기본값으로 저장'을 누르면 바로 올려요
  const onSnap=snap=>{
-  got=1;const dd=snap.exists()?(snap.data()||{}):{},rdt=+dd.dt||0,ldt=+ls.get("fpdt")||0;
-  if(dd.ds&&rdt>ldt){try{window.fpdApply(JSON.parse(dd.ds),rdt);toast("저장해 둔 기본값을 불러왔어요")}catch(e){}} // 다른 기기에서 저장한 기본값
+  const fst=first;first=0;got=1;const dd=snap.exists()?(snap.data()||{}):{},rdt=+dd.dt||0,ldt=+ls.get("fpdt")||0;
+  if(dd.ds&&(rdt>ldt||(fst&&dd.ds!==ls.get("fpd")))){try{window.fpdApply(JSON.parse(dd.ds),rdt);toast("저장해 둔 기본값을 불러왔어요")}catch(e){}} // 다른 기기에서 저장한 기본값
   else if(ls.get("fpd")&&ldt>rdt)push()}; // 이 기기의 기본값이 더 새로워요
- const listen=()=>{got=0;tries=0;if(unsub){try{unsub()}catch(e){}unsub=null}unsub=M.fs.onSnapshot(ref,onSnap,e=>{if(e&&e.code==="permission-denied"){toast("이 계정은 클라우드를 쓸 수 없어요");try{M.au.signOut(auth)}catch(_){}}else toast("클라우드에 연결하지 못했어요")})};
+ const listen=()=>{got=0;tries=0;first=1;if(unsub){try{unsub()}catch(e){}unsub=null}unsub=M.fs.onSnapshot(ref,onSnap,e=>{if(e&&e.code==="permission-denied"){toast("이 계정은 클라우드를 쓸 수 없어요");try{M.au.signOut(auth)}catch(_){}}else toast("클라우드에 연결하지 못했어요")})};
  const start=()=>started||(started=(async()=>{const [a,au,fs]=await Promise.all([import(URL_("app")),import(URL_("auth")),import(URL_("firestore"))]);
    M={au,fs};const app=a.initializeApp(CFG);auth=au.getAuth(app);ref=fs.doc(fs.getFirestore(app),"settings","shared");
    au.onAuthStateChanged(auth,u=>{user=u;ui();if(u){ls.set("fbl","1");listen()}else{if(unsub){try{unsub()}catch(e){}unsub=null}}})})().catch(e=>{started=null;throw e}));
