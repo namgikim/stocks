@@ -2678,11 +2678,14 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
  const start=()=>started||(started=(async()=>{const [a,au,fs]=await Promise.all([import(URL_("app")),import(URL_("auth")),import(URL_("firestore"))]);
    M={au,fs};const app=a.initializeApp(CFG);auth=au.getAuth(app);ref=fs.doc(fs.getFirestore(app),"settings","shared");
    au.onAuthStateChanged(auth,u=>{user=u;ui();if(u){ls.set("fbl","1");listen()}else{if(unsub){try{unsub()}catch(e){}unsub=null}}})})().catch(e=>{started=null;throw e}));
- const login=async()=>{try{toast("연결하는 중…");await start();const p=new M.au.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
-   try{await M.au.signInWithPopup(auth,p)}catch(e){const c=e&&e.code;if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;
-    if(c==="auth/popup-blocked"||c==="auth/operation-not-supported-in-this-environment"){await M.au.signInWithRedirect(auth,p);return}throw e}
-   toast("로그인했어요")}catch(e){toast("로그인에 실패했어요")}};
+ // 아이폰(사파리)은 '탭한 순간' 바로 팝업을 열어야 해서, 라이브러리는 메뉴를 열 때 미리 불러와 두고 탭하면 기다림 없이 로그인 창을 열어요
+ const login=()=>{if(!(M&&auth)){toast("연결하는 중이에요. 잠시 뒤 다시 눌러 주세요");start().catch(()=>toast("로그인 준비에 실패했어요"));return}
+  const p=new M.au.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+  M.au.signInWithPopup(auth,p).then(()=>toast("로그인했어요")).catch(e=>{const c=String(e&&e.code||"").replace("auth/","");
+   if(c==="popup-closed-by-user"||c==="cancelled-popup-request")return;
+   toast(c==="popup-blocked"?"로그인 창이 차단됐어요. 팝업을 허용하고 다시 눌러 주세요":"로그인에 실패했어요"+(c?" ("+c+")":""))})};
  const logout=async()=>{try{await M.au.signOut(auth);ls.del("fbl");toast("로그아웃했어요")}catch(e){toast("로그아웃에 실패했어요")}};
+ $("moreBtn").addEventListener("click",()=>{if(!user)start().catch(()=>{})}); // 메뉴를 열면 미리 준비
  $("mmLogin").onclick=()=>{$("moreMenu").hidden=true;$("moreBtn").setAttribute("aria-expanded","false");if(user)logout();else login()};
  ui();if(ls.get("fbl")==="1")setTimeout(()=>start().catch(()=>{}),600); // 전에 로그인했으면 자동으로 이어서
 })();
