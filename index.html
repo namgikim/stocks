@@ -725,6 +725,15 @@ html,body{height:100%;overflow:hidden}
 /* 다크: 종목 상세·지표 타일을 시뮬레이션 하위 블록과 같은 회색으로 */
 @media(prefers-color-scheme:dark) and (max-width:1023px){#app>.lt .lv,#app>.lt .cpb{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.16)}}
 @media(prefers-color-scheme:dark){#firep.lk{background:var(--card)!important}#app[data-tab="fire"] #sc.lkd{background:var(--card)}.fpg .pwin{background:var(--line);border-color:var(--pcl)}.flat .dt,#charts .tile,#charts .tl .tile{background:var(--line)}#charts .tile,#charts .tl .tile{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06)}}
+
+[data-spx]{cursor:pointer;-webkit-tap-highlight-color:transparent}[data-spx]:active{opacity:.7}
+#tvModal.spm .shs0{height:min(80%,680px);background:var(--card)}#tvModal.spm .tvb{background:var(--card);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.spx{padding:2px 20px 18px}.spt{display:flex;flex-direction:column;gap:3px;padding:4px 0 6px}.spt b{font-size:18px;font-weight:700;color:var(--t1)}.spt span{font-size:12px;color:var(--t3)}
+.sph{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}.sph b{font-size:14px;font-weight:600;color:var(--t2)}.sph span{font-size:12px;color:var(--t3)}
+.spr{display:grid;grid-template-columns:18px minmax(0,1fr) 72px 56px;align-items:center;gap:8px;padding:7px 0}.spr.sps{grid-template-columns:minmax(0,1fr) 120px 56px}
+.spr em{font-style:normal;font-size:12px;font-weight:600;color:var(--t3);text-align:center}.spr>span{display:flex;align-items:baseline;gap:6px;min-width:0}.spr>span b{font-size:14px;font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.spr small{font-size:11px;color:var(--t3)}
+.spb{width:100%;height:6px;border-radius:3px;background:var(--seg);overflow:hidden}.spf{height:100%;border-radius:3px}.spr u{text-decoration:none;font-size:13px;font-weight:600;color:var(--t1);text-align:right;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){#tvModal.spm .shg::after{background:rgba(255,255,255,.25)}}
 </style>
 </head>
 <body>
@@ -1293,7 +1302,7 @@ function overviewHTML(chartHTML){
   const unit=/환율/.test(x.label)&&!x.solo?"원":"";
   const val=x.v===null?`<b>${esc(x.t||"–")}</b>`:x.solo?`<b class="${cls(x.v)}">${sign(x.v)}${fmtN(Math.abs(x.v))}%</b>`:`<b>${fmtN(x.v)}${unit}</b>`;
   const sub=x.ct?`<em>${esc(x.ct)}</em>`:x.chg!==null?`<em class="${cls(x.chg)}">${sign(x.chg)}${Math.abs(x.chg).toFixed(2)}%</em>`:"";
-  const tv=unit?` data-tvs="FX_IDC:USDKRW" data-tvn="달러/원 환율"`:"";
+  const tv=unit?` data-tvs="FX_IDC:USDKRW" data-tvn="달러/원 환율"`:x.label==="S&P500"?` data-spx="spx"`:x.label==="나스닥100선물"?` data-spx="ndx"`:"";
   return`<div class="tile${x.stale?" stale":""}${tv?" tvt":""}"${tv}><span>${esc(x.label)}${x.stale?"<br>(이전 값)":""}</span>${val}${sub}</div>`}).join("")+`</div></section>`;
  else h+=fail("주요 지표");
  const t0=h;h="";
@@ -2647,7 +2656,22 @@ function shareImgOpen(){shareImgRender(true)}
  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
 })();
 // 트레이딩뷰 무료 차트 위젯을 아래에서 올라오는 팝업으로 (종목 상세의 "차트 보기")
-function tvOpen(sym,name){const m=$("tvModal"),b=$("tvBox");
+// S&P500 구성 (VOO 보유 종목 기준, Yahoo Finance 2026년 9월). 아래에서 올라오는 팝업(tvModal 재사용)
+const HOLD={spx:{t:"S&amp;P500 구성",as:"2026년 9월 · Yahoo Finance VOO 기준"},ndx:{t:"나스닥100 구성",as:"2026년 12월 · Yahoo Finance QQQ 기준",
+ top:[["AAPL","애플",8.80],["NVDA","엔비디아",6.26],["MSFT","마이크로소프트",6.16],["AMZN","아마존",4.76],["TSLA","테슬라",3.70],["MU","마이크론",3.67],["AMD","AMD",3.29],["META","메타",3.21],["WMT","월마트",2.97],["GOOGL","알파벳 A",2.95]],
+ sec:[["기술",54.27],["커뮤니케이션",12.34],["경기소비재",12.15],["필수소비재",7.42],["산업재",5.61],["헬스케어",5.17],["유틸리티",1.19],["소재",1.15],["에너지",0.47],["금융",0.24]]}};
+const SPX_TOP=[["NVDA","엔비디아",8.08],["AAPL","애플",7.03],["MSFT","마이크로소프트",5.70],["AMZN","아마존",3.84],["GOOGL","알파벳 A",3.01],["AVGO","브로드컴",2.65],["GOOG","알파벳 C",2.40],["META","메타",1.90],["MU","마이크론",1.63],["TSLA","테슬라",1.57]];
+const SPX_SEC=[["기술",38.72],["금융",12.02],["커뮤니케이션",9.50],["경기소비재",9.31],["헬스케어",9.29],["산업재",7.75],["필수소비재",4.46],["에너지",3.48],["유틸리티",1.99],["부동산",1.80],["소재",1.68]];
+HOLD.spx.top=SPX_TOP;HOLD.spx.sec=SPX_SEC;
+function spxOpen(k){const H=HOLD[k]||HOLD.spx,m=$("tvModal"),b=$("tvBox"),tt=H.top.reduce((a,x)=>a+x[2],0),mx=Math.max(...H.top.map(x=>x[2])),ms=Math.max(...H.sec.map(x=>x[1]));
+ const bar=(w,c)=>`<div class="spb"><div class="spf" style="width:${(w*100).toFixed(1)}%;background:${c}"></div></div>`;
+ b.innerHTML=`<div class="spx"><div class="spt"><b>${H.t}</b><span>${H.as}</span></div>`+
+  `<div class="sph"><b>상위 10개 종목</b><span>합계 ${tt.toFixed(2)}%</span></div>`+
+  H.top.map(([t,n,w],i)=>`<div class="spr"><em>${i+1}</em><span><b>${n}</b><small>${t}</small></span>${bar(w/mx,"var(--blue)")}<u>${w.toFixed(2)}%</u></div>`).join("")+
+  `<div class="sph"><b>섹터 비중</b></div>`+
+  H.sec.map(([n,w])=>`<div class="spr sps"><span><b>${n}</b></span>${bar(w/ms,"#6b7684")}<u>${w.toFixed(2)}%</u></div>`).join("")+`</div>`;
+ m.classList.add("spm");b.scrollTop=0;m.hidden=false;void m.offsetWidth;m.classList.add("show")}
+function tvOpen(sym,name){const m=$("tvModal"),b=$("tvBox");m.classList.remove("spm");
  b.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
  const sc=document.createElement("script");sc.src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";sc.async=true;
  sc.textContent=JSON.stringify({autosize:true,symbol:sym,interval:"D",timezone:"Asia/Seoul",theme:"light",style:"1",locale:"kr",overrides:{"mainSeriesProperties.showPriceLine":true,"mainSeriesProperties.priceLineWidth":1},backgroundColor:"#ffffff",allow_symbol_change:false,hide_side_toolbar:true,hide_top_toolbar:true,hide_volume:true,withdateranges:false,save_image:false,calendar:false,support_host:"https://www.tradingview.com"});
@@ -2665,6 +2689,7 @@ function shareImgSave(){
 document.addEventListener("click",e=>{
  if(e.target.closest&&e.target.closest("[data-tvclose]")||e.target.id==="tvModal"){closeSh($("tvModal"));return}
  {const tv=e.target.closest&&e.target.closest("[data-tvs]");if(tv){tvOpen(tv.dataset.tvs,tv.dataset.tvn);return}}
+  {const sp=e.target.closest&&e.target.closest("[data-spx]");if(sp){spxOpen(sp.dataset.spx);return}}
  if(e.target.closest&&e.target.closest("[data-shimg]")){shareImgOpen();return}
  const ck=e.target.closest&&e.target.closest("[data-shk]");if(ck){const k=ck.dataset.shk;if(shSel.has(k)){if(shSel.size<2){toast("카드를 1개 이상 선택해 주세요");return}shSel.delete(k)}else shSel.add(k);LS.set("shsel",JSON.stringify([...shSel]));shareImgRender(false);return}
  if(e.target.closest("#shCopy")){shareImgCopy();return}
