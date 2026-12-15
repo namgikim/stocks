@@ -718,6 +718,7 @@ html,body{height:100%;overflow:hidden}
 }
 @media(min-width:1280px){#app[data-tab="pnl"] #track>#pnlp{gap:0 10px;background:var(--bg)}#pnlp .pcl,#pnlp .pcr{background:var(--card)}#pnlp .pcr>.sec:first-child{border-top:0}}
 #firep.lk{background:var(--bg)!important}
+#thM{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}#thM[hidden]{display:none}#thM .mb{max-width:320px;width:100%;position:relative;padding-bottom:20px}#thM .thx{position:absolute;top:14px;right:14px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--seg);color:var(--t2)}#thM .thx svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}.thl{display:flex;flex-direction:column;gap:6px}.thl button{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:12px;background:var(--seg);color:var(--t1);font-size:15px;font-weight:600;text-align:left}.thl button::after{content:"";width:18px;height:18px;border-radius:50%;border:1.5px solid var(--t3);box-sizing:border-box}.thl button.on{box-shadow:inset 0 0 0 1.5px var(--blue)}.thl button.on::after{border:5px solid var(--blue)}
 #firep.lk .fpg{min-height:calc(100vh - 270px);min-height:calc(100dvh - 270px)}
 /* 다크: 종목 상세·지표 타일을 시뮬레이션 하위 블록과 같은 회색으로 */
 @media(prefers-color-scheme:dark) and (max-width:1023px){#app>.lt .lv,#app>.lt .cpb{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.16)}}
@@ -725,7 +726,7 @@ html,body{height:100%;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button><button type="button" role="menuitem" id="mmEmail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span id="mmLoginT">계정 연동</span></button></div>
+<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button><button type="button" role="menuitem" id="mmEmail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span id="mmLoginT">계정 연동</span></button><button type="button" role="menuitem" id="mmTheme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>화면 테마</button></div>
 <div id="rfOv" hidden><div class="rfc"><div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div><p>시트에서 가져오는 중</p></div></div>
 <div id="intro">
   <img class="ilg xlg" alt="">
@@ -754,6 +755,7 @@ html,body{height:100%;overflow:hidden}
 </div>
 <div id="toast"></div>
 <div id="modal" hidden><div class="mb" role="dialog" aria-modal="true"><h3>투자수익</h3><p class="lead">투자수익은 순입금액을 기준으로 상승한 금액을 의미해요. 종목을 사고팔아도 오차 없이 보이는 내 전체 성과예요.</p><div class="sub2">순입금액</div><div class="amt" id="modalAmt">-</div><p>이 금액은 삼성증권(해외, ISA), 신한증권(국내, ISA, 연금), KB증권(국내, 연금, 금현물) 계좌의 순입금액을 모두 합한 금액이에요.</p><button class="ok" id="modalOk">확인</button></div></div>
+<div id="thM" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="thT"><button type="button" class="thx" id="thX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3 id="thT">화면 테마</h3><div class="thl"><button type="button" data-th="light">라이트</button><button type="button" data-th="dark">다크</button><button type="button" data-th="system">시스템 설정 따르기</button></div></div></div>
 <div id="emM" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="emT"><h3 id="emT">이메일 로그인</h3><p class="fpph">홈 화면 앱에서도 되는 로그인이에요. 한 번 하면 이 기기에 유지돼요.</p><input id="emE" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="이메일"><input id="emP" type="password" autocomplete="current-password" placeholder="비밀번호"><div class="fppe" id="emX" hidden></div><div class="fppb"><button type="button" id="emC">취소</button><button type="button" class="ok" id="emA">로그인</button></div></div></div>
 <div id="fpMn" role="menu" hidden><button type="button" role="menuitem" id="fpCopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="2.8" width="12.4" height="12.4" rx="3.4"/><rect class="f" x="8.8" y="8.8" width="12.4" height="12.4" rx="3.4"/></svg>설정 복사</button><button type="button" role="menuitem" id="fpEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.2 8.8a2.83 2.83 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>설정 붙여넣기</button><button type="button" role="menuitem" id="fpSaveD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>기본값으로 저장</button></div>
 <div id="fpPm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="fpPmT"><h3 id="fpPmT">설정 붙여넣기</h3><p class="fpph">복사한 설정이나 Claude가 준 설정을 붙여넣으세요. 넣은 항목만 바뀌어요.</p><textarea id="fpPt" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="fy=2028-01&#10;wr=35&#10;cy=3 ..."></textarea><div class="fppe" id="fpPe" hidden></div><div class="fppb"><button type="button" id="fpPc">취소</button><button type="button" class="ok" id="fpPa">적용</button></div></div></div>
@@ -995,7 +997,7 @@ function fmtDay(str){
 const SUBGRID={id:"subgrid",beforeDatasetsDraw(chart){
  const {ctx,chartArea:a,scales:{x,y}}=chart;
  if(!x||!y||!a)return;
- const dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+ const dark=isDark();
  ctx.save();
  ctx.strokeStyle=dark?"rgba(255,255,255,0.045)":"rgba(0,0,0,0.04)";
  ctx.lineWidth=1;
@@ -1016,7 +1018,7 @@ const SUBGRID={id:"subgrid",beforeDatasetsDraw(chart){
 
 // 보고 있는 시점 정보를 차트 안쪽 맨 위에 가로로 펼쳐 표시 (자산 수명 차트와 같은 모양) — fn(차트, 인덱스)이 내용을 돌려줌 (옵션이 아니라 플러그인 인자로 받아야 Chart.js가 함수를 멋대로 실행하지 않음)
 const TIPTOP=fn=>({id:"tipTop",afterDatasetsDraw(ch){const t=ch.tooltip,ae=t&&t.getActiveElements?t.getActiveElements():[];if(!ae.length)return;
- const r=fn(ch,ae[0].index),c=ch.ctx,a=ch.chartArea,dark=matchMedia("(prefers-color-scheme: dark)").matches,f=(s,w)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
+ const r=fn(ch,ae[0].index),c=ch.ctx,a=ch.chartArea,dark=isDark(),f=(s,w)=>`${w} ${s}px -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard",sans-serif`;
  c.save();c.textBaseline="alphabetic";const pad=9,lh=17,gap=10;let mw=0;
  c.font=f(11,700);mw=c.measureText(String(r.title)).width;
  r.items.forEach(it=>{c.font=f(11,600);const lw=c.measureText(it.l).width;c.font=f(11,700);it.lw=lw;it.aw=c.measureText(it.a).width;mw=Math.max(mw,8+lw+gap+it.aw)});
@@ -1043,7 +1045,7 @@ function drawTotalChart(){
  if(chartInst){chartInst.destroy();chartInst=null}
  const rows=chartRows.filter(d=>d.y!==null);
  if(!rows.length||typeof Chart==="undefined")return;
- const dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+ const dark=isDark();
  const tickCol="#8b95a1";
  const gridCol=dark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)";
  const ctx=cv.getContext("2d");
@@ -1128,7 +1130,7 @@ function drawCompChart(){
  if(compInst){compInst.destroy();compInst=null}
  const rows=chartRows.filter(d=>d.f!==null||d.g!==null||d.i!==null||d.k!==null||d.m!==null||d.v!==null);
  if(!rows.length||typeof Chart==="undefined")return;
- const dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+ const dark=isDark();
  const tickCol="#8b95a1";
  const legendCol=dark?"#c3c7cd":"#4e5968";
  const gridCol=dark?"rgba(255,255,255,0.06)":"rgba(0,0,0,0.05)";
@@ -1232,7 +1234,7 @@ function drawPieChart(){
  if(pieInst){pieInst.destroy();pieInst=null}
  const list=getPieItems();
  if(!list.length||typeof Chart==="undefined")return;
- const dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+ const dark=isDark();
  const total=list.reduce((s,x)=>s+x.v.KRW,0);
  pieInst=new Chart(cv.getContext("2d"),{
   type:"doughnut",
@@ -2129,7 +2131,7 @@ const stGraph=x=>{const sgU=++sgC;
 // 자산 수명 차트(Chart.js): 계좌별 세후 잔액 누적. 구간 배경·스트레스 띠·화살표·잔액 글자는 플러그인으로 캔버스에 직접 그림 (비교 팝업은 SVG stGraph 사용)
 let stjInst=null,stLastX=null;
 function stjDraw(){const cv=$("stjC"),x=stLastX;if(stjInst){try{stjInst.destroy()}catch(e){}stjInst=null}if(!cv||!x||typeof Chart==="undefined")return;
- const k=x.k,ser=x.ser.map((v,i)=>v*nmF(i)),ly=x.ly.map(([l,c,a])=>[l,c,a.map((v,i)=>v*nmF(i))]),n=k.sp.n,last=ser.length-1,dark=matchMedia("(prefers-color-scheme: dark)").matches,cs=getComputedStyle(document.documentElement),cv_=v=>cs.getPropertyValue(v).trim();
+ const k=x.k,ser=x.ser.map((v,i)=>v*nmF(i)),ly=x.ly.map(([l,c,a])=>[l,c,a.map((v,i)=>v*nmF(i))]),n=k.sp.n,last=ser.length-1,dark=isDark(),cs=getComputedStyle(document.documentElement),cv_=v=>cs.getPropertyValue(v).trim();
  const C={t2:cv_("--t2")||"#4e5968",t3:cv_("--t3")||"#8b95a1",card:cv_("--card")||"#fff",seg:cv_("--seg")||"#e5e8eb",up:"#f04452"};
  const stp=Math.max(1,Math.round(last/240)),idx=[];for(let i=0;i<=last;i+=stp)idx.push(i);if(idx[idx.length-1]!==last)idx.push(last);
  const qOf=i=>i>=last?idx.length-1:Math.min(i/stp,idx.length-1),near=i=>Math.round(qOf(i)),mOf=q=>q>=idx.length-1?last:Math.round(q*stp);
@@ -2475,6 +2477,24 @@ function tryPw(){
 b.onclick=e=>{e.stopPropagation();if(window.fpMnHide)window.fpMnHide();if(!m.hidden){cl();return}const r=b.getBoundingClientRect();m.hidden=false;m.style.top=(r.bottom+6)+"px";m.style.left=Math.max(8,Math.min(innerWidth-m.offsetWidth-8,r.right-m.offsetWidth))+"px";b.setAttribute("aria-expanded","true")};
 document.addEventListener("click",e=>{if(!m.hidden&&!e.target.closest("#moreBtn"))cl()});document.addEventListener("keydown",e=>{if(e.key==="Escape")cl()});window.addEventListener("resize",cl);
 $("mmReload").onclick=()=>{cl();setTimeout(()=>location.reload(),80)}})();
+// ── 화면 테마(라이트/다크/시스템): 브라우저별 저장. CSS의 prefers-color-scheme 미디어 규칙을 직접 켜고 끄는 방식
+var theme=(v=>v==="light"||v==="dark"?v:"system")(LS.get("th","system"));
+function isDark(){return theme==="dark"||(theme==="system"&&matchMedia("(prefers-color-scheme: dark)").matches)}
+const THM={rules:null,metas:null};
+function applyTheme(){
+ try{
+  if(!THM.rules){THM.rules=[];const walk=rs=>{for(const r of rs){if(r.type===CSSRule.MEDIA_RULE){if(/prefers-color-scheme/.test(r.media.mediaText))THM.rules.push({r,o:r.media.mediaText});else walk(r.cssRules)}}};[...document.styleSheets].forEach(ss=>{try{walk(ss.cssRules)}catch(e){}})}
+  THM.rules.forEach(x=>{const on=theme==="dark",t=theme==="system"?x.o:x.o.replace(/\(\s*prefers-color-scheme\s*:\s*dark\s*\)/g,theme==="dark"?"(min-width:0px)":"(min-width:99999px)").replace(/\(\s*prefers-color-scheme\s*:\s*light\s*\)/g,theme==="light"?"(min-width:0px)":"(min-width:99999px)");if(x.r.media.mediaText!==t)x.r.media.mediaText=t});
+  if(!THM.metas)THM.metas=[...document.querySelectorAll('meta[name="theme-color"]')].map(m=>({m,c:m.getAttribute("content")}));
+  THM.metas.forEach(x=>x.m.setAttribute("content",theme==="system"?x.c:theme==="dark"?"#101012":"#f7f8fa"));
+  document.documentElement.style.colorScheme=theme==="system"?"":theme;
+ }catch(e){}
+}
+applyTheme();
+(function(){const m=$("thM"),mark=()=>m.querySelectorAll("button[data-th]").forEach(b=>b.classList.toggle("on",b.dataset.th===theme)),cl=()=>{m.hidden=true};
+ $("mmTheme").onclick=()=>{$("moreMenu").hidden=true;$("moreBtn").setAttribute("aria-expanded","false");mark();m.hidden=false};
+ m.onclick=e=>{if(e.target===m){cl();return}const b=e.target.closest("button[data-th]");if(e.target.closest("#thX")){cl();return}if(!b)return;theme=b.dataset.th;LS.set("th",theme);applyTheme();mark();try{render()}catch(x){}};
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!m.hidden)cl()})})();
 let rfBusy=false;
 $("rfBtn").onclick=async()=>{if(rfBusy)return;rfBusy=true;const b=$("rfBtn"),ov=$("rfOv");ov.hidden=false;const t0=Date.now();
  try{await load(true)}finally{const w=Math.max(0,1100-(Date.now()-t0));setTimeout(()=>{ov.hidden=true;rfBusy=false},w)}};
@@ -2501,7 +2521,7 @@ $("list").onclick=e=>{
  const b=e.target.closest(".rw");if(!b)return;
  const k=b.dataset.k;openKey=openKey===k?null:k;render()};
 $("pager").onchange=e=>{const id=e.target&&e.target.id;if(id==="listMode"){listMode=e.target.value==="pie"?e.target.value:"stock";LS.set("lm",listMode);render()}};
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>render());
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(theme==="system")render()});
 
 // ===== 요약 이미지 (도넛 + 주식vs미국지수 + 자산추이) =====
 let shFile=null,shUrl=null;
