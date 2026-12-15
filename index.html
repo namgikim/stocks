@@ -655,7 +655,7 @@ html,body{height:100%;overflow:hidden}
 .fprs button.done{color:var(--blue);font-weight:700}
 #fpCopy{display:inline-flex;align-items:center;vertical-align:middle;margin-right:2px}#fpCopy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#fpCopy svg .f{fill:var(--card)}#fpCopy.ok{color:var(--blue)}
 .fpic{display:inline-flex;align-items:center;gap:2px}#fpEdit{display:inline-flex;align-items:center}.fpic .fpcmp.dis{opacity:.35;pointer-events:none}.fpic .fpcmp{margin-left:6px;padding:8px 6px;font-size:12px;font-weight:600;color:var(--t3)}.fpic .fpsv{margin-left:0;color:var(--blue);font-weight:700}.fpic .fpcmp.on{color:var(--blue);font-weight:700}.fpcb{margin:0 16px 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,var(--card));color:var(--blue);font-size:12px;font-weight:600;line-height:1.4}#firep.cmp .fpwb button:not(.fsb):not(.inf):not(.slo):not(#fpCmpBtn){pointer-events:none}#firep.cmp #fpReset,#firep.cmp #fpEdit,#firep.cmp #fpCopy{opacity:.35}#fpEdit svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#emM{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}#emM[hidden]{display:none}#emM .mb{max-width:360px;width:100%}#emM input{display:block;width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin-top:8px;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);outline:none}#emM input:focus{border-color:var(--blue)}#emM p.fpph{margin:0 0 6px;font-size:13px;color:var(--t3)}#emC{background:var(--seg);color:var(--t2)}
+#introLg{width:100%;margin-top:34px;display:flex;flex-direction:column;align-items:center;padding:0 28px;animation:fu .4s both}#introLg[hidden]{display:none}#introLg p{font-size:14px;line-height:1.5;text-align:center;color:var(--t3);margin:0 0 12px;animation:none}#introLg input{display:block;width:100%;max-width:320px;box-sizing:border-box;font-size:16px;padding:13px 14px;margin-top:8px;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);outline:none}#introLg input:focus{border-color:var(--blue)}#introLg .fppe{max-width:320px;width:100%;text-align:center}#emA{margin-top:14px;padding:14px 0;width:100%;max-width:320px;border-radius:14px;background:var(--blue);color:#fff;font-size:16px;font-weight:700}#emA:disabled{opacity:.55}
 #fpPm{position:fixed;inset:0;z-index:16;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px}#fpPm[hidden]{display:none}#fpPm .mb{max-width:360px}
 #fpPm p.fpph{margin:0 0 10px;font-size:13px;color:var(--t3)}#fpPt{display:block;width:100%;box-sizing:border-box;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;border:1.5px solid var(--seg);border-radius:12px;background:var(--bg);color:var(--t1);outline:none;resize:vertical;min-height:150px}#fpPt:focus{border-color:var(--blue)}
 .fppe{margin:8px 0 0;font-size:12.5px;color:var(--up);word-break:break-all}.fppb{display:flex;gap:8px;margin-top:14px}.fppb button{flex:1;padding:13px 0;border-radius:12px;font-weight:700;font-size:15px}#fpPc{background:var(--seg);color:var(--t2)}.fppb .ok{margin:0}
@@ -674,13 +674,14 @@ html,body{height:100%;overflow:hidden}
 </style>
 </head>
 <body>
-<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button><button type="button" role="menuitem" id="mmEmail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span id="mmLoginT">이메일 로그인</span></button></div>
+<div id="moreMenu" role="menu" hidden><button type="button" role="menuitem" data-shimg><svg viewBox="0 0 24 24"><path d="M12 15V3"/><polyline points="8 7 12 3 16 7"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>이미지 공유</button><button type="button" role="menuitem" id="mmReload"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><polyline points="21 3 21 8 16 8"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><polyline points="3 21 3 16 8 16"/></svg>재실행</button><button type="button" role="menuitem" id="mmEmail"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg><span id="mmLoginT">로그아웃</span></button></div>
 <div id="rfOv" hidden><div class="rfc"><div class="xf" aria-hidden="true"><span class="xb xs"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M4 15h16M10 4v16"/></svg></span><span class="xd"><i></i><i></i><i></i></span><img class="xb xlg" alt=""></div><p>시트에서 가져오는 중</p></div></div>
 <div id="intro">
   <img class="ilg xlg" alt="">
   <h2 data-app>우리집주식</h2>
   <p id="introMsg"><span>최신 시세를 조회하고 있어요</span><span id="dots"><b>.</b><b>.</b><b>.</b></span></p>
   <div id="introRt" hidden><p>데이터를 불러오지 못했어요<br>네트워크를 확인하고 다시 시도해 주세요</p><button type="button" id="introBtn">다시 시도</button></div>
+  <div id="introLg" hidden><p>로그인하고 시작해요</p><input id="emE" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="이메일"><input id="emP" type="password" autocomplete="current-password" placeholder="비밀번호"><div class="fppe" id="emX" hidden></div><button type="button" id="emA">시작하기</button></div>
 </div>
 
 <div id="app">
@@ -703,7 +704,6 @@ html,body{height:100%;overflow:hidden}
 </div>
 <div id="toast"></div>
 <div id="modal" hidden><div class="mb" role="dialog" aria-modal="true"><h3>투자수익</h3><p class="lead">투자수익은 순입금액을 기준으로 상승한 금액을 의미해요. 종목을 사고팔아도 오차 없이 보이는 내 전체 성과예요.</p><div class="sub2">순입금액</div><div class="amt" id="modalAmt">-</div><p>이 금액은 삼성증권(해외, ISA), 신한증권(국내, ISA, 연금), KB증권(국내, 연금, 금현물) 계좌의 순입금액을 모두 합한 금액이에요.</p><button class="ok" id="modalOk">확인</button></div></div>
-<div id="emM" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="emT"><h3 id="emT">이메일 로그인</h3><p class="fpph">홈 화면 앱에서도 되는 로그인이에요. 한 번 하면 이 기기에 유지돼요.</p><input id="emE" type="email" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="이메일"><input id="emP" type="password" autocomplete="current-password" placeholder="비밀번호"><div class="fppe" id="emX" hidden></div><div class="fppb"><button type="button" id="emC">취소</button><button type="button" class="ok" id="emA">로그인</button></div></div></div>
 <div id="fpPm" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="fpPmT"><h3 id="fpPmT">설정 붙여넣기</h3><p class="fpph">복사한 설정이나 Claude가 준 설정을 붙여넣으세요. 넣은 항목만 바뀌어요.</p><textarea id="fpPt" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="fy=2028-01&#10;wr=35&#10;cy=3 ..."></textarea><div class="fppe" id="fpPe" hidden></div><div class="fppb"><button type="button" id="fpPc">취소</button><button type="button" class="ok" id="fpPa">적용</button></div></div></div>
 <div id="pnlModal" hidden><div class="mb" role="dialog" aria-modal="true"><h3 id="pnlT">주가손익</h3><p class="lead" id="pnlP">매입 당시의 환율을 기준으로 계산한 주가 이익 금액이에요.</p><button class="ok" id="pnlOk">확인</button></div></div>
 <div id="tvModal" hidden><div class="shs0" role="dialog" aria-label="차트"><div class="shg"></div><div class="tvv"><div class="tvb" id="tvBox"></div></div></div></div>
@@ -766,7 +766,7 @@ const SNAPSHOT_CHART=`,필터 일시,필터 날짜별 금액,전고점,일(day),
 const SNAPSHOT_OTHER=`오늘의 섹터별 자산변동,,,주식 순입금액,비밀번호,섹터구분코드,,,주요 지표,,오늘의 총 평가금액 변동,,지표가 되는 해외주식종목의 하루 변동 및 고점/저점 ($),,,,,,파이어 자산금액
 ,,,,,,,,,,,,,,,,,,
 섹터구분,값,퍼센티지,,,코드,이름,정렬,이름,값,값,퍼센티지,티커,이름,값,퍼센티지,고점,저점,
-A+B,"-1,044,570.62",-0.56%,"₩295,615,604",1122,A,나스닥100,1,달러/원 환율,1323.08,"-1,685,831.20",-0.56%,VOO,S&P500,679.17,-0.16,718.47,578.46,"₩1,408,000,000"
+A+B,"-1,044,570.62",-0.56%,"₩295,615,604",,A,나스닥100,1,달러/원 환율,1323.08,"-1,685,831.20",-0.56%,VOO,S&P500,679.17,-0.16,718.47,578.46,"₩1,408,000,000"
 C,"-564,558.39",-0.69%,,,B,S&P500,2,달러/원 환율-변동퍼센티지,-0.24,,,QQQ,나스닥100,666.26,-3.86,762.86,555.6,
 D,"29,223.09",0.31%,,,C,가치주,3,S&P500,7401.26,,,SCHD,미국배당주,35.6,0.27,36.38,27.21,
 E,"-105,925.28",-0.44%,,,D,소액 투자,4,S&P500-변동퍼센티지,-0.04,,,VTV,가치주,225.14,1.3,231.07,188.87,
@@ -1541,7 +1541,7 @@ async function load(manual){
    const parsedChart=buildChart(chartRes.value);
    if(parsedChart.length)chartRows=parsedChart;
   }
-  if(otherRes.status==="fulfilled"){try{const n=parseOtherNet(otherRes.value);if(n)NET=n;const pw=parseOtherPw(otherRes.value);if(pw)PW=pw;OTHER=parseOtherInfo(otherRes.value);OTHERERR=""}catch(e){OTHERERR="해석 오류"}}else{OTHERERR=(otherRes.reason&&otherRes.reason.message)||"네트워크"}
+  if(otherRes.status==="fulfilled"){try{const n=parseOtherNet(otherRes.value);if(n)NET=n;OTHER=parseOtherInfo(otherRes.value);OTHERERR=""}catch(e){OTHERERR="해석 오류"}}else{OTHERERR=(otherRes.reason&&otherRes.reason.message)||"네트워크"}
   if(mainRes.status!=="fulfilled"){why=mainRes.reason&&mainRes.reason.message||"불러오기 실패";throw 0}
   if(!mainRes.value.includes("종목명")){why="CSV가 아닌 응답";throw 0}
   const next=build(mainRes.value);
@@ -2266,7 +2266,7 @@ function fireRender(){
  f.innerHTML=`<div class="fpg"><p>파이어 탭을 보려면<br>비밀번호를 입력해 주세요.</p><input class="pwin" id="fpIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="비밀번호"><div class="pwerr" id="fpErr"></div></div>`;
  const i=$("fpIn"),err=$("fpErr");
  const go=()=>{
-  if(!PW){err.textContent="비밀번호를 불러오지 못했어요. 연결을 확인해 주세요";return}
+  if(!PW){err.textContent=(window.fbNeedLogin&&window.fbNeedLogin()?"더보기에서 이메일 로그인을 해 주세요":"비밀번호를 불러오지 못했어요. 연결을 확인해 주세요");return}
   if(i.value===PW){fireOk=true;fireRender();return}
   err.textContent="비밀번호가 맞지 않아요";i.value="";i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");i.focus();
  };
@@ -2419,11 +2419,11 @@ $("modalOk").onclick=()=>{$("modal").hidden=true};
 $("modal").onclick=e=>{if(e.target===$("modal"))$("modal").hidden=true};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("modal").hidden=true;pm().hidden=true;closePw()}});
 let pwTap=0,pwTapT=0;
-function openPw(){pwTap=0;const i=$("pwIn");i.value="";$("pwErr").textContent=PW?"":"비밀번호를 불러오지 못했어요. 연결을 확인해 주세요";$("pwModal").hidden=false;i.focus({preventScroll:true});setTimeout(()=>{if(document.activeElement!==i)i.focus({preventScroll:true})},120)}
+function openPw(){pwTap=0;const i=$("pwIn");i.value="";$("pwErr").textContent=PW?"":(window.fbNeedLogin&&window.fbNeedLogin()?"더보기에서 이메일 로그인을 해 주세요":"비밀번호를 불러오지 못했어요. 연결을 확인해 주세요");$("pwModal").hidden=false;i.focus({preventScroll:true});setTimeout(()=>{if(document.activeElement!==i)i.focus({preventScroll:true})},120)}
 function closePw(){$("pwModal").hidden=true;$("pwIn").blur()}
 function tryPw(){
  const i=$("pwIn"),v=i.value;
- if(!PW){$("pwErr").textContent="비밀번호를 불러오지 못했어요. 연결을 확인해 주세요";return}
+ if(!PW){$("pwErr").textContent=(window.fbNeedLogin&&window.fbNeedLogin()?"더보기에서 이메일 로그인을 해 주세요":"비밀번호를 불러오지 못했어요. 연결을 확인해 주세요");return}
  if(v===PW){closePw();showAmt=true;LS.set("amt","1");syncEye();render();return}
  $("pwErr").textContent="비밀번호가 맞지 않아요";i.value="";i.classList.remove("shake");void i.offsetWidth;i.classList.add("shake");i.focus();
 }
@@ -2607,8 +2607,8 @@ document.addEventListener("click",e=>{
 let introMin=false,loaded=false,introOk=false;
 function closeIntro(){const e=$("intro");e.classList.add("out");setTimeout(()=>{e.style.display="none"},320)}
 // 시트를 한 번이라도 불러와야 인트로를 넘겨요. 실패하면 인트로에서 다시 시도하게 해요 (저장된 데이터로 시작하는 로직은 그대로 두고 화면에서만 막아요)
-function tryClose(){if(introMin&&loaded&&introOk)closeIntro()}
-function introFail(){$("introMsg").hidden=true;$("introRt").hidden=false;const b=$("introBtn");b.disabled=false;b.textContent="다시 시도"}
+function tryClose(){if(introMin&&loaded&&introOk&&window.fbIn)closeIntro()}
+function introFail(){if(!$("introLg").hidden)return;$("introMsg").hidden=true;$("introRt").hidden=false;const b=$("introBtn");b.disabled=false;b.textContent="다시 시도"}
 $("introBtn").onclick=async()=>{$("introRt").hidden=true;$("introMsg").hidden=false;await load(false)};
 setTimeout(()=>{introMin=true;tryClose()},1600);
 
@@ -2636,7 +2636,7 @@ document.addEventListener("pointerdown",e=>hideTips(e.target.closest&&e.target.c
 window.addEventListener("scroll",()=>hideTips(null),{passive:true});$("sc").addEventListener("scroll",()=>hideTips(null),{passive:true});
 
 setMode(mode);syncNet();syncL();syncEye();items=build(SNAPSHOT);
-try{chartRows=buildChart(SNAPSHOT_CHART);const n0=parseOtherNet(SNAPSHOT_OTHER);if(n0)NET=n0;PW=parseOtherPw(SNAPSHOT_OTHER);OTHER=parseOtherInfo(SNAPSHOT_OTHER,true)}catch(e){}
+try{chartRows=buildChart(SNAPSHOT_CHART);const n0=parseOtherNet(SNAPSHOT_OTHER);if(n0)NET=n0;OTHER=parseOtherInfo(SNAPSHOT_OTHER,true)}catch(e){}
 syncNet();render();if(fireOk)fireRender();applyTab(true);load(false); // 스냅샷 종목값으로 파이어 합산 금액 다시 계산 (첫 렌더는 종목 로드 전)
 
 (function(){const l=document.querySelector('link[rel="icon"]'),g=$("lgImg");if(l&&g)g.src=l.href;if(l)document.querySelectorAll(".xlg").forEach(x=>x.src=l.href)})();
@@ -2659,7 +2659,7 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
  const tGet=()=>parseInt(ls.get("fbt")||"0",10)||0; // 이 기기 값의 마지막 변경 시각(클라우드와 비교용)
  const snapV=()=>{const o={};KEYS.forEach(k=>{const v=ls.get(k);if(v!==null)o[k]=v});return o};
  const sameV=(a,b)=>KEYS.every(k=>(a[k]==null?null:String(a[k]))===(b[k]==null?null:String(b[k])));
- const ui=()=>{const t=$("mmLoginT");if(t)t.textContent=user?"로그아웃 · "+String(user.email||"").split("@")[0]:"이메일 로그인";fbUi()};
+ const ui=()=>{const t=$("mmLoginT");if(t)t.textContent=user?"로그아웃 · "+String(user.email||"").split("@")[0]:"로그아웃";fbUi()};
  const apply=(v,t)=>{busy=1;try{KEYS.forEach(k=>{if(v&&v[k]!=null)ls.set(k,String(v[k]));else ls.del(k)});ls.set("fbt",String(t));ls.del("fbd");
    slV=(x=>x>=0&&x<=4?x:4)(parseInt(ls.get("slm")||"4",10));ssV=(x=>x>=0&&x<=2?x:0)(parseInt(ls.get("ssm")||"0",10));mxRes=null;
    if(fireOk)fireRender()}catch(e){}finally{busy=0}}; // 파이어 탭이 잠겨 있으면 다시 그리지 않아요(열 때 새 값으로 그려져요)
@@ -2681,21 +2681,27 @@ const tg=()=>{LS.set("cp",LS.get("cp","0")==="1"?"0":"1");ap_()};b.onclick=tg;t.
    return}
   if(rt>lt){if(ls.get("fbd")==="1")return;apply(rv,rt);toast("다른 기기에서 바꾼 값을 불러왔어요")}else{ls.set("fbd","1");fbUi()}};
  const listen=()=>{if(unsub){try{unsub()}catch(e){}unsub=null}unsub=M.fs.onSnapshot(ref,onSnap,e=>{if(e&&e.code==="permission-denied"){toast("이 계정은 클라우드를 쓸 수 없어요");try{M.au.signOut(auth)}catch(_){}}else toast("클라우드에 연결하지 못했어요")})};
+ const secure=()=>{M.fs.getDoc(M.fs.doc(M.fs.getFirestore(),"settings","secure")).then(d=>{const x=d.exists()?d.data():null;PW=x&&x.pw!=null?String(x.pw).trim():""}).catch(()=>{})}; // 비밀번호는 로그인 뒤 클라우드(settings/secure)에서만 받아 메모리에만 둬요
+ window.fbNeedLogin=()=>!user;
  const start=()=>started||(started=(async()=>{const [a,au,fs]=await Promise.all([import(URL_("app")),import(URL_("auth")),import(URL_("firestore"))]);
    M={au,fs};const app=a.initializeApp(CFG);auth=au.getAuth(app);ref=fs.doc(fs.getFirestore(app),"settings","shared");
-   au.onAuthStateChanged(auth,u=>{user=u;ui();if(u){ls.set("fbl","1");listen()}else{if(unsub){try{unsub()}catch(e){}unsub=null}}})})().catch(e=>{started=null;throw e}));
-  const emClose=()=>{$("emM").hidden=true;$("emP").value=""};
+   au.onAuthStateChanged(auth,u=>{user=u;ui();if(u){ls.set("fbl","1");window.fbIn=true;hideGate();listen();secure()}else{PW="";window.fbIn=!GATE;fireOk=false;if(unsub){try{unsub()}catch(e){}unsub=null}showGate()}})})().catch(e=>{started=null;throw e}));
+  const GATE=true; // 로그인이 필수예요 (미리보기 버전에서는 꺼요)
+ window.fbIn=!GATE;
+ const showGate=(msg)=>{if(!GATE)return;const i=$("intro");i.style.display="flex";void i.offsetWidth;i.classList.remove("out");$("introMsg").hidden=true;$("introRt").hidden=true;$("introLg").hidden=false;const x=$("emX");if(msg){x.textContent=msg;x.hidden=false}else x.hidden=true;$("emP").value="";$("emA").disabled=false};
+ const hideGate=()=>{$("introLg").hidden=true;if(loaded&&!introOk)introFail();else $("introMsg").hidden=false;tryClose()};
  const emGo=()=>{const e=$("emE").value.trim(),p=$("emP").value,x=$("emX");x.hidden=true;
   if(!e||!p){x.textContent="이메일과 비밀번호를 입력해 주세요.";x.hidden=false;return}
-  if(!(M&&auth)){x.textContent="연결하는 중이에요. 잠시 뒤 다시 눌러 주세요.";x.hidden=false;start().catch(()=>{});return}
+  if(!(M&&auth)){x.textContent="연결하는 중이에요. 잠시 뒤 다시 눌러 주세요.";x.hidden=false;start().catch(()=>{x.textContent="연결하지 못했어요. 네트워크를 확인해 주세요.";x.hidden=false});return}
   $("emA").disabled=true;
-  M.au.signInWithEmailAndPassword(auth,e,p).then(()=>{emClose();toast("로그인했어요")}).catch(er=>{const c=String(er&&er.code||"").replace("auth/","");
-   x.textContent=(c==="invalid-credential"||c==="wrong-password"||c==="user-not-found"||c==="invalid-email")?"이메일이나 비밀번호가 맞지 않아요.":c==="too-many-requests"?"시도가 너무 많아요. 잠시 뒤 다시 해 주세요.":c==="operation-not-allowed"?"콘솔에서 이메일/비밀번호 로그인이 꺼져 있어요.":"로그인에 실패했어요"+(c?" ("+c+")":"");x.hidden=false}).finally(()=>{$("emA").disabled=false})};
- $("emC").onclick=emClose;$("emA").onclick=emGo;$("emM").onclick=e=>{if(e.target===$("emM"))emClose()};$("emP").onkeydown=e=>{if(e.key==="Enter")emGo()};
- $("mmEmail").onclick=()=>{$("moreMenu").hidden=true;$("moreBtn").setAttribute("aria-expanded","false");if(user){logout();return}$("emX").hidden=true;$("emM").hidden=false;start().catch(()=>{});setTimeout(()=>$("emE").focus(),50)};
- const logout=async()=>{try{await M.au.signOut(auth);ls.del("fbl");toast("로그아웃했어요")}catch(e){toast("로그아웃에 실패했어요")}};
+  M.au.signInWithEmailAndPassword(auth,e,p).catch(er=>{const c=String(er&&er.code||"").replace("auth/","");
+   x.textContent=(c==="invalid-credential"||c==="wrong-password"||c==="user-not-found"||c==="invalid-email")?"이메일이나 비밀번호가 맞지 않아요.":c==="too-many-requests"?"시도가 너무 많아요. 잠시 뒤 다시 해 주세요.":c==="operation-not-allowed"?"콘솔에서 이메일/비밀번호 로그인이 꺼져 있어요.":"로그인에 실패했어요"+(c?" ("+c+")":"");x.hidden=false;$("emA").disabled=false})};
+ $("emA").onclick=emGo;$("emP").onkeydown=e=>{if(e.key==="Enter")emGo()};
+ $("mmEmail").onclick=()=>{$("moreMenu").hidden=true;$("moreBtn").setAttribute("aria-expanded","false");if(user)logout()};
+  const logout=async()=>{try{await M.au.signOut(auth);ls.del("fbl");toast("로그아웃했어요")}catch(e){toast("로그아웃에 실패했어요")}};
  $("moreBtn").addEventListener("click",()=>{if(!user)start().catch(()=>{})}); // 메뉴를 열면 미리 준비
- ui();if(ls.get("fbl")==="1")setTimeout(()=>start().catch(()=>{}),600); // 전에 로그인했으면 자동으로 이어서
+ ui();if(ls.get("fbl")==="1")start().catch(()=>showGate("연결하지 못했어요. 네트워크를 확인해 주세요.")); // 전에 로그인했으면 자동으로 이어서
+else{showGate();start().catch(()=>{})} // 처음이면 로그인 화면부터 (라이브러리는 미리 불러와요)
 })();
 </script>
 </body>
