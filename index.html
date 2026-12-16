@@ -2330,8 +2330,8 @@ function fpParse(t){const out={},err=[];
 const fpCopyTxt=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;top:0;opacity:0";document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}};
 let fpRsT=0;const FP_KEYS=["fy","wr","cy","sr","qr","vm","xc","sx","ss","sn","rb","rn","mt","vb","fv","dq","pn","ia","iy","ha","gf","np","nu","qc"]; // 초기화 대상 (설정값만, 접힘 상태는 제외)
 const FPD_KEYS=[...FP_KEYS,"slm","ssm"];
-function fpdApply(o,t){FPD=o;try{localStorage.setItem("fpd",JSON.stringify(o));localStorage.setItem("fpdt",String(t))}catch(e){}mxRes=null;if(fireOk)fireRender()}
-const FPD_DEF={fy:"2029-01",wr:"29",cy:"3",sr:"80",qr:"85",vm:"229",xc:"0",sn:"3",rb:"1",mt:"1",vb:"1",fv:"1",dq:"12",pn:"7",ia:"2",iy:"0",ha:"55",gf:"1",qc:"0",slm:"4",ssm:"0"}; // 인출 계획의 모든 값(앱 기본값). 저장할 때 바꾸지 않은 값도 빠짐없이 기록해요
+function fpdApply(o,t){FPD=o;try{localStorage.setItem("fpd",JSON.stringify(o));localStorage.setItem("fpdt",String(t))}catch(e){}mxRes=null;if(fireOk)fireRender();fpCmpVis()}
+const FPD_DEF={fy:"2029-01",wr:"29",cy:"3",sr:"80",qr:"85",vm:"229",xc:"0",sn:"3",rb:"1",mt:"1",vb:"1",fv:"1",dq:"12",pn:"7",ia:"2",iy:"0",ha:"55",gf:"1",np:"0",nu:"0",qc:"0",slm:"4",ssm:"0"}; // 인출 계획의 모든 값(앱 기본값). 저장할 때 바꾸지 않은 값도 빠짐없이 기록해요
 function fpdSave(){if(!(window.fbUser&&window.fbUser()))return;const o={};Object.keys(FPD_DEF).forEach(k=>{let v=null;try{v=localStorage.getItem(k)}catch(e){}o[k]=v!==null?v:FPD_DEF[k]});fpdApply(o,Date.now());if(window.fbPushD)window.fbPushD();toast("기본값으로 저장했어요")} // 지금 설정을 내 기본값으로
 let mxTm=0;
 const mxRun=()=>{mxTm=0;if(mxSig()===mxSigV||!$("mxOut"))return;mxRes=mxCalc();mxSigV=mxSig();mxTi=mtGet();mxNi=snGet();$("mxOut").innerHTML=mxBody();mxHdUpd();const h=$("mxHd");if(h)h.classList.remove("mxpd");wrDUpd()};
