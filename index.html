@@ -1595,7 +1595,7 @@ const modeSel=`<div class="seg lmv" id="lmv" data-i="${["stock","pie"].indexOf(l
  const cr0=chartRows.find(d=>d.f!==null||d.g!==null||d.i!==null||d.k!==null||d.m!==null||d.v!==null);
  const ov=overviewHTML(hasTotal?`<div class="cbox short"><canvas id="totalChart"></canvas></div>`:`<div class="ph" style="padding:0 20px 10px;font-size:13px">${loaded?"표시할 추이 데이터가 없어요":"불러오는 중이에요"}</div>`);
  $("charts").innerHTML=ov[0]+
-  `<section class="sec"><div class="sh"><b>${APP_NAME} vs 미국지수</b><span style="font-size:11px">환율 반영${cr0?` · ${cr0.x} 기준`:""}</span></div>`+
+  `<section class="sec"><div class="sh"><b>${APP_NAME} vs 미국지수</b><span style="font-size:11px">환율 반영</span></div>`+
   (hasComp?`<div class="cbox tall"><canvas id="compChart"></canvas></div>`:`<div class="ph">${loaded?"표시할 추이 데이터가 없어요":"불러오는 중이에요"}</div>`)+`</section>`+ov[1];
  {const oldX=keepFc?$("xtc"):null;$("pnlp").innerHTML=`<div class="pcl">${splitHTML()}</div><div class="pcr">${xtHTML()}</div>`;if(oldX&&$("xtc"))$("xtc").replaceWith(oldX);scUpd();xtUpd()}
  $("note").hidden=lview!=="list";
